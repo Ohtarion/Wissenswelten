@@ -1,4 +1,9 @@
-# Project exclude paths
+# Gradle build output
 /.gradle/
-/app/build/
 /build/
+/app/build/
+
+# Machine-specific Android Studio configuration
+/local.properties
+/.idea/caches/
+/.idea/workspace.xml

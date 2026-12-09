@@ -1,6 +1,5 @@
 package de.wissenswelten.app
 
-import android.content.Context
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
@@ -26,11 +25,23 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import org.json.JSONObject
+import de.wissenswelten.app.data.content.AssetContentRepository
+import de.wissenswelten.app.data.content.ContentRepository
+import de.wissenswelten.app.data.progress.SharedPreferencesProgressRepository
+import de.wissenswelten.app.domain.content.ContentCatalog
+import de.wissenswelten.app.domain.content.LearningModule
+import de.wissenswelten.app.domain.content.LearningProgress
+import de.wissenswelten.app.domain.content.LessonSection
+import de.wissenswelten.app.domain.content.SectionType
+import de.wissenswelten.app.domain.content.Lesson as ContentLesson
+import de.wissenswelten.app.domain.content.LearningWorld as ContentWorld
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 private val Ink = Color(0xFF251D38)
 private val Purple = Color(0xFF7856D8)
@@ -38,50 +49,6 @@ private val Cream = Color(0xFFFFF8EE)
 private val Gold = Color(0xFFFFC857)
 private val Mint = Color(0xFF62C9A5)
 
-private data class ProgressSnapshot(
-    val xp: Int = 0,
-    val completed: Set<String> = emptySet(),
-    val bestScores: Map<String, Int> = emptyMap()
-)
-
-private class ProgressRepository(context: Context) {
-    private val preferences = context.getSharedPreferences("learning", Context.MODE_PRIVATE)
-
-    fun load(): ProgressSnapshot {
-        val scores = runCatching {
-            val json = JSONObject(preferences.getString("best_scores", "{}") ?: "{}")
-            json.keys().asSequence().associateWith { key -> json.optInt(key, 0) }
-        }.getOrDefault(emptyMap())
-        return ProgressSnapshot(
-            xp = preferences.getInt("xp", 0),
-            completed = preferences.getStringSet("completed", emptySet())?.toSet() ?: emptySet(),
-            bestScores = scores
-        )
-    }
-
-    fun addAnswerXp(amount: Int, update: (ProgressSnapshot) -> Unit) {
-        val current = load()
-        val next = current.copy(xp = current.xp + amount)
-        preferences.edit().putInt("xp", next.xp).apply()
-        update(next)
-    }
-
-    fun finishLesson(lesson: Lesson, correct: Int, update: (ProgressSnapshot) -> Unit) {
-        val current = load()
-        val completed = current.completed + lesson.id
-        val scores = current.bestScores + (lesson.id to maxOf(current.bestScores[lesson.id] ?: 0, correct))
-        val firstCompletion = lesson.id !in current.completed
-        val next = current.copy(
-            xp = current.xp + if (firstCompletion) lesson.completionBonus else 0,
-            completed = completed,
-            bestScores = scores
-        )
-        val scoreJson = JSONObject().apply { next.bestScores.forEach { (id, value) -> put(id, value) } }
-        preferences.edit().putInt("xp", next.xp).putStringSet("completed", next.completed)
-            .putString("best_scores", scoreJson.toString()).apply()
-        update(next)
-    }
-}
 
 private enum class AppTab(val label: String) {
     HOME("Start"), WORLDS("Lernwelten"), ELEMENTS("Elemente"), PROGRESS("Fortschritt")
@@ -90,14 +57,16 @@ private enum class AppTab(val label: String) {
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val repository = ProgressRepository(this)
+        val progressRepository = SharedPreferencesProgressRepository(this)
+        val contentRepository = AssetContentRepository(assets)
         setContent {
-            var progress by remember { mutableStateOf(repository.load()) }
+            var progress by remember { mutableStateOf(progressRepository.load()) }
             MaterialTheme(colorScheme = lightColorScheme(primary = Purple, secondary = Mint, background = Cream, surface = Color.White)) {
                 WissensweltenApp(
+                    contentRepository = contentRepository,
                     progress = progress,
-                    onCorrectAnswer = { lesson -> repository.addAnswerXp(lesson.xpPerCorrect) { progress = it } },
-                    onFinishLesson = { lesson, correct -> repository.finishLesson(lesson, correct) { progress = it } }
+                    onCorrectAnswer = { lesson -> progressRepository.addAnswerXp(lesson.xpPerCorrect) { progress = it } },
+                    onFinishLesson = { lesson, correct -> progressRepository.finishLesson(lesson, correct) { progress = it } }
                 )
             }
         }
@@ -106,13 +75,28 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 private fun WissensweltenApp(
-    progress: ProgressSnapshot,
-    onCorrectAnswer: (Lesson) -> Unit,
-    onFinishLesson: (Lesson, Int) -> Unit
+    contentRepository: ContentRepository,
+    progress: LearningProgress,
+    onCorrectAnswer: (ContentLesson) -> Unit,
+    onFinishLesson: (ContentLesson, Int) -> Unit
 ) {
+    var catalog by remember(contentRepository) { mutableStateOf<ContentCatalog?>(null) }
+    LaunchedEffect(contentRepository) {
+        catalog = withContext(Dispatchers.IO) { contentRepository.loadCatalog() }
+    }
+    if (catalog == null) {
+        ContentLoadingScreen()
+        return
+    }
+    val worlds = catalog!!.worlds.filter { it.lessons.isNotEmpty() }
+    if (worlds.isEmpty()) {
+        ContentUnavailableScreen(catalog!!.issues)
+        return
+    }
+
     var selectedTab by remember { mutableStateOf(AppTab.HOME) }
-    var selectedWorld by remember { mutableStateOf<LearningWorld?>(null) }
-    var selectedLesson by remember { mutableStateOf<Lesson?>(null) }
+    var selectedWorld by remember { mutableStateOf<ContentWorld?>(null) }
+    var selectedLesson by remember { mutableStateOf<ContentLesson?>(null) }
     var showElements by remember { mutableStateOf(false) }
 
     BackHandler(enabled = selectedLesson != null || showElements || selectedWorld != null) {
@@ -126,8 +110,8 @@ private fun WissensweltenApp(
     if (selectedLesson != null) {
         LessonScreen(
             lesson = selectedLesson!!,
-            alreadyDone = selectedLesson!!.id in progress.completed,
-            bestScore = progress.bestScores[selectedLesson!!.id] ?: 0,
+            alreadyDone = selectedLesson!!.id in progress.completedLessonIds,
+            bestScore = progress.bestQuizScores[selectedLesson!!.id] ?: 0,
             onCorrectAnswer = { onCorrectAnswer(selectedLesson!!) },
             onFinish = { correct -> onFinishLesson(selectedLesson!!, correct) },
             onBack = { selectedLesson = null }
@@ -173,18 +157,18 @@ private fun WissensweltenApp(
             TopHeader(progress.xp, if (selectedWorld != null) selectedWorld!!.name else "Wissenswelten")
             when (selectedTab) {
                 AppTab.HOME -> HomeScreen(
-                    progress,
+                    progress, worlds,
                     onContinue = { selectedLesson = it },
                     onWorld = { selectedTab = AppTab.WORLDS; selectedWorld = it },
                     onElements = { selectedTab = AppTab.ELEMENTS; showElements = true }
                 )
                 AppTab.WORLDS -> WorldsScreen(
-                    progress, selectedWorld, { selectedWorld = it },
+                    progress, worlds, selectedWorld, { selectedWorld = it },
                     { selectedLesson = it },
                     { selectedTab = AppTab.ELEMENTS; showElements = true }
                 )
-                AppTab.ELEMENTS -> HomeScreen(progress, {}, {}, { showElements = true })
-                AppTab.PROGRESS -> ProgressScreen(progress)
+                AppTab.ELEMENTS -> HomeScreen(progress, worlds, {}, {}, { showElements = true })
+                AppTab.PROGRESS -> ProgressScreen(progress, worlds)
             }
         }
     }
@@ -205,15 +189,16 @@ private fun TopHeader(xp: Int, title: String) {
 
 @Composable
 private fun HomeScreen(
-    progress: ProgressSnapshot,
-    onContinue: (Lesson) -> Unit,
-    onWorld: (LearningWorld) -> Unit,
+    progress: LearningProgress,
+    worlds: List<ContentWorld>,
+    onContinue: (ContentLesson) -> Unit,
+    onWorld: (ContentWorld) -> Unit,
     onElements: () -> Unit
 ) {
-    val total = learningWorlds.sumOf { it.lessons.size }
-    val completeCount = learningWorlds.sumOf { world -> world.lessons.count { it.id in progress.completed } }
-    val nextLesson = learningWorlds.flatMap { it.lessons }.firstOrNull { it.id !in progress.completed }
-        ?: learningWorlds.first().lessons.first()
+    val total = worlds.sumOf { it.lessons.size }
+    val completeCount = worlds.sumOf { world -> world.lessons.count { it.id in progress.completedLessonIds } }
+    val nextLesson = worlds.flatMap { it.lessons }.firstOrNull { it.id !in progress.completedLessonIds }
+        ?: worlds.first().lessons.first()
 
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         item {
@@ -244,7 +229,7 @@ private fun HomeScreen(
                     Column(Modifier.weight(1f)) {
                         Text(if (completeCount == 0) "DEIN ERSTER SCHRITT" else "WEITERLERNEN", color = Gold, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp)
                         Text(nextLesson.title, color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold)
-                        Text("${worldFor(nextLesson).name} · ${nextLesson.subtitle}", color = Color.White.copy(alpha = .72f), fontSize = 12.sp)
+                        Text("${worldFor(nextLesson, worlds).name} · ${nextLesson.subtitle}", color = Color.White.copy(alpha = .72f), fontSize = 12.sp)
                     }
                     Icon(Icons.Default.ChevronRight, contentDescription = "Lektion fortsetzen", tint = Gold)
                 }
@@ -258,7 +243,7 @@ private fun HomeScreen(
             }
         }
         item { SectionTitle("DEINE LERNWELTEN") }
-        items(learningWorlds) { world -> WorldCard(world, progress) { onWorld(world) } }
+        items(worlds) { world -> WorldCard(world, progress) { onWorld(world) } }
         item {
             Surface(onClick = onElements, shape = RoundedCornerShape(20.dp), color = Color(0xFFD9F4E9)) {
                 Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -277,16 +262,17 @@ private fun HomeScreen(
 
 @Composable
 private fun WorldsScreen(
-    progress: ProgressSnapshot,
-    selectedWorld: LearningWorld?,
-    onSelectWorld: (LearningWorld?) -> Unit,
-    onSelectLesson: (Lesson) -> Unit,
+    progress: LearningProgress,
+    worlds: List<ContentWorld>,
+    selectedWorld: ContentWorld?,
+    onSelectWorld: (ContentWorld?) -> Unit,
+    onSelectLesson: (ContentLesson) -> Unit,
     onElements: () -> Unit
 ) {
     if (selectedWorld == null) {
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             item { Text("Wähle deine nächste Entdeckung.", color = Color.Gray) }
-            items(learningWorlds) { world -> WorldCard(world, progress) { onSelectWorld(world) } }
+            items(worlds) { world -> WorldCard(world, progress) { onSelectWorld(world) } }
         }
     } else {
         Column(Modifier.fillMaxSize()) {
@@ -315,20 +301,31 @@ private fun WorldsScreen(
                 }
             }
             LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                items(selectedWorld.lessons) { lesson ->
-                    val done = lesson.id in progress.completed
-                    Surface(onClick = { onSelectLesson(lesson) }, shape = RoundedCornerShape(18.dp), color = Color.White, shadowElevation = 1.dp) {
-                        Row(Modifier.fillMaxWidth().padding(15.dp), verticalAlignment = Alignment.CenterVertically) {
-                            Surface(color = selectedWorld.color, shape = CircleShape, modifier = Modifier.size(52.dp)) {
-                                Box(contentAlignment = Alignment.Center) { Text(lesson.symbol, color = Ink, fontSize = 19.sp, fontWeight = FontWeight.Bold) }
+                selectedWorld.modules.forEach { module ->
+                    item {
+                        val moduleDone = module.lessons.count { it.id in progress.completedLessonIds }
+                        Surface(shape = RoundedCornerShape(16.dp), color = Color(0xFFEDE7FA)) {
+                            Column(Modifier.fillMaxWidth().padding(horizontal = 15.dp, vertical = 12.dp)) {
+                                Text(module.title, color = Ink, fontWeight = FontWeight.ExtraBold)
+                                Text("${module.description} · ${moduleDone}/${module.lessons.size} Lektionen · ${module.difficulty.name.lowercase().replaceFirstChar(Char::uppercase)}", color = Color(0xFF6B6178), fontSize = 11.sp)
                             }
-                            Spacer(Modifier.width(13.dp))
-                            Column(Modifier.weight(1f)) {
-                                Text(lesson.title, color = Ink, fontWeight = FontWeight.Bold)
-                                Text(lesson.subtitle, color = Color.Gray, fontSize = 12.sp)
-                                Text("+${lesson.xpPerCorrect} XP je richtige Antwort · +${lesson.completionBonus} XP Abschluss", color = Purple, fontSize = 10.sp)
+                        }
+                    }
+                    items(module.lessons) { lesson ->
+                        val done = lesson.id in progress.completedLessonIds
+                        Surface(onClick = { onSelectLesson(lesson) }, shape = RoundedCornerShape(18.dp), color = Color.White, shadowElevation = 1.dp) {
+                            Row(Modifier.fillMaxWidth().padding(15.dp), verticalAlignment = Alignment.CenterVertically) {
+                                Surface(color = selectedWorld.color, shape = CircleShape, modifier = Modifier.size(52.dp)) {
+                                    Box(contentAlignment = Alignment.Center) { Text(lesson.symbol, color = Ink, fontSize = 19.sp, fontWeight = FontWeight.Bold) }
+                                }
+                                Spacer(Modifier.width(13.dp))
+                                Column(Modifier.weight(1f)) {
+                                    Text(lesson.title, color = Ink, fontWeight = FontWeight.Bold)
+                                    Text(lesson.subtitle, color = Color.Gray, fontSize = 12.sp)
+                                    Text("${lesson.estimatedMinutes} Min. · ${lesson.difficulty.name.lowercase().replaceFirstChar(Char::uppercase)} · +${lesson.xpPerCorrect} XP je Antwort", color = Purple, fontSize = 10.sp)
+                                }
+                                Text(if (done) "✓" else "→", color = if (done) Mint else Purple, fontWeight = FontWeight.Bold, fontSize = 20.sp)
                             }
-                            Text(if (done) "✓" else "→", color = if (done) Mint else Purple, fontWeight = FontWeight.Bold, fontSize = 20.sp)
                         }
                     }
                 }
@@ -338,8 +335,8 @@ private fun WorldsScreen(
 }
 
 @Composable
-private fun WorldCard(world: LearningWorld, progress: ProgressSnapshot, onClick: () -> Unit) {
-    val done = world.lessons.count { it.id in progress.completed }
+private fun WorldCard(world: ContentWorld, progress: LearningProgress, onClick: () -> Unit) {
+    val done = world.lessons.count { it.id in progress.completedLessonIds }
     Surface(onClick = onClick, shape = RoundedCornerShape(22.dp), color = Color.White, shadowElevation = 2.dp) {
         Column(Modifier.fillMaxWidth().padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -384,9 +381,9 @@ private fun SectionTitle(title: String) {
 }
 
 @Composable
-private fun ProgressScreen(progress: ProgressSnapshot) {
-    val total = learningWorlds.sumOf { it.lessons.size }
-    val done = learningWorlds.sumOf { world -> world.lessons.count { it.id in progress.completed } }
+private fun ProgressScreen(progress: LearningProgress, worlds: List<ContentWorld>) {
+    val total = worlds.sumOf { it.lessons.size }
+    val done = worlds.sumOf { world -> world.lessons.count { it.id in progress.completedLessonIds } }
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         item {
             Surface(shape = RoundedCornerShape(24.dp), color = Purple) {
@@ -406,11 +403,11 @@ private fun ProgressScreen(progress: ProgressSnapshot) {
                 }
             }
         }
-        learningWorlds.forEach { world ->
+        worlds.forEach { world ->
             item { SectionTitle("${world.emoji}  ${world.name.uppercase()}") }
             items(world.lessons) { lesson ->
-                val isDone = lesson.id in progress.completed
-                val best = progress.bestScores[lesson.id]
+                val isDone = lesson.id in progress.completedLessonIds
+                val best = progress.bestQuizScores[lesson.id]
                 Surface(shape = RoundedCornerShape(17.dp), color = Color.White) {
                     Row(Modifier.fillMaxWidth().padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
@@ -430,8 +427,46 @@ private fun ProgressScreen(progress: ProgressSnapshot) {
 }
 
 @Composable
+private fun LessonSectionCard(section: LessonSection) {
+    val (background, accent) = when (section.type) {
+        SectionType.FORMULA -> Color(0xFFEDE7FA) to Purple
+        SectionType.EXAMPLE -> Color(0xFFE8F6EF) to Color(0xFF24765C)
+        SectionType.WARNING -> Color(0xFFFFF0D8) to Color(0xFF9A5A00)
+        SectionType.APPLICATION -> Color(0xFFE5F3FA) to Color(0xFF27647A)
+        else -> Color.White to Purple
+    }
+    Surface(shape = RoundedCornerShape(18.dp), color = background, border = BorderStroke(1.dp, accent.copy(alpha = .14f))) {
+        Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(section.type.name.replace('_', ' '), color = accent, fontSize = 9.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 1.sp)
+            if (section.heading.isNotBlank()) Text(section.heading, color = Ink, fontWeight = FontWeight.Bold, fontSize = 15.sp)
+            Text(section.content, color = Ink, fontSize = if (section.type == SectionType.FORMULA) 16.sp else 14.sp, lineHeight = 21.sp)
+        }
+    }
+}
+
+@Composable
+private fun ContentLoadingScreen() {
+    Box(Modifier.fillMaxSize().background(Cream), contentAlignment = Alignment.Center) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            CircularProgressIndicator(color = Purple)
+            Spacer(Modifier.height(12.dp))
+            Text("Wissenswelten werden geladen …", color = Ink)
+        }
+    }
+}
+
+@Composable
+private fun ContentUnavailableScreen(issues: List<de.wissenswelten.app.domain.content.ContentIssue>) {
+    Column(Modifier.fillMaxSize().background(Cream).padding(24.dp), verticalArrangement = Arrangement.Center) {
+        Text("Lerninhalte konnten nicht geladen werden", color = Ink, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+        Spacer(Modifier.height(8.dp))
+        Text(issues.firstOrNull()?.message ?: "Das Inhaltsmanifest enthält keine Lernwelten.", color = Color.DarkGray)
+    }
+}
+
+@Composable
 private fun LessonScreen(
-    lesson: Lesson,
+    lesson: ContentLesson,
     alreadyDone: Boolean,
     bestScore: Int,
     onCorrectAnswer: () -> Unit,
@@ -458,20 +493,35 @@ private fun LessonScreen(
             if (!finished) {
                 Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 18.dp)) {
                     Text("DEIN LERNZIEL", color = Purple, fontWeight = FontWeight.ExtraBold, fontSize = 10.sp, letterSpacing = 1.4.sp)
-                    Text(lesson.objective, color = Ink, fontSize = 15.sp, lineHeight = 22.sp)
+                    lesson.learningObjectives.forEach { objective ->
+                        Text("• ${objective.text}", color = Ink, fontSize = 15.sp, lineHeight = 22.sp)
+                    }
                     Spacer(Modifier.height(14.dp))
                     Surface(shape = RoundedCornerShape(22.dp), color = Color.White) {
-                        Column(Modifier.fillMaxWidth().padding(18.dp)) {
+                        Column(Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
                             Text(lesson.symbol, color = Purple, fontSize = 38.sp, fontWeight = FontWeight.ExtraBold)
                             Text(lesson.introduction, color = Ink, fontSize = 14.sp, lineHeight = 21.sp)
-                            Spacer(Modifier.height(12.dp))
-                            Text("WISSEN KOMPAKT", color = Purple, fontSize = 10.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 1.1.sp)
-                            Spacer(Modifier.height(5.dp))
-                            Text(lesson.explanation, color = Ink, fontSize = 14.sp, lineHeight = 21.sp)
-                            Spacer(Modifier.height(12.dp))
-                            Text("BEISPIEL", color = Purple, fontSize = 10.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 1.1.sp)
-                            Spacer(Modifier.height(5.dp))
-                            Text(lesson.example, color = Ink, fontSize = 14.sp, lineHeight = 21.sp)
+                        }
+                    }
+                    Spacer(Modifier.height(10.dp))
+                    lesson.sections.forEach { section -> LessonSectionCard(section) }
+                    if (lesson.summary.isNotEmpty()) {
+                        Surface(shape = RoundedCornerShape(18.dp), color = Color(0xFFE8F6EF)) {
+                            Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                                Text("DAS NIMMST DU MIT", color = Color(0xFF24765C), fontSize = 10.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 1.sp)
+                                lesson.summary.forEach { Text("• $it", color = Ink, fontSize = 13.sp, lineHeight = 19.sp) }
+                            }
+                        }
+                    }
+                    if (lesson.sources.isNotEmpty()) {
+                        val uriHandler = LocalUriHandler.current
+                        Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                            Text("WEITERLESEN", color = Purple, fontSize = 10.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 1.sp)
+                            lesson.sources.forEach { source ->
+                                TextButton(onClick = { runCatching { uriHandler.openUri(source.url) } }) {
+                                    Text("${source.title} · ${source.institution}", textAlign = TextAlign.Start)
+                                }
+                            }
                         }
                     }
                     Spacer(Modifier.height(16.dp))
@@ -591,4 +641,8 @@ private fun LessonScreen(
     }
 }
 
-private fun worldFor(lesson: Lesson): LearningWorld = learningWorlds.first { world -> world.lessons.any { it.id == lesson.id } }
+private fun worldFor(lesson: ContentLesson, worlds: List<ContentWorld>): ContentWorld =
+    worlds.firstOrNull { world -> world.lessons.any { it.id == lesson.id } } ?: worlds.first()
+
+private val ContentWorld.color: Color
+    get() = runCatching { Color(android.graphics.Color.parseColor(colorHex)) }.getOrDefault(Purple)
