@@ -38,6 +38,7 @@ import de.wissenswelten.app.domain.content.LearningModule
 import de.wissenswelten.app.domain.content.LearningProgress
 import de.wissenswelten.app.domain.content.LessonSection
 import de.wissenswelten.app.domain.content.SectionType
+import de.wissenswelten.app.ui.math.LinearAlgebraVisualization
 import de.wissenswelten.app.domain.content.Lesson as ContentLesson
 import de.wissenswelten.app.domain.content.LearningWorld as ContentWorld
 import kotlinx.coroutines.Dispatchers
@@ -197,8 +198,10 @@ private fun HomeScreen(
 ) {
     val total = worlds.sumOf { it.lessons.size }
     val completeCount = worlds.sumOf { world -> world.lessons.count { it.id in progress.completedLessonIds } }
-    val nextLesson = worlds.flatMap { it.lessons }.firstOrNull { it.id !in progress.completedLessonIds }
-        ?: worlds.first().lessons.first()
+    val nextLesson = worlds.flatMap { it.lessons }.firstOrNull { lesson ->
+        lesson.id !in progress.completedLessonIds &&
+            lesson.prerequisiteLessonIds.all { it in progress.completedLessonIds }
+    } ?: worlds.first().lessons.first()
 
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         item {
@@ -313,18 +316,62 @@ private fun WorldsScreen(
                     }
                     items(module.lessons) { lesson ->
                         val done = lesson.id in progress.completedLessonIds
-                        Surface(onClick = { onSelectLesson(lesson) }, shape = RoundedCornerShape(18.dp), color = Color.White, shadowElevation = 1.dp) {
+                        val missingPrerequisites = lesson.prerequisiteLessonIds.filterNot {
+                            it in progress.completedLessonIds
+                        }
+                        val available = done || missingPrerequisites.isEmpty()
+                        val missingTitles = missingPrerequisites.map { prerequisiteId ->
+                            selectedWorld.lessons.firstOrNull { it.id == prerequisiteId }?.title ?: prerequisiteId
+                        }
+                        Surface(
+                            onClick = { if (available) onSelectLesson(lesson) },
+                            enabled = available,
+                            shape = RoundedCornerShape(18.dp),
+                            color = Color.White,
+                            shadowElevation = if (available) 1.dp else 0.dp
+                        ) {
                             Row(Modifier.fillMaxWidth().padding(15.dp), verticalAlignment = Alignment.CenterVertically) {
-                                Surface(color = selectedWorld.color, shape = CircleShape, modifier = Modifier.size(52.dp)) {
-                                    Box(contentAlignment = Alignment.Center) { Text(lesson.symbol, color = Ink, fontSize = 19.sp, fontWeight = FontWeight.Bold) }
+                                Surface(
+                                    color = selectedWorld.color.copy(alpha = if (available) 1f else 0.45f),
+                                    shape = CircleShape,
+                                    modifier = Modifier.size(52.dp)
+                                ) {
+                                    Box(contentAlignment = Alignment.Center) {
+                                        Text(lesson.symbol, color = Ink, fontSize = 19.sp, fontWeight = FontWeight.Bold)
+                                    }
                                 }
                                 Spacer(Modifier.width(13.dp))
                                 Column(Modifier.weight(1f)) {
-                                    Text(lesson.title, color = Ink, fontWeight = FontWeight.Bold)
+                                    Text(lesson.title, color = if (available) Ink else Ink.copy(alpha = 0.55f), fontWeight = FontWeight.Bold)
                                     Text(lesson.subtitle, color = Color.Gray, fontSize = 12.sp)
-                                    Text("${lesson.estimatedMinutes} Min. · ${lesson.difficulty.name.lowercase().replaceFirstChar(Char::uppercase)} · +${lesson.xpPerCorrect} XP je Antwort", color = Purple, fontSize = 10.sp)
+                                    Text(
+                                        "${lesson.estimatedMinutes} Min. · ${lesson.difficulty.name.lowercase().replaceFirstChar(Char::uppercase)} · +${lesson.xpPerCorrect} XP je Antwort",
+                                        color = Purple,
+                                        fontSize = 10.sp
+                                    )
+                                    if (!available) {
+                                        Text(
+                                            "Voraussetzung: ${missingTitles.joinToString()}",
+                                            color = Color(0xFF766E80),
+                                            fontSize = 10.sp
+                                        )
+                                        Text(
+                                            "Warum: ${lesson.prerequisiteReason}",
+                                            color = Color(0xFF766E80),
+                                            fontSize = 10.sp
+                                        )
+                                    }
                                 }
-                                Text(if (done) "✓" else "→", color = if (done) Mint else Purple, fontWeight = FontWeight.Bold, fontSize = 20.sp)
+                                Text(
+                                    when {
+                                        done -> "✓"
+                                        available -> "→"
+                                        else -> "🔒"
+                                    },
+                                    color = if (done) Mint else if (available) Purple else Color.Gray,
+                                    fontWeight = FontWeight.Bold,
+                                    fontSize = 18.sp
+                                )
                             }
                         }
                     }
@@ -504,6 +551,8 @@ private fun LessonScreen(
                         }
                     }
                     Spacer(Modifier.height(10.dp))
+                    LinearAlgebraVisualization(lesson.visualization)
+                    if (lesson.visualization != null) Spacer(Modifier.height(10.dp))
                     lesson.sections.forEach { section -> LessonSectionCard(section) }
                     if (lesson.summary.isNotEmpty()) {
                         Surface(shape = RoundedCornerShape(18.dp), color = Color(0xFFE8F6EF)) {

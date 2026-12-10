@@ -1,16 +1,20 @@
 # Wissenswelten
 
-Wissenswelten ist eine offline nutzbare Android-Lernapp für Mathematik, Chemie und Physik. Die Oberfläche verwendet Kotlin, Jetpack Compose und Material 3. Lerninhalte liegen als versionierte JSON-Dateien in den App-Assets und können ohne Änderungen am Kotlin-Code erweitert werden.
+Wissenswelten ist eine offline nutzbare Android-Lernapp für Mathematik, Chemie und Physik. Die Oberfläche verwendet Kotlin, Jetpack Compose und Material 3. Lerninhalte liegen als versionierte JSON-Dateien in den App-Assets und können unabhängig von der UI ergänzt werden.
 
 ## Funktionen
 
 - Drei Lernwelten mit Modulen, Lernzielen, strukturierten Erklärabschnitten und Quizfragen
-- 41 Mathematiklektionen in zehn Modulen mit insgesamt 205 Quizfragen
-- Erhaltene Einstiegslektionen aus Chemie und Physik; insgesamt 53 Lektionen und 225 Quizfragen im Katalog
+- 57 Mathematiklektionen in 15 Modulen mit insgesamt 305 Quizfragen
+- Lineare Algebra als Lernpfad mit sechs aufeinander aufbauenden Modulen, 20 Lektionen und 120 Fragen
+- Chemie- und Physiklektionen sowie das interaktive Periodensystem mit 118 Elementen
 - Sofortiges Quizfeedback, zufällige Reihenfolge der Antwortoptionen, XP und einmalige Abschlussboni
 - Lokal gespeicherte XP, Abschlüsse und beste Quizresultate
-- Interaktives Periodensystem mit 118 Elementen, Suche, Stofffamilienfilter und Detailansicht
+- Voraussetzungssperren mit Begründung; abgeschlossene Lektionen bleiben stets wiederholbar
+- Vektoraddition, editierbare 2D-Matrizen, Transformationen, Determinantenflächen und Eigenrichtungen als Compose-Visualisierungen
 - Offlinebetrieb ohne Konto und ohne Netzwerkberechtigung
+
+Der gesamte Katalog umfasst 69 Lektionen und 325 Quizfragen; davon entfallen 57 Lektionen und 305 Fragen auf Mathematik. Die Lineare Algebra orientiert sich didaktisch an den bereitgestellten 16 Transkripten von *3Blue1Brown – Essence of Linear Algebra*. Alle Erklärungen und Aufgaben sind eigenständig formuliert.
 
 ## Technische Basis
 
@@ -20,43 +24,58 @@ Wissenswelten ist eine offline nutzbare Android-Lernapp für Mathematik, Chemie 
 - Java/Kotlin Bytecode-Ziel 17
 - `compileSdk` und `targetSdk`: 35; `minSdk`: 26
 - Compose BOM 2024.12.01, Material 3
+- App-Version: 1.2 (versionCode 3)
 
-Die Konfiguration wurde mit `app:assembleDebug` gebaut. Für lokale Builds werden Android SDK Platform 35 und ein JDK mit Java-17-Kompatibilität benötigt. `local.properties` wird lokal vom Android SDK verwendet und nicht versioniert.
+Für lokale Builds werden Android SDK Platform 35 und ein JDK mit Java-17-Kompatibilität benötigt. `local.properties` bleibt lokal und ist von Git ausgeschlossen.
 
 ## Projektstruktur
 
 ```text
 app/src/main/assets/content/
-  manifest.json                 # Einstiegspunkt, Lernwelten und Schema-/Content-Version
-  mathematics/                  # zehn Module mit Lektionen als JSON
+  manifest.json                 # Einstiegspunkt, Lernwelten und Content-Version
+  mathematics/                  # Module und Lektionen als JSON
+    linear_algebra.json         # Vektoren, Linearkombinationen und Basis
+    linear_transformations.json # Transformationen und Matrizen
+    linear_systems.json         # Determinanten, Rang und Gleichungssysteme
+    vector_products.json        # Skalarprodukt, Dualität und Kreuzprodukt
+    eigenvalues.json            # Basiswechsel und Eigenwerte
+    abstract_vector_spaces.json # Funktionen und abstrakte Räume
   chemistry/                    # Chemie-Module und Lektionen
   physics/                      # Physik-Module und Lektionen
 app/src/main/java/de/wissenswelten/app/
   data/content/                 # AssetContentRepository und ContentValidator
-  data/progress/                # Fortschrittsspeicherung mit kompatiblen Preferences-Schlüsseln
-  domain/content/               # Inhaltstypen und LearningProgress
-  MainActivity.kt               # Compose-Navigation und Darstellung
+  data/progress/                # Fortschrittsspeicherung mit kompatiblen Preferences
+  domain/content/               # Inhaltstypen, Lernpfad und Fortschritt
+  ui/math/                      # Wiederverwendbare Compose-Visualisierungen
+  MainActivity.kt               # Compose-Navigation und Lektionen
   Elements.kt                   # Elementdaten des Periodensystems
   PeriodicTableScreen.kt        # Periodensystem-UI
 
+docs/CONTENT_AUTHORING.md       # Anleitung für neue Lerninhalte
 tools/validate_content.py       # Offline-Prüfung aller Content-Dateien
 ```
 
-`AssetContentRepository` liest das Root-Manifest, danach die Manifestdateien der Lernwelten und die dort referenzierten Moduldateien. Es sortiert Inhalte nach ihrer Manifestreihenfolge und stellt der UI dieselbe Schnittstelle für alle Fächer bereit. Nicht lesbare Module oder einzelne Lektionen werden übersprungen und als `ContentIssue` im Katalog gemeldet; ein defekter Eintrag beendet nicht den App-Prozess. Die Oberfläche rendert die Abschnittstypen wie Definition, Formel, Beispiel, Warnung und Anwendung unterschiedlich.
+## Wissensarchitektur
 
-Der Lernfortschritt ist von den JSON-Inhalten getrennt. Bestehende Preferences-Namen (`learning`, `xp`, `completed`, `best_scores`) und Lektionen-IDs bleiben erhalten; bereits abgeschlossene Lektionen gelten als bereits bonifiziert. Die frühere Physik-ID `phys_v` wird beim Lesen auf `phys_motion` abgebildet.
+`AssetContentRepository` liest das Root-Manifest, danach die Lernwelt-Manifeste und die referenzierten Moduldateien. Es liefert für alle Lernwelten dieselben Domain-Modelle. Nicht lesbare Module oder einzelne Lektionen werden übersprungen und als `ContentIssue` gemeldet; ein defekter Eintrag beendet nicht den App-Prozess.
 
-## Lerninhalte erweitern
+Eine Lektion kann Voraussetzungen über stabile Lektions-IDs angeben. Der Validator prüft unbekannte IDs und Zyklen. Die UI zeigt bei gesperrten Lektionen sowohl die fehlenden Themen als auch den fachlichen Grund. Abgeschlossene Lektionen bleiben unabhängig von neuen Voraussetzungen geöffnet.
 
-Die Anleitung mit JSON-Schema, Arbeitsablauf und einem vollständigen Muster steht in [docs/CONTENT_AUTHORING.md](docs/CONTENT_AUTHORING.md). Ein isoliertes gültiges Beispiel ist unter [docs/example_lesson.json](docs/example_lesson.json) abgelegt.
+Die Visualisierungen werden über das optionale JSON-Feld `visualization` gewählt. Unterstützt werden `VECTOR_ADDITION`, `LINEAR_TRANSFORMATION`, `DETERMINANT` und `EIGENVECTOR`. Matrixwerte und Flächen werden aus denselben Zahlen berechnet, die in der Darstellung angezeigt werden.
 
-Nach Änderungen an Inhalten zuerst den Validator ausführen:
+Der Lernfortschritt ist vom Content getrennt. Bestehende Preferences-Namen (`learning`, `xp`, `completed`, `best_scores`) und die vorhandenen Lektions-IDs bleiben erhalten; bereits abgeschlossene Lektionen bekommen keinen doppelten Abschlussbonus. Die frühere Physik-ID `phys_v` wird beim Lesen auf `phys_motion` abgebildet.
+
+## Inhalte ergänzen und prüfen
+
+Die Anleitung mit Modulreihenfolge, JSON-Feldern, Lernvoraussetzungen, Visualisierungstypen, Quellenpflege und Quizregeln steht in [docs/CONTENT_AUTHORING.md](docs/CONTENT_AUTHORING.md). Ein vollständiges JSON-Muster befindet sich in [docs/example_lesson.json](docs/example_lesson.json).
+
+Nach Content-Änderungen ausführen:
 
 ```powershell
 python tools/validate_content.py
 ```
 
-Der Validator kontrolliert JSON-Syntax, eindeutige IDs und Reihenfolgen, Modul-/Lektionsreferenzen, Pflichttexte, Abschnittstypen, Quellenlinks sowie Quizantworten. Er prüft außerdem den Mindestumfang von 30 Mathematiklektionen und 150 Mathematikfragen; derzeit enthält die Bibliothek 41 Lektionen und 205 Mathematikfragen.
+Der Validator prüft JSON-Syntax, eindeutige IDs und Reihenfolgen, Modul- und Voraussetzung-Referenzen, Zyklen, Pflichttexte, Abschnittstypen, Quellenlinks sowie Quizantworten. Er kontrolliert außerdem den vorgesehenen Mindestumfang der Mathematikbibliothek.
 
 ## Build und Tests unter Windows
 
@@ -73,10 +92,10 @@ Die Debug-APK wird hier erzeugt:
 app/build/outputs/apk/debug/app-debug.apk
 ```
 
-`local.properties` muss auf das lokale Android SDK zeigen und bleibt aus Git ausgeschlossen.
+`local.properties` muss auf das lokale Android SDK zeigen und wird nicht versioniert.
 
 ## Fachquellen
 
-Die JSON-Lektionen enthalten pro Thema nachvollziehbare Quellenangaben. Verwendet werden unter anderem [OpenStax College Algebra 2e](https://openstax.org/books/college-algebra-2e/pages/index), [OpenStax Precalculus 2e](https://openstax.org/books/precalculus-2e/pages/index), [OpenStax Calculus Volume 1](https://openstax.org/books/calculus-volume-1/pages/index), [OpenStax Introductory Statistics 2e](https://openstax.org/books/introductory-statistics-2e/pages/index), [MIT OpenCourseWare Linear Algebra](https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/) und [Serlo Mathematik](https://de.serlo.org/mathe/1385/zahlen-und-groessen). Die Erklärungen sind eigenständig formuliert.
+Die lineare-Algebra-Lernstrecke nutzt die bereitgestellten Transkripte als didaktische Referenz und verweist auf [3Blue1Brown – Linear Algebra](https://www.3blue1brown.com/topics/linear-algebra). Weitere Mathematikquellen sind unter anderem [OpenStax College Algebra 2e](https://openstax.org/books/college-algebra-2e/pages/index), [OpenStax Precalculus 2e](https://openstax.org/books/precalculus-2e/pages/index), [OpenStax Calculus Volume 1](https://openstax.org/books/calculus-volume-1/pages/index), [OpenStax Introductory Statistics 2e](https://openstax.org/books/introductory-statistics-2e/pages/index), [MIT OpenCourseWare Linear Algebra](https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/) und [Serlo Mathematik](https://de.serlo.org/mathe/1385/zahlen-und-groessen). Die Erklärungen sind eigenständig formuliert.
 
 Für die Elementdaten siehe die Hinweise und Quellen in [PeriodicTableScreen.kt](app/src/main/java/de/wissenswelten/app/PeriodicTableScreen.kt) und [Elements.kt](app/src/main/java/de/wissenswelten/app/Elements.kt).
