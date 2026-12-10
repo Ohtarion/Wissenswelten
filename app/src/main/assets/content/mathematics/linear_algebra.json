@@ -1,0 +1,799 @@
+{
+  "schemaVersion": 1,
+  "id": "linear_algebra",
+  "worldId": "math",
+  "title": "Vektoren und ihre Grundlagen",
+  "description": "Vektoren, Linearkombinationen, Spann und Basis",
+  "order": 9,
+  "difficulty": "BEGINNER",
+  "lessons": [
+    {
+      "id": "vectors_intro",
+      "worldId": "math",
+      "moduleId": "linear_algebra",
+      "title": "Was ist ein Vektor?",
+      "subtitle": "Pfeil, Zahlenliste und abstrakter Baustein",
+      "symbol": "v⃗",
+      "difficulty": "INTERMEDIATE",
+      "estimatedMinutes": 12,
+      "order": 1,
+      "learningObjectives": [
+        {
+          "id": "vectors_intro_objective_1",
+          "text": "Vektoren in Physik, Informatik und Mathematik unterscheiden."
+        },
+        {
+          "id": "vectors_intro_objective_2",
+          "text": "Koordinaten als Komponenten eines freien Pfeils deuten."
+        },
+        {
+          "id": "vectors_intro_objective_3",
+          "text": "Vektoraddition und Skalierung geometrisch erklären."
+        }
+      ],
+      "introduction": "Ein Vektor kann als gerichteter Pfeil, als geordnete Zahlenliste oder als abstraktes Objekt mit Additions- und Skalierungsregeln auftreten. Diese Sichtweisen beschreiben denselben mathematischen Gegenstand aus verschiedenen Blickwinkeln.",
+      "sections": [
+        {
+          "type": "CONCEPT",
+          "heading": "Pfeil in der Physik",
+          "content": "Ein freier Vektor beschreibt Richtung und Betrag einer Verschiebung oder Kraft. Verschiebt man den Pfeil parallel, bleibt der Vektor derselbe; entscheidend ist die Bewegung vom Anfang zum Ende."
+        },
+        {
+          "type": "DEFINITION",
+          "heading": "Zahlenliste in Koordinaten",
+          "content": "In einer gewählten Basis beschreiben Komponenten, wie stark jeder Basisvektor skaliert wird. In ℝ² ist (3,2)=3e₁+2e₂. Erst die Basis legt fest, was die Zahlen räumlich bedeuten."
+        },
+        {
+          "type": "EXPLANATION",
+          "heading": "Mathematik abstrahiert die Form",
+          "content": "Für viele Rechnungen zählt, dass Objekte sinnvoll addiert und mit Zahlen skaliert werden können. Darum kann derselbe Begriff später auch Funktionen oder Polynome umfassen."
+        },
+        {
+          "type": "FORMULA",
+          "heading": "Addition und Skalierung",
+          "content": "(a,b)+(c,d)=(a+c,b+d), λ(a,b)=(λa,λb). Die Addition entspricht dem Aneinanderlegen von Bewegungen; ein negatives λ kehrt die Pfeilrichtung um."
+        },
+        {
+          "type": "EXAMPLE",
+          "heading": "Zwei Bewegungen zusammensetzen",
+          "content": "Eine Bewegung um (2,1) gefolgt von (−1,3) ergibt (1,4). Für (2,1) gilt die Länge √5; die Lage des gezeichneten Pfeils spielt dabei keine Rolle."
+        }
+      ],
+      "summary": [
+        "Vektoren lassen sich als Pfeile oder Koordinatenlisten darstellen.",
+        "Koordinaten brauchen eine gewählte Basis.",
+        "Addition und Skalierung sind die grundlegenden Vektoroperationen."
+      ],
+      "questions": [
+        {
+          "id": "vectors_q1",
+          "prompt": "Berechne (1,2)+(3,−1).",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "(4,1)",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "(4,3)",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "(2,1)",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "(3,−2)",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Komponentenweise addieren: (1+3,2−1)=(4,1).",
+          "difficulty": "ADVANCED"
+        },
+        {
+          "id": "vectors_q2",
+          "prompt": "Wie groß ist der Betrag von (3,4)?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "5",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "7",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "√7",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "12",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "√(3²+4²)=√25=5.",
+          "difficulty": "ADVANCED"
+        },
+        {
+          "id": "vectors_q3",
+          "prompt": "Was ergibt 2·(−1,3)?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "(−2,6)",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "(1,6)",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "(−2,3)",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "(−1,6)",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Jede Komponente wird mit 2 multipliziert.",
+          "difficulty": "ADVANCED"
+        },
+        {
+          "id": "vectors_q4",
+          "prompt": "Was bedeutet der Nullvektor geometrisch?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "Er hat Länge 0 und keine festgelegte Richtung.",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "Er zeigt immer nach rechts.",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "Er hat Länge 1.",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Er ist in jeder Richtung verschieden.",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Seine Komponenten sind null, daher ist sein Betrag null.",
+          "difficulty": "ADVANCED"
+        },
+        {
+          "id": "vectors_q5",
+          "prompt": "Welche Vektoren sind gleich?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "Zwei Pfeile mit gleicher Richtung und Länge, unabhängig vom Startpunkt.",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "Nur Pfeile mit gleichem Startpunkt.",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "Alle Pfeile gleicher Richtung.",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Vektoren mit gleicher x-Komponente.",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Ein freier Vektor wird durch Richtung und Betrag bestimmt, nicht durch seine Lage.",
+          "difficulty": "ADVANCED"
+        },
+        {
+          "id": "vectors_intro_new_q1",
+          "prompt": "Zwei Pfeile haben dieselbe Richtung und Länge, aber verschiedene Startpunkte. Sind sie als freie Vektoren gleich?",
+          "answers": [
+            {
+              "id": "vectors_intro_new_q1_a1",
+              "text": "Ja",
+              "isCorrect": true
+            },
+            {
+              "id": "vectors_intro_new_q1_a2",
+              "text": "Nein, ein Vektor ist an seinen Startpunkt gebunden",
+              "isCorrect": false
+            },
+            {
+              "id": "vectors_intro_new_q1_a3",
+              "text": "Nur wenn ihre Koordinaten null sind",
+              "isCorrect": false
+            },
+            {
+              "id": "vectors_intro_new_q1_a4",
+              "text": "Nur in ℝ³",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Ein freier Vektor wird durch seine Verschiebung, also Richtung und Betrag, bestimmt.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "vectors_intro_new_q2",
+          "prompt": "Was ist (2,1)+(−1,3)?",
+          "answers": [
+            {
+              "id": "vectors_intro_new_q2_a1",
+              "text": "(1,4)",
+              "isCorrect": true
+            },
+            {
+              "id": "vectors_intro_new_q2_a2",
+              "text": "(3,4)",
+              "isCorrect": false
+            },
+            {
+              "id": "vectors_intro_new_q2_a3",
+              "text": "(1,2)",
+              "isCorrect": false
+            },
+            {
+              "id": "vectors_intro_new_q2_a4",
+              "text": "(−2,3)",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Komponentenweise: (2−1,1+3)=(1,4).",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "vectors_intro_new_q3",
+          "prompt": "Welche Aussage über (3,2)=3e₁+2e₂ ist richtig?",
+          "answers": [
+            {
+              "id": "vectors_intro_new_q3_a1",
+              "text": "Die Koordinaten geben Beiträge der gewählten Basisvektoren an",
+              "isCorrect": true
+            },
+            {
+              "id": "vectors_intro_new_q3_a2",
+              "text": "(3,2) ist unabhängig von jeder Basisdarstellung",
+              "isCorrect": false
+            },
+            {
+              "id": "vectors_intro_new_q3_a3",
+              "text": "Die Zahlen 3 und 2 sind immer Längen",
+              "isCorrect": false
+            },
+            {
+              "id": "vectors_intro_new_q3_a4",
+              "text": "e₁ und e₂ müssen parallel sein",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Die Komponenten sind Skalare vor den Basisvektoren.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "vectors_intro_new_q4",
+          "prompt": "Was bewirkt die Skalierung −1·v?",
+          "answers": [
+            {
+              "id": "vectors_intro_new_q4_a1",
+              "text": "Sie kehrt v um und erhält seine Länge",
+              "isCorrect": true
+            },
+            {
+              "id": "vectors_intro_new_q4_a2",
+              "text": "Sie macht v doppelt so lang",
+              "isCorrect": false
+            },
+            {
+              "id": "vectors_intro_new_q4_a3",
+              "text": "Sie dreht v stets um 90°",
+              "isCorrect": false
+            },
+            {
+              "id": "vectors_intro_new_q4_a4",
+              "text": "Sie ergibt immer den Nullvektor",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Ein Faktor −1 spiegelt den Pfeil am Ursprung.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "vectors_intro_new_q5",
+          "prompt": "Welche Beschreibung passt am besten zur mathematischen Abstraktion eines Vektors?",
+          "answers": [
+            {
+              "id": "vectors_intro_new_q5_a1",
+              "text": "Ein Objekt mit passenden Additions- und Skalierungsoperationen",
+              "isCorrect": true
+            },
+            {
+              "id": "vectors_intro_new_q5_a2",
+              "text": "Ausschließlich ein Pfeil in ℝ²",
+              "isCorrect": false
+            },
+            {
+              "id": "vectors_intro_new_q5_a3",
+              "text": "Ausschließlich eine Zahlenliste mit zwei Einträgen",
+              "isCorrect": false
+            },
+            {
+              "id": "vectors_intro_new_q5_a4",
+              "text": "Ein Objekt, das nur multipliziert werden kann",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Die abstrakte Sicht konzentriert sich auf die Operationen und ihre Regeln.",
+          "difficulty": "INTERMEDIATE"
+        }
+      ],
+      "xpPerCorrect": 5,
+      "completionBonus": 20,
+      "sources": [
+        {
+          "title": "Linear Algebra (18.06SC)",
+          "institution": "MIT OpenCourseWare",
+          "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/",
+          "chapter": "Vektoren"
+        },
+        {
+          "title": "Essence of Linear Algebra",
+          "institution": "3Blue1Brown · Grant Sanderson",
+          "url": "https://www.3blue1brown.com/topics/linear-algebra",
+          "chapter": "Kapitel 1: Vectors"
+        }
+      ],
+      "prerequisites": [],
+      "visualization": "VECTOR_ADDITION"
+    },
+    {
+      "id": "linear_combinations",
+      "worldId": "math",
+      "moduleId": "linear_algebra",
+      "title": "Linearkombinationen",
+      "subtitle": "Vektoren gewichten und zusammenfügen",
+      "symbol": "a·u + b·v",
+      "difficulty": "INTERMEDIATE",
+      "estimatedMinutes": 12,
+      "order": 2,
+      "learningObjectives": [
+        {
+          "id": "linear_combinations_objective_1",
+          "text": "Eine Linearkombination aus Vektoren und Skalaren bilden."
+        },
+        {
+          "id": "linear_combinations_objective_2",
+          "text": "Koeffizienten als Bewegungsanteile deuten."
+        },
+        {
+          "id": "linear_combinations_objective_3",
+          "text": "Die Menge möglicher Kombinationen geometrisch beschreiben."
+        }
+      ],
+      "introduction": "Viele Aufgaben der linearen Algebra fragen, welche Ergebnisse sich aus einer kleinen Auswahl von Richtungen zusammensetzen lassen. Eine Linearkombination macht diese Frage präzise: Jeder Ausgangsvektor wird mit einer Zahl gewichtet, danach werden die Beiträge addiert.",
+      "sections": [
+        {
+          "type": "CONCEPT",
+          "heading": "Vektoren als Bausteine",
+          "content": "Stell dir u und v als zwei mögliche Bewegungen vor. Mit a·u gehst du a-mal in Richtung u; ein negatives a bedeutet, dass du entgegen der Pfeilrichtung gehst. Danach addierst du die Bewegungen Spitze an Anfang. So entsteht ein neuer Vektor."
+        },
+        {
+          "type": "DEFINITION",
+          "heading": "Linearkombination",
+          "content": "Eine Linearkombination von u₁,…,uₖ ist ein Ausdruck a₁u₁+…+aₖuₖ mit Skalaren a₁,…,aₖ. Die Vektoren sind die Bausteine, die Skalare bestimmen ihre Gewichtung. In ℝ² und ℝ³ rechnen wir die Komponenten jeweils getrennt."
+        },
+        {
+          "type": "FORMULA",
+          "heading": "Komponentenrechnung",
+          "content": "Für u=(u₁,u₂) und v=(v₁,v₂) gilt a·u+b·v=(a·u₁+b·v₁, a·u₂+b·v₂). Diese Formel übersetzt das geometrische Addieren in eine verlässliche Rechnung."
+        },
+        {
+          "type": "EXAMPLE",
+          "heading": "Ein Ziel aus zwei Richtungen",
+          "content": "Seien u=(1,1) und v=(1,−1). Dann ergibt 2u+3v=(2,2)+(3,−3)=(5,−1). Geometrisch gehst du zweimal entlang u und dreimal entlang v. Die Zielkoordinaten entstehen erst durch Addition beider Beiträge."
+        },
+        {
+          "type": "APPLICATION",
+          "heading": "Wo das gebraucht wird",
+          "content": "Koordinaten in einer Basis sind Linearkombinationen der Basisvektoren. Auch Kräftegleichgewichte, Mischungen und Matrix-Vektor-Produkte lassen sich so verstehen. Die Koeffizienten verraten, wie viel jeder Baustein beiträgt."
+        }
+      ],
+      "summary": [
+        "Eine Linearkombination gewichtet Vektoren mit Skalaren und addiert sie.",
+        "Negative Koeffizienten kehren eine Richtung um.",
+        "Koordinaten beschreiben Linearkombinationen bezüglich einer gewählten Basis."
+      ],
+      "questions": [
+        {
+          "id": "linear_combinations_q1",
+          "prompt": "Für u=(1,2), v=(2,−1): Was ist 2u−v?",
+          "answers": [
+            {
+              "id": "linear_combinations_q1_a1",
+              "text": "(0,5)",
+              "isCorrect": true
+            },
+            {
+              "id": "linear_combinations_q1_a2",
+              "text": "(4,3)",
+              "isCorrect": false
+            },
+            {
+              "id": "linear_combinations_q1_a3",
+              "text": "(0,3)",
+              "isCorrect": false
+            },
+            {
+              "id": "linear_combinations_q1_a4",
+              "text": "(2,5)",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "2u=(2,4) und −v=(−2,1); komponentenweise addiert ergibt das (0,5).",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "linear_combinations_q2",
+          "prompt": "Was beschreibt der Koeffizient −2 vor einem Vektor u?",
+          "answers": [
+            {
+              "id": "linear_combinations_q2_a1",
+              "text": "Die Gegenrichtung mit doppelter Länge",
+              "isCorrect": true
+            },
+            {
+              "id": "linear_combinations_q2_a2",
+              "text": "Die gleiche Richtung mit halber Länge",
+              "isCorrect": false
+            },
+            {
+              "id": "linear_combinations_q2_a3",
+              "text": "Eine Drehung um 180° ohne Längenänderung",
+              "isCorrect": false
+            },
+            {
+              "id": "linear_combinations_q2_a4",
+              "text": "Den Nullvektor",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Das Minus kehrt die Richtung um, der Betrag 2 verdoppelt die Länge.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "linear_combinations_q3",
+          "prompt": "Welche Aussage ist eine Linearkombination von u und v?",
+          "answers": [
+            {
+              "id": "linear_combinations_q3_a1",
+              "text": "3u−0,5v",
+              "isCorrect": true
+            },
+            {
+              "id": "linear_combinations_q3_a2",
+              "text": "u·v",
+              "isCorrect": false
+            },
+            {
+              "id": "linear_combinations_q3_a3",
+              "text": "|u|+|v|",
+              "isCorrect": false
+            },
+            {
+              "id": "linear_combinations_q3_a4",
+              "text": "u geteilt durch v",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Skalarmultiplikationen und Vektoraddition bilden Linearkombinationen.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "linear_combinations_q4",
+          "prompt": "u=(1,0) und v=(0,1). Welche Koeffizienten ergeben (4,−2)?",
+          "answers": [
+            {
+              "id": "linear_combinations_q4_a1",
+              "text": "4 und −2",
+              "isCorrect": true
+            },
+            {
+              "id": "linear_combinations_q4_a2",
+              "text": "−2 und 4",
+              "isCorrect": false
+            },
+            {
+              "id": "linear_combinations_q4_a3",
+              "text": "2 und 4",
+              "isCorrect": false
+            },
+            {
+              "id": "linear_combinations_q4_a4",
+              "text": "4 und 2",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "4u−2v=(4,−2).",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "linear_combinations_q5",
+          "prompt": "Weshalb ist eine Linearkombination nicht durch eine einzige feste Bewegung bestimmt?",
+          "answers": [
+            {
+              "id": "linear_combinations_q5_a1",
+              "text": "Weil die Skalare verschiedene Gewichtungen erlauben",
+              "isCorrect": true
+            },
+            {
+              "id": "linear_combinations_q5_a2",
+              "text": "Weil Vektoren keine Koordinaten haben",
+              "isCorrect": false
+            },
+            {
+              "id": "linear_combinations_q5_a3",
+              "text": "Weil Addition die Richtung immer löscht",
+              "isCorrect": false
+            },
+            {
+              "id": "linear_combinations_q5_a4",
+              "text": "Weil nur positive Skalare erlaubt sind",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Je nach Koeffizienten entstehen andere gewichtete Summen.",
+          "difficulty": "INTERMEDIATE"
+        }
+      ],
+      "xpPerCorrect": 5,
+      "completionBonus": 20,
+      "sources": [
+        {
+          "title": "Essence of Linear Algebra",
+          "institution": "3Blue1Brown · Grant Sanderson",
+          "url": "https://www.3blue1brown.com/topics/linear-algebra",
+          "chapter": "Kapitel 2: Linear combinations, span, and basis vectors"
+        }
+      ],
+      "prerequisites": [
+        "vectors_intro"
+      ],
+      "visualization": "VECTOR_ADDITION",
+      "prerequisiteReason": "Komponentenrechnung und Skalierung sind nötig, um gewichtete Vektorsummen zu bilden."
+    },
+    {
+      "id": "span_basis",
+      "worldId": "math",
+      "moduleId": "linear_algebra",
+      "title": "Spann, Basis und Dimension",
+      "subtitle": "Welche Richtungen einen Raum aufbauen",
+      "symbol": "span(u,v)",
+      "difficulty": "INTERMEDIATE",
+      "estimatedMinutes": 14,
+      "order": 3,
+      "learningObjectives": [
+        {
+          "id": "span_basis_objective_1",
+          "text": "Den Spann einer Vektormenge erklären."
+        },
+        {
+          "id": "span_basis_objective_2",
+          "text": "Lineare Abhängigkeit von Unabhängigkeit unterscheiden."
+        },
+        {
+          "id": "span_basis_objective_3",
+          "text": "Eine Basis und ihre Dimension erkennen."
+        }
+      ],
+      "introduction": "Eine Basis ist eine knappe Bauanleitung für jeden Vektor eines Raums. Sie muss genug Richtungen liefern, aber keine Richtung doppelt enthalten. Der Spann beschreibt, welche Ergebnisse die erlaubten Linearkombinationen tatsächlich erreichen.",
+      "sections": [
+        {
+          "type": "DEFINITION",
+          "heading": "Der Spann",
+          "content": "Der Spann einer Vektormenge ist die Menge aller ihrer Linearkombinationen. Ein einzelner von null verschiedener Vektor spannt in der Ebene eine Gerade durch den Ursprung auf. Zwei nicht kollineare Vektoren spannen die ganze Ebene auf."
+        },
+        {
+          "type": "CONCEPT",
+          "heading": "Abhängigkeit bedeutet Redundanz",
+          "content": "Vektoren sind linear abhängig, wenn mindestens einer als Linearkombination der übrigen darstellbar ist. In der Ebene sind zwei kollineare Vektoren abhängig: Sie geben dieselbe Richtung, auch wenn ihre Längen verschieden sind. Ein zusätzlicher abhängiger Vektor vergrößert den Spann nicht."
+        },
+        {
+          "type": "DEFINITION",
+          "heading": "Basis und Dimension",
+          "content": "Eine Basis ist zugleich linear unabhängig und erzeugt durch ihren Spann den gesamten betrachteten Raum. Die Dimension ist die Anzahl der Vektoren in einer Basis. Für ℝ² braucht eine Basis deshalb zwei unabhängige Richtungen; für ℝ³ drei."
+        },
+        {
+          "type": "EXAMPLE",
+          "heading": "Zwei Richtungen für die Ebene",
+          "content": "Setze b₁=(1,0) und b₂=(1,1). Die Gleichung a·b₁+b·b₂=(x,y) liefert (a+b,b)=(x,y), also b=y und a=x−y. Für jeden Zielvektor existieren damit eindeutige Koeffizienten; b₁,b₂ bilden eine Basis von ℝ²."
+        },
+        {
+          "type": "KEY_POINT",
+          "heading": "Koordinaten hängen von der Basis ab",
+          "content": "Derselbe geometrische Vektor kann bezüglich verschiedener Basen unterschiedliche Koordinaten haben. Der Vektor selbst ändert sich nicht; nur die gewählte Bauanleitung ändert sich."
+        }
+      ],
+      "summary": [
+        "Der Spann enthält alle erreichbaren Linearkombinationen.",
+        "Eine Basis spannt den Raum auf und enthält keine redundante Richtung.",
+        "Die Dimension zählt die Vektoren einer Basis."
+      ],
+      "questions": [
+        {
+          "id": "span_basis_q1",
+          "prompt": "Welchen Raum spannen (1,0) und (0,1) in ℝ² auf?",
+          "answers": [
+            {
+              "id": "span_basis_q1_a1",
+              "text": "Die ganze Ebene ℝ²",
+              "isCorrect": true
+            },
+            {
+              "id": "span_basis_q1_a2",
+              "text": "Nur die x-Achse",
+              "isCorrect": false
+            },
+            {
+              "id": "span_basis_q1_a3",
+              "text": "Eine Gerade mit Steigung 1",
+              "isCorrect": false
+            },
+            {
+              "id": "span_basis_q1_a4",
+              "text": "Nur den Ursprung",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Jeder Punkt (x,y) ist x(1,0)+y(0,1).",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "span_basis_q2",
+          "prompt": "Was gilt für zwei von null verschiedene kollineare Vektoren?",
+          "answers": [
+            {
+              "id": "span_basis_q2_a1",
+              "text": "Sie sind linear abhängig",
+              "isCorrect": true
+            },
+            {
+              "id": "span_basis_q2_a2",
+              "text": "Sie sind immer eine Basis von ℝ²",
+              "isCorrect": false
+            },
+            {
+              "id": "span_basis_q2_a3",
+              "text": "Sie spannen stets die Ebene auf",
+              "isCorrect": false
+            },
+            {
+              "id": "span_basis_q2_a4",
+              "text": "Sie sind orthogonal",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Einer ist ein skalares Vielfaches des anderen.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "span_basis_q3",
+          "prompt": "Wie viele Vektoren enthält jede Basis von ℝ³?",
+          "answers": [
+            {
+              "id": "span_basis_q3_a1",
+              "text": "Drei",
+              "isCorrect": true
+            },
+            {
+              "id": "span_basis_q3_a2",
+              "text": "Zwei",
+              "isCorrect": false
+            },
+            {
+              "id": "span_basis_q3_a3",
+              "text": "Vier",
+              "isCorrect": false
+            },
+            {
+              "id": "span_basis_q3_a4",
+              "text": "Es hängt von den Koordinatenwerten ab",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Die Anzahl der Basisvektoren ist die Dimension des Raums.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "span_basis_q4",
+          "prompt": "Warum ist (1,0),(1,1) eine Basis von ℝ²?",
+          "answers": [
+            {
+              "id": "span_basis_q4_a1",
+              "text": "Sie sind unabhängig und jede Ebene-Koordinate lässt sich aus ihnen bilden",
+              "isCorrect": true
+            },
+            {
+              "id": "span_basis_q4_a2",
+              "text": "Beide Vektoren haben Länge 1",
+              "isCorrect": false
+            },
+            {
+              "id": "span_basis_q4_a3",
+              "text": "Sie stehen senkrecht aufeinander",
+              "isCorrect": false
+            },
+            {
+              "id": "span_basis_q4_a4",
+              "text": "Sie zeigen in dieselbe Richtung",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Die zweite Komponente legt den Anteil von (1,1) fest, die erste danach den Anteil von (1,0).",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "span_basis_q5",
+          "prompt": "Kann eine abhängige zusätzliche Richtung den Spann vergrößern?",
+          "answers": [
+            {
+              "id": "span_basis_q5_a1",
+              "text": "Nein, sie ist bereits aus den vorhandenen Richtungen zusammensetzbar",
+              "isCorrect": true
+            },
+            {
+              "id": "span_basis_q5_a2",
+              "text": "Ja, immer",
+              "isCorrect": false
+            },
+            {
+              "id": "span_basis_q5_a3",
+              "text": "Nur wenn sie kürzer ist",
+              "isCorrect": false
+            },
+            {
+              "id": "span_basis_q5_a4",
+              "text": "Nur in drei Dimensionen",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Abhängigkeit bedeutet gerade, dass die Richtung redundant ist.",
+          "difficulty": "INTERMEDIATE"
+        }
+      ],
+      "xpPerCorrect": 5,
+      "completionBonus": 20,
+      "sources": [
+        {
+          "title": "Essence of Linear Algebra",
+          "institution": "3Blue1Brown · Grant Sanderson",
+          "url": "https://www.3blue1brown.com/topics/linear-algebra",
+          "chapter": "Kapitel 2: Linear combinations, span, and basis vectors"
+        }
+      ],
+      "prerequisites": [
+        "linear_combinations"
+      ],
+      "visualization": "VECTOR_ADDITION",
+      "prerequisiteReason": "Linearkombinationen sind die Bausteine, aus denen Spann und Abhängigkeit definiert werden."
+    }
+  ]
+}

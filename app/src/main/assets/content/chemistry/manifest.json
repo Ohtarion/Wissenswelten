@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "worldId": "chem",
+  "modules": [
+    {
+      "id": "chemistry_basics",
+      "title": "Atome und Stoffe",
+      "description": "Aufbau der Materie und chemische Schreibweise",
+      "order": 1,
+      "difficulty": "BEGINNER",
+      "file": "chemistry/lessons.json",
+      "lessonIds": [
+        "chem_atom",
+        "chem_h",
+        "chem_o",
+        "chem_period",
+        "chem_h2o",
+        "chem_na"
+      ]
+    }
+  ]
+}

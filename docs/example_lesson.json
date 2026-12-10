@@ -1,0 +1,113 @@
+{
+  "id": "docs_linear_function_example",
+  "worldId": "math",
+  "moduleId": "functions",
+  "title": "Lineare Funktionen anwenden",
+  "subtitle": "Steigung, Funktionswerte und Schnittpunkte",
+  "symbol": "y=mx+b",
+  "difficulty": "INTERMEDIATE",
+  "estimatedMinutes": 9,
+  "order": 99,
+  "prerequisites": [],
+  "prerequisiteReason": "",
+  "learningObjectives": [
+    { "id": "docs_linear_function_example_objective_1", "text": "Funktionswerte einer linearen Funktion berechnen." },
+    { "id": "docs_linear_function_example_objective_2", "text": "Die Steigung aus zwei Punkten bestimmen und deuten." },
+    { "id": "docs_linear_function_example_objective_3", "text": "Den Schnittpunkt mit der x-Achse berechnen." }
+  ],
+  "introduction": "Lineare Funktionen beschreiben gleichmäßige Änderungen. Die Steigung gibt an, wie stark sich der Funktionswert pro Einheit in x-Richtung ändert.",
+  "sections": [
+    {
+      "type": "DEFINITION",
+      "heading": "Allgemeine Form",
+      "content": "Eine lineare Funktion hat die Form f(x)=mx+b. m ist die Steigung; b ist der Funktionswert bei x=0 und damit der y-Achsenabschnitt."
+    },
+    {
+      "type": "FORMULA",
+      "heading": "Steigung aus zwei Punkten",
+      "content": "m=(y₂−y₁)/(x₂−x₁), sofern x₂≠x₁. Die Steigung ist die Änderung von y geteilt durch die Änderung von x."
+    },
+    {
+      "type": "EXAMPLE",
+      "heading": "Funktionswert berechnen",
+      "content": "Für f(x)=2x+1 ist f(3)=2·3+1=7. Der Graph enthält deshalb den Punkt (3|7)."
+    },
+    {
+      "type": "APPLICATION",
+      "heading": "Nullstelle",
+      "content": "Am Schnittpunkt mit der x-Achse gilt f(x)=0. Bei 2x+4=0 folgt 2x=−4 und damit x=−2."
+    }
+  ],
+  "summary": [
+    "In f(x)=mx+b beschreibt m die gleichmäßige Änderung und b den Startwert.",
+    "Für die Nullstelle setzt man f(x)=0.",
+    "Aus zwei Punkten erhält man die Steigung mit Δy/Δx."
+  ],
+  "questions": [
+    {
+      "id": "docs_linear_function_example_q1",
+      "prompt": "Welchen Wert hat f(3) für f(x)=2x+1?",
+      "answers": [
+        { "id": "a", "text": "7", "isCorrect": true },
+        { "id": "b", "text": "5", "isCorrect": false },
+        { "id": "c", "text": "6", "isCorrect": false },
+        { "id": "d", "text": "4", "isCorrect": false }
+      ],
+      "explanation": "Setze x=3 ein: 2·3+1=7."
+    },
+    {
+      "id": "docs_linear_function_example_q2",
+      "prompt": "Welche Steigung hat die Gerade durch (1|3) und (4|9)?",
+      "answers": [
+        { "id": "a", "text": "2", "isCorrect": true },
+        { "id": "b", "text": "3", "isCorrect": false },
+        { "id": "c", "text": "6", "isCorrect": false },
+        { "id": "d", "text": "−2", "isCorrect": false }
+      ],
+      "explanation": "m=(9−3)/(4−1)=6/3=2."
+    },
+    {
+      "id": "docs_linear_function_example_q3",
+      "prompt": "Wo schneidet f(x)=2x+4 die x-Achse?",
+      "answers": [
+        { "id": "a", "text": "Bei x=−2", "isCorrect": true },
+        { "id": "b", "text": "Bei x=2", "isCorrect": false },
+        { "id": "c", "text": "Bei x=4", "isCorrect": false },
+        { "id": "d", "text": "Bei x=−4", "isCorrect": false }
+      ],
+      "explanation": "Setze f(x)=0: 2x+4=0, also x=−2."
+    },
+    {
+      "id": "docs_linear_function_example_q4",
+      "prompt": "Was bedeutet eine negative Steigung im Graphen einer linearen Funktion?",
+      "answers": [
+        { "id": "a", "text": "Der Funktionswert sinkt, wenn x wächst.", "isCorrect": true },
+        { "id": "b", "text": "Der Graph verläuft waagerecht.", "isCorrect": false },
+        { "id": "c", "text": "Der Funktionswert ist für alle x negativ.", "isCorrect": false },
+        { "id": "d", "text": "Der Graph schneidet die y-Achse bei einem negativen x-Wert.", "isCorrect": false }
+      ],
+      "explanation": "Eine negative Steigung bedeutet: Mit zunehmendem x wird y kleiner. Sie sagt allein nichts über das Vorzeichen aller Funktionswerte aus."
+    },
+    {
+      "id": "docs_linear_function_example_q5",
+      "prompt": "Der Graph von f(x)=2x+1 wird um 3 Einheiten nach oben verschoben. Welche Funktion entsteht?",
+      "answers": [
+        { "id": "a", "text": "g(x)=2x+4", "isCorrect": true },
+        { "id": "b", "text": "g(x)=5x+1", "isCorrect": false },
+        { "id": "c", "text": "g(x)=2x−2", "isCorrect": false },
+        { "id": "d", "text": "g(x)=2(x+3)+1", "isCorrect": false }
+      ],
+      "explanation": "Eine Verschiebung nach oben um 3 addiert 3 zum Funktionswert: g(x)=f(x)+3=2x+4."
+    }
+  ],
+  "xpPerCorrect": 5,
+  "completionBonus": 20,
+  "sources": [
+    {
+      "title": "College Algebra 2e",
+      "institution": "OpenStax",
+      "url": "https://openstax.org/books/college-algebra-2e/pages/index",
+      "chapter": "Linear Functions"
+    }
+  ]
+}

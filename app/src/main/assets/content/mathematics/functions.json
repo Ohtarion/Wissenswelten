@@ -1,0 +1,835 @@
+{
+  "schemaVersion": 1,
+  "id": "functions",
+  "worldId": "math",
+  "title": "Funktionen und Graphen",
+  "description": "Funktionen algebraisch und geometrisch verstehen",
+  "order": 5,
+  "difficulty": "INTERMEDIATE",
+  "lessons": [
+    {
+      "id": "math_functions",
+      "worldId": "math",
+      "moduleId": "functions",
+      "title": "Grundlagen der Funktionen",
+      "subtitle": "Eingabe, Zuordnung und Ausgabe",
+      "symbol": "f(x)",
+      "difficulty": "BEGINNER",
+      "estimatedMinutes": 10,
+      "order": 1,
+      "learningObjectives": [
+        {
+          "id": "math_functions_objective_1",
+          "text": "Den Funktionsbegriff erklären."
+        },
+        {
+          "id": "math_functions_objective_2",
+          "text": "Eingabe und Ausgabe unterscheiden."
+        },
+        {
+          "id": "math_functions_objective_3",
+          "text": "Funktionswerte aus einer Formel berechnen."
+        }
+      ],
+      "introduction": "Eine Funktion ordnet jedem erlaubten Eingabewert genau einen Ausgabewert zu. Sie kann als Tabelle, Formel oder Graph dargestellt werden.",
+      "sections": [
+        {
+          "type": "CONCEPT",
+          "heading": "Eindeutige Zuordnung",
+          "content": "Ein x-Wert darf nicht zu zwei verschiedenen Funktionswerten gehören. Verschiedene Eingaben können denselben Funktionswert haben."
+        },
+        {
+          "type": "DEFINITION",
+          "heading": "Schreibweise",
+          "content": "f(x) bezeichnet die Ausgabe der Funktion f zur Eingabe x. Der Definitionsbereich enthält die erlaubten Eingaben."
+        },
+        {
+          "type": "FORMULA",
+          "heading": "Funktionswert berechnen",
+          "content": "Für f(x)=2x+3 gilt f(4)=2·4+3=11."
+        },
+        {
+          "type": "EXAMPLE",
+          "heading": "Punkt auf dem Graphen",
+          "content": "Der Punkt (4|11) liegt auf dem Graphen, denn seine y-Koordinate entspricht f(4)."
+        }
+      ],
+      "summary": [
+        "Eine Funktion ordnet jedem erlaubten x genau ein f(x) zu.",
+        "f(4) ist eine Ausgabe, keine Steigung."
+      ],
+      "questions": [
+        {
+          "id": "math_functions_q1",
+          "prompt": "Was beschreibt f(3) bei einer Funktion f?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "Den Ausgabewert zur Eingabe 3",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "Die Steigung des Graphen",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "Die Eingabe, zu der der Funktionswert 3 ist",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Den Funktionswert 3 für alle Eingaben",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "f(3) bedeutet: Setze 3 als Eingabe ein und bestimme die zugehörige Ausgabe.",
+          "difficulty": "BEGINNER"
+        },
+        {
+          "id": "math_functions_q2",
+          "prompt": "Welche Zuordnung ist eine Funktion?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "Jeder x-Wert hat genau einen y-Wert.",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "Ein x-Wert hat immer zwei verschiedene y-Werte.",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "Jeder y-Wert muss genau einem x-Wert gehören.",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Jede Funktion muss eine Gerade sein.",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Die Ausgabe muss für jede erlaubte Eingabe eindeutig sein; mehrere x dürfen denselben y-Wert haben.",
+          "difficulty": "BEGINNER"
+        },
+        {
+          "id": "math_functions_q3",
+          "prompt": "Gegeben ist f(x)=2x+3. Wie groß ist f(4)?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "11",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "8",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "14",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "5",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Einsetzen ergibt 2·4+3=11.",
+          "difficulty": "BEGINNER"
+        },
+        {
+          "id": "math_functions_q4",
+          "prompt": "Was bedeutet der Punkt (2|5) auf dem Graphen von f?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "f(2)=5",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "f(5)=2",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "Die Steigung ist 2",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "f(x)=2x+5",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Ein Punkt (x|y) auf dem Funktionsgraphen erfüllt y=f(x).",
+          "difficulty": "BEGINNER"
+        },
+        {
+          "id": "math_functions_q5",
+          "prompt": "Eine Gerade geht durch (0|1) und (2|5). Welche Steigung hat sie?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "2",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "1/2",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "4",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "3",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Die Steigung ist (5−1)/(2−0)=2.",
+          "difficulty": "BEGINNER"
+        }
+      ],
+      "xpPerCorrect": 5,
+      "completionBonus": 20,
+      "sources": [
+        {
+          "title": "Precalculus 2e",
+          "institution": "OpenStax",
+          "url": "https://openstax.org/books/precalculus-2e/pages/index",
+          "chapter": "Funktionen und Graphen"
+        }
+      ]
+    },
+    {
+      "id": "functions_linear",
+      "worldId": "math",
+      "moduleId": "functions",
+      "title": "Lineare Funktionen",
+      "subtitle": "Steigung und y-Achsenabschnitt",
+      "symbol": "f(x)=mx+b",
+      "difficulty": "INTERMEDIATE",
+      "estimatedMinutes": 10,
+      "order": 2,
+      "learningObjectives": [
+        {
+          "id": "functions_linear_objective_1",
+          "text": "Steigung und Achsenabschnitt in f(x)=mx+b deuten."
+        },
+        {
+          "id": "functions_linear_objective_2",
+          "text": "Funktionswerte und Geradengleichungen berechnen."
+        },
+        {
+          "id": "functions_linear_objective_3",
+          "text": "Parameteränderungen am Graphen beschreiben."
+        }
+      ],
+      "introduction": "Lineare Funktionen modellieren konstante Änderungsraten. Ihr Graph ist eine Gerade.",
+      "sections": [
+        {
+          "type": "FORMULA",
+          "heading": "Geradengleichung",
+          "content": "f(x)=mx+b: m ist die Steigung und b der y-Achsenabschnitt, denn f(0)=b."
+        },
+        {
+          "type": "CONCEPT",
+          "heading": "Steigung als Änderungsrate",
+          "content": "m=Δy/Δx gibt an, um wie viel y sich ändert, wenn x um eine Einheit steigt."
+        },
+        {
+          "type": "EXAMPLE",
+          "heading": "Graph verschieben",
+          "content": "Bei f(x)=2x+1 steigt y pro x-Schritt um 2; die Gerade schneidet die y-Achse bei 1."
+        },
+        {
+          "type": "APPLICATION",
+          "heading": "Grundgebühr und Preis",
+          "content": "Kosten K(x)=2x+5 können 5 Euro Grundgebühr und 2 Euro je Einheit darstellen."
+        }
+      ],
+      "summary": [
+        "m bestimmt die Steilheit und Richtung.",
+        "b ist der Funktionswert bei x=0.",
+        "Konstante Änderungsrate führt zu einer Geraden."
+      ],
+      "questions": [
+        {
+          "id": "functions_linear_q1",
+          "prompt": "Welche Steigung hat f(x)=−3x+4?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "−3",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "4",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "3",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "−4",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Der Koeffizient von x ist die Steigung m.",
+          "difficulty": "BEGINNER"
+        },
+        {
+          "id": "functions_linear_q2",
+          "prompt": "Wo schneidet f(x)=2x+5 die y-Achse?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "Bei 5",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "Bei 2",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "Bei −5",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Bei x=5",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Für x=0 ist f(0)=5.",
+          "difficulty": "BEGINNER"
+        },
+        {
+          "id": "functions_linear_q3",
+          "prompt": "Eine Gerade steigt bei Δx=2 um Δy=6. Wie groß ist m?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "3",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "12",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "1/3",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "4",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "m=Δy/Δx=6/2=3.",
+          "difficulty": "BEGINNER"
+        },
+        {
+          "id": "functions_linear_q4",
+          "prompt": "Was bewirkt ein größeres b in f(x)=mx+b bei unverändertem m?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "Eine Verschiebung der Geraden nach oben",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "Eine steilere Gerade",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "Eine Spiegelung an der x-Achse",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Eine Änderung der Steigung",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "b addiert zu jedem Funktionswert denselben Betrag; die Gerade wird parallel verschoben.",
+          "difficulty": "BEGINNER"
+        },
+        {
+          "id": "functions_linear_q5",
+          "prompt": "Ein Taxi kostet 4 € Grundpreis plus 2 € je Kilometer. Welche Funktion passt?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "K(x)=2x+4",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "K(x)=4x+2",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "K(x)=2(x+4)",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "K(x)=x/2+4",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Der Grundpreis ist b=4; jeder Kilometer erhöht den Preis um m=2.",
+          "difficulty": "BEGINNER"
+        }
+      ],
+      "xpPerCorrect": 5,
+      "completionBonus": 20,
+      "sources": [
+        {
+          "title": "Precalculus 2e",
+          "institution": "OpenStax",
+          "url": "https://openstax.org/books/precalculus-2e/pages/index",
+          "chapter": "Lineare Funktionen"
+        }
+      ]
+    },
+    {
+      "id": "functions_quadratic",
+      "worldId": "math",
+      "moduleId": "functions",
+      "title": "Quadratische Funktionen und Scheitelpunkt",
+      "subtitle": "Parabeln, Nullstellen und Parameter",
+      "symbol": "ax²+bx+c",
+      "difficulty": "INTERMEDIATE",
+      "estimatedMinutes": 10,
+      "order": 3,
+      "learningObjectives": [
+        {
+          "id": "functions_quadratic_objective_1",
+          "text": "Quadratische Funktionsgraphen als Parabeln erkennen."
+        },
+        {
+          "id": "functions_quadratic_objective_2",
+          "text": "Scheitelpunktform interpretieren."
+        },
+        {
+          "id": "functions_quadratic_objective_3",
+          "text": "Nullstellen im Kontext deuten."
+        }
+      ],
+      "introduction": "Quadratische Funktionen beschreiben gekrümmte Verläufe, bei denen die Änderungsrate nicht konstant ist.",
+      "sections": [
+        {
+          "type": "FORMULA",
+          "heading": "Scheitelpunktform",
+          "content": "f(x)=a(x−h)²+k hat den Scheitelpunkt S(h|k). Das Vorzeichen von a bestimmt die Öffnungsrichtung."
+        },
+        {
+          "type": "CONCEPT",
+          "heading": "Nullstellen",
+          "content": "Nullstellen sind x-Werte mit f(x)=0; sie entsprechen Schnittpunkten mit der x-Achse."
+        },
+        {
+          "type": "EXAMPLE",
+          "heading": "Scheitelpunkt",
+          "content": "f(x)=(x−2)²−3 hat S(2|−3) und öffnet nach oben."
+        },
+        {
+          "type": "WARNING",
+          "heading": "Parameterwirkung",
+          "content": "Ein größeres |a| macht die Parabel schmaler; a<0 spiegelt sie an der x-Achse."
+        }
+      ],
+      "summary": [
+        "Die Scheitelpunktform zeigt Lage und Öffnungsrichtung.",
+        "Nullstellen erfüllen f(x)=0.",
+        "a verändert Breite und Richtung der Parabel."
+      ],
+      "questions": [
+        {
+          "id": "functions_quad_q1",
+          "prompt": "Welchen Scheitelpunkt hat f(x)=(x−2)²−3?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "(2|−3)",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "(−2|−3)",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "(2|3)",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "(−2|3)",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Vergleiche mit (x−h)²+k: h=2 und k=−3.",
+          "difficulty": "BEGINNER"
+        },
+        {
+          "id": "functions_quad_q2",
+          "prompt": "In welche Richtung öffnet f(x)=−2x²+1?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "Nach unten",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "Nach oben",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "Nach rechts",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Sie ist eine Gerade",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Der Koeffizient vor x² ist negativ.",
+          "difficulty": "BEGINNER"
+        },
+        {
+          "id": "functions_quad_q3",
+          "prompt": "Welche Nullstellen hat x²−9?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "−3 und 3",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "Nur 3",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "−9 und 9",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Keine",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "x²−9=(x−3)(x+3), daher x=3 oder x=−3.",
+          "difficulty": "BEGINNER"
+        },
+        {
+          "id": "functions_quad_q4",
+          "prompt": "Was bewirkt f(x)=3x² gegenüber g(x)=x²?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "Die Parabel ist schmaler und öffnet weiter nach oben.",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "Die Parabel ist breiter und öffnet nach unten.",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "Sie wird um 3 nach oben verschoben.",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Sie ist eine Gerade.",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Ein Faktor a>1 vor x² streckt vertikal und macht die Parabel schmaler.",
+          "difficulty": "BEGINNER"
+        },
+        {
+          "id": "functions_quad_q5",
+          "prompt": "Ein Ball hat Höhe h(t)=−5t²+20t. Wann ist er am höchsten?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "Bei t=2",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "Bei t=4",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "Bei t=0",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Bei t=5",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Der Scheitel liegt bei t=−b/(2a)=−20/(−10)=2 Sekunden.",
+          "difficulty": "BEGINNER"
+        }
+      ],
+      "xpPerCorrect": 5,
+      "completionBonus": 20,
+      "sources": [
+        {
+          "title": "Precalculus 2e",
+          "institution": "OpenStax",
+          "url": "https://openstax.org/books/precalculus-2e/pages/index",
+          "chapter": "Quadratische Funktionen"
+        }
+      ]
+    },
+    {
+      "id": "function_domain_inverse_composition",
+      "worldId": "math",
+      "moduleId": "functions",
+      "title": "Definitionsbereich, Verkettung und Umkehrung",
+      "subtitle": "Funktionen zusammensetzen und rückgängig machen",
+      "symbol": "f∘g",
+      "difficulty": "INTERMEDIATE",
+      "estimatedMinutes": 10,
+      "order": 4,
+      "learningObjectives": [
+        {
+          "id": "function_domain_inverse_composition_objective_1",
+          "text": "Definitions- und Wertebereich unterscheiden."
+        },
+        {
+          "id": "function_domain_inverse_composition_objective_2",
+          "text": "Verkettete Funktionen in der richtigen Reihenfolge berechnen."
+        },
+        {
+          "id": "function_domain_inverse_composition_objective_3",
+          "text": "Eine lineare Umkehrfunktion bestimmen."
+        }
+      ],
+      "introduction": "Eine Funktionsformel beschreibt nicht automatisch eine Zuordnung für alle reellen Zahlen: Nenner, Wurzeln und die Aufgabe legen fest, welche Eingaben erlaubt sind.",
+      "sections": [
+        {
+          "type": "DEFINITION",
+          "heading": "Definitions- und Wertebereich",
+          "content": "Der Definitionsbereich enthält die erlaubten Eingaben; der Wertebereich enthält tatsächlich angenommene Ausgaben. Für f(x)=1/(x−2) sind x=2 ausgeschlossen und der Funktionswert 0 wird nie erreicht."
+        },
+        {
+          "type": "CONCEPT",
+          "heading": "Potenz- und Polynomfunktionen",
+          "content": "Eine Potenzfunktion xⁿ besitzt einen festen Exponenten n. Ein Polynom ist eine endliche Summe a₀+a₁x+…+aₙxⁿ mit nichtnegativen ganzzahligen Exponenten; es ist für alle reellen x definiert. Gerade Potenzen sind achsensymmetrisch zur y-Achse, ungerade punktsymmetrisch zum Ursprung."
+        },
+        {
+          "type": "FORMULA",
+          "heading": "Verkettung",
+          "content": "(f∘g)(x)=f(g(x)): Zuerst wird g angewandt, danach f. Für f(u)=u² und g(x)=x+1 gilt (f∘g)(x)=(x+1)²."
+        },
+        {
+          "type": "EXAMPLE",
+          "heading": "Umkehrfunktion",
+          "content": "Bei f(x)=3x−6 setze y=3x−6 und löse nach x: x=(y+6)/3. Vertauscht man die Namen, erhält man f⁻¹(x)=(x+6)/3."
+        },
+        {
+          "type": "KEY_POINT",
+          "heading": "Voraussetzung für Umkehrbarkeit",
+          "content": "Eine Funktion besitzt auf ihrem gesamten Definitionsbereich nur dann eine Umkehrfunktion, wenn unterschiedliche Eingaben unterschiedliche Ausgaben haben. Andernfalls kann man den Bereich passend einschränken."
+        }
+      ],
+      "summary": [
+        "Definitionsbereich: erlaubte Eingaben; Wertebereich: mögliche Ausgaben.",
+        "Bei f∘g kommt g zuerst.",
+        "Die Umkehrung löst die Funktionsgleichung nach der ursprünglichen Eingabe auf."
+      ],
+      "questions": [
+        {
+          "id": "function_domain_inverse_composition_q1",
+          "prompt": "Welche Eingabe ist bei f(x)=1/(x−2) ausgeschlossen?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "x=2",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "x=0",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "x=−2",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Keine",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Bei x=2 wird der Nenner null.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "function_domain_inverse_composition_q2",
+          "prompt": "Für f(u)=u² und g(x)=x+1: Was ist (f∘g)(x)?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "(x+1)²",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "x²+1",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "x²+x+1",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "2x+1",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Zuerst g einsetzen, dann f anwenden: f(g(x))=(x+1)².",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "function_domain_inverse_composition_q3",
+          "prompt": "Welche Umkehrfunktion gehört zu f(x)=3x−6?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "f⁻¹(x)=(x+6)/3",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "f⁻¹(x)=3x+6",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "f⁻¹(x)=(x−6)/3",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "f⁻¹(x)=6−3x",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Aus y=3x−6 folgt x=(y+6)/3; anschließend werden die Variablennamen vertauscht.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "function_domain_inverse_composition_q4",
+          "prompt": "Welcher Wert gehört zum Wertebereich von f(x)=1/x nicht?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "0",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "1",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "−1",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "2",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "1/x kann für kein reelles x den Wert 0 annehmen.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "function_domain_inverse_composition_q5",
+          "prompt": "Wann ist eine Funktion auf ihrem ganzen Definitionsbereich umkehrbar?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "Wenn verschiedene Eingaben stets verschiedene Ausgaben haben.",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "Wenn sie nur positive Werte hat.",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "Wenn ihr Graph eine Parabel ist.",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Wenn sie bei x=0 den Wert 0 hat.",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Nur bei eindeutiger Rückzuordnung besitzt die Umkehrung auf dem gesamten Bereich wieder genau einen Wert.",
+          "difficulty": "INTERMEDIATE"
+        }
+      ],
+      "xpPerCorrect": 5,
+      "completionBonus": 20,
+      "sources": [
+        {
+          "title": "Precalculus 2e",
+          "institution": "OpenStax",
+          "url": "https://openstax.org/books/precalculus-2e/pages/index",
+          "chapter": "Functions"
+        }
+      ]
+    }
+  ]
+}

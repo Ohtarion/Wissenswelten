@@ -1,0 +1,1016 @@
+{
+  "schemaVersion": 1,
+  "id": "vector_products",
+  "worldId": "math",
+  "title": "Skalarprodukte und Kreuzprodukte",
+  "description": "Winkel, Dualität, orientierte Flächen und Transformationen",
+  "order": 12,
+  "difficulty": "ADVANCED",
+  "lessons": [
+    {
+      "id": "dot_product",
+      "worldId": "math",
+      "moduleId": "vector_products",
+      "title": "Das Skalarprodukt",
+      "subtitle": "Winkel, Projektion und lineare Messung",
+      "symbol": "u·v",
+      "difficulty": "INTERMEDIATE",
+      "estimatedMinutes": 13,
+      "order": 1,
+      "learningObjectives": [
+        {
+          "id": "dot_product_objective_1",
+          "text": "Das Skalarprodukt komponentenweise berechnen."
+        },
+        {
+          "id": "dot_product_objective_2",
+          "text": "Winkel und Orthogonalität mit dem Ergebnis verbinden."
+        },
+        {
+          "id": "dot_product_objective_3",
+          "text": "Eine Projektion als lineares Funktional deuten."
+        }
+      ],
+      "introduction": "Das Skalarprodukt verdichtet zwei Vektoren zu einer Zahl. Diese Zahl hängt nicht nur von ihren Komponenten ab: Sie misst auch, wie stark einer in die Richtung des anderen zeigt.",
+      "sections": [
+        {
+          "type": "FORMULA",
+          "heading": "Komponentenform",
+          "content": "Für u=(u₁,u₂) und v=(v₁,v₂) gilt u·v=u₁v₁+u₂v₂. Allgemein in ℝⁿ werden korrespondierende Komponenten multipliziert und anschließend addiert."
+        },
+        {
+          "type": "CONCEPT",
+          "heading": "Winkel und gerichtete Projektion",
+          "content": "Geometrisch gilt u·v=|u||v|cos(θ). Bei spitzem Winkel ist das Ergebnis positiv, bei 90° null und bei stumpfem Winkel negativ. Das Vorzeichen zeigt, ob die Projektion in dieselbe oder entgegengesetzte Richtung weist."
+        },
+        {
+          "type": "EXAMPLE",
+          "heading": "Ein Winkel von 60°",
+          "content": "Für u=(2,0), v=(1,√3) ist u·v=2. Die Längen sind 2 und 2; 2·2·cos(60°)=2 bestätigt dieselbe Zahl aus der Geometrie."
+        },
+        {
+          "type": "DEFINITION",
+          "heading": "Orthogonalität und Projektion",
+          "content": "Zwei von null verschiedene Vektoren sind genau dann orthogonal, wenn ihr Skalarprodukt null ist. Die skalare Projektion von v auf einen Einheitsvektor u ist u·v; sie misst die vorzeichenbehaftete Länge entlang u."
+        },
+        {
+          "type": "APPLICATION",
+          "heading": "Arbeit als Skalarprodukt",
+          "content": "Bei konstanter Kraft F und Verschiebung s ist die verrichtete Arbeit W=F·s. Nur der Kraftanteil parallel zur Bewegung trägt bei; eine senkrechte Kraft verrichtet in diesem Modell keine Arbeit."
+        }
+      ],
+      "summary": [
+        "Das Skalarprodukt ist eine Zahl und ist symmetrisch.",
+        "Es verbindet Komponentenrechnung mit Winkeln und Projektionen.",
+        "Nullprodukt bedeutet Orthogonalität für nichtverschwindende Vektoren."
+      ],
+      "questions": [
+        {
+          "id": "dot_q1",
+          "prompt": "Berechne (1,2)·(3,4).",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "11",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "14",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "7",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "24",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "1·3+2·4=3+8=11.",
+          "difficulty": "ADVANCED"
+        },
+        {
+          "id": "dot_q2",
+          "prompt": "Welche Vektoren sind orthogonal?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "(1,0) und (0,2)",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "(1,0) und (2,1)",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "(1,1) und (2,2)",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "(2,0) und (3,0)",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Das Skalarprodukt ist 1·0+0·2=0.",
+          "difficulty": "ADVANCED"
+        },
+        {
+          "id": "dot_q3",
+          "prompt": "Was ist u·v, wenn der Winkel zwischen zwei nichtnull Vektoren 90° beträgt?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "0",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "|u||v|",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "1",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "−|u||v|",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "cos(90°)=0.",
+          "difficulty": "ADVANCED"
+        },
+        {
+          "id": "dot_q4",
+          "prompt": "Was sagt ein positives Skalarprodukt zweier nichtnull Vektoren über ihren Winkel aus?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "Der Winkel ist spitz.",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "Der Winkel ist stumpf.",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "Der Winkel ist genau 90°.",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Die Vektoren sind entgegengesetzt.",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Bei einem spitzen Winkel ist cos(α)>0 und damit das Skalarprodukt positiv.",
+          "difficulty": "ADVANCED"
+        },
+        {
+          "id": "dot_q5",
+          "prompt": "Welche Komponente fehlt in (a,b)·(c,d)?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "Keine; es ist ac+bd.",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "ad+bc",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "a+b+c+d",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "(a+c)(b+d)",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Das Skalarprodukt multipliziert entsprechende Komponenten und addiert sie.",
+          "difficulty": "ADVANCED"
+        },
+        {
+          "id": "dot_product_new_q1",
+          "prompt": "Berechne (2,0)·(1,√3).",
+          "answers": [
+            {
+              "id": "dot_product_new_q1_a1",
+              "text": "2",
+              "isCorrect": true
+            },
+            {
+              "id": "dot_product_new_q1_a2",
+              "text": "√3",
+              "isCorrect": false
+            },
+            {
+              "id": "dot_product_new_q1_a3",
+              "text": "2√3",
+              "isCorrect": false
+            },
+            {
+              "id": "dot_product_new_q1_a4",
+              "text": "0",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "2·1+0·√3=2.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "dot_product_new_q2",
+          "prompt": "Was sagt ein negatives Skalarprodukt über zwei nichtnull Vektoren?",
+          "answers": [
+            {
+              "id": "dot_product_new_q2_a1",
+              "text": "Der eingeschlossene Winkel ist stumpf",
+              "isCorrect": true
+            },
+            {
+              "id": "dot_product_new_q2_a2",
+              "text": "Der Winkel ist spitz",
+              "isCorrect": false
+            },
+            {
+              "id": "dot_product_new_q2_a3",
+              "text": "Sie sind zwingend parallel",
+              "isCorrect": false
+            },
+            {
+              "id": "dot_product_new_q2_a4",
+              "text": "Der Winkel beträgt 90°",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Bei stumpfem Winkel ist cos(θ)<0.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "dot_product_new_q3",
+          "prompt": "Welche Zahl ist die skalare Projektion von v=(3,4) auf e₁=(1,0)?",
+          "answers": [
+            {
+              "id": "dot_product_new_q3_a1",
+              "text": "3",
+              "isCorrect": true
+            },
+            {
+              "id": "dot_product_new_q3_a2",
+              "text": "4",
+              "isCorrect": false
+            },
+            {
+              "id": "dot_product_new_q3_a3",
+              "text": "5",
+              "isCorrect": false
+            },
+            {
+              "id": "dot_product_new_q3_a4",
+              "text": "7",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "e₁·v=3; da e₁ Einheitslänge hat, ist das die vorzeichenbehaftete Projektion.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "dot_product_new_q4",
+          "prompt": "Welche Vektoren sind orthogonal?",
+          "answers": [
+            {
+              "id": "dot_product_new_q4_a1",
+              "text": "(2,1) und (1,−2)",
+              "isCorrect": true
+            },
+            {
+              "id": "dot_product_new_q4_a2",
+              "text": "(2,1) und (1,2)",
+              "isCorrect": false
+            },
+            {
+              "id": "dot_product_new_q4_a3",
+              "text": "(1,1) und (2,2)",
+              "isCorrect": false
+            },
+            {
+              "id": "dot_product_new_q4_a4",
+              "text": "(1,0) und (3,1)",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "2·1+1·(−2)=0.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "dot_product_new_q5",
+          "prompt": "Warum hängt die Arbeit F·s vom parallelen Kraftanteil ab?",
+          "answers": [
+            {
+              "id": "dot_product_new_q5_a1",
+              "text": "Der Kosinusfaktor projiziert F auf die Bewegungsrichtung",
+              "isCorrect": true
+            },
+            {
+              "id": "dot_product_new_q5_a2",
+              "text": "Das Skalarprodukt ignoriert stets F",
+              "isCorrect": false
+            },
+            {
+              "id": "dot_product_new_q5_a3",
+              "text": "Nur die senkrechte Kraft wirkt entlang des Weges",
+              "isCorrect": false
+            },
+            {
+              "id": "dot_product_new_q5_a4",
+              "text": "Die Weglänge wird dadurch null",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "F·s=|F||s|cos(θ) berücksichtigt den gerichteten Anteil entlang s.",
+          "difficulty": "INTERMEDIATE"
+        }
+      ],
+      "xpPerCorrect": 5,
+      "completionBonus": 20,
+      "sources": [
+        {
+          "title": "Linear Algebra (18.06SC)",
+          "institution": "MIT OpenCourseWare",
+          "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/",
+          "chapter": "Skalarprodukt"
+        },
+        {
+          "title": "Essence of Linear Algebra",
+          "institution": "3Blue1Brown · Grant Sanderson",
+          "url": "https://www.3blue1brown.com/topics/linear-algebra",
+          "chapter": "Kapitel 9: Dot products and duality"
+        }
+      ],
+      "prerequisites": [
+        "vectors_intro"
+      ],
+      "visualization": "VECTOR_ADDITION",
+      "prerequisiteReason": "Vektoren und ihre Koordinaten sind nötig, um Komponentenprodukt und Winkel zu deuten."
+    },
+    {
+      "id": "duality",
+      "worldId": "math",
+      "moduleId": "vector_products",
+      "title": "Dualität und lineare Funktionale",
+      "subtitle": "Vektoren als lineare Messvorschriften",
+      "symbol": "ℓ(v)=w·v",
+      "difficulty": "INTERMEDIATE",
+      "estimatedMinutes": 14,
+      "order": 2,
+      "learningObjectives": [
+        {
+          "id": "duality_objective_1",
+          "text": "Ein lineares Funktional von einer Vektorabbildung unterscheiden."
+        },
+        {
+          "id": "duality_objective_2",
+          "text": "Eine lineare Messvorschrift als Zeilenmatrix darstellen."
+        },
+        {
+          "id": "duality_objective_3",
+          "text": "Die Rolle eines Skalarprodukts bei der Vektorzuordnung erklären."
+        }
+      ],
+      "introduction": "Manche linearen Abbildungen liefern statt eines Vektors nur eine Zahl. Sie messen eine Richtung oder eine Kombination von Koordinaten. Mit dem euklidischen Skalarprodukt können solche linearen Funktionale in ℝⁿ durch Vektoren dargestellt werden.",
+      "sections": [
+        {
+          "type": "DEFINITION",
+          "heading": "Lineares Funktional",
+          "content": "Ein lineares Funktional ist eine lineare Abbildung ℓ:V→ℝ. In ℝ² ist etwa ℓ(x,y)=3x−2y eine solche Messvorschrift. Sie addiert die gewichteten Koordinaten zu einem Skalar."
+        },
+        {
+          "type": "FORMULA",
+          "heading": "Zeilenmatrix und Skalarprodukt",
+          "content": "Die Vorschrift ℓ(x,y)=3x−2y lässt sich als [3 −2]·(x,y)ᵀ schreiben. Mit dem üblichen Skalarprodukt ist das gleich (3,−2)·(x,y). Eine Zeilenmatrix ist damit die Koordinatendarstellung eines Funktionals."
+        },
+        {
+          "type": "CONCEPT",
+          "heading": "Dualraum",
+          "content": "Der Dualraum V* besteht aus allen linearen Funktionalen auf V. Er ist selbst ein Vektorraum: Funktionale lassen sich addieren und skalieren. Der Dualvektor beschreibt, welche Richtung das Funktional besonders stark misst."
+        },
+        {
+          "type": "EXAMPLE",
+          "heading": "Projektion als Messung",
+          "content": "ℓ(x,y)=x liest die x-Koordinate aus; das zugehörige Vektorbild ist (1,0), denn (1,0)·(x,y)=x. ℓ(x,y)=3x−2y gewichtet beide Koordinaten mit unterschiedlichen Vorzeichen."
+        },
+        {
+          "type": "WARNING",
+          "heading": "Vektoridentifikation braucht Struktur",
+          "content": "In endlichdimensionalen ℝⁿ identifiziert das Standard-Skalarprodukt jeden Vektor mit einem Funktional. Bei einem anderen Skalarprodukt ändert sich die Zuordnung; in beliebigen Vektorräumen gibt es ohne zusätzlich gewählte Struktur keine kanonische Identifikation V≅V*."
+        }
+      ],
+      "summary": [
+        "Ein Funktional bildet Vektoren linear auf Zahlen ab.",
+        "Zeilenmatrizen stellen Funktionale koordinatenweise dar.",
+        "Die Identifikation mit einem Vektor nutzt ein gewähltes Skalarprodukt."
+      ],
+      "questions": [
+        {
+          "id": "duality_q1",
+          "prompt": "Was ist ein lineares Funktional?",
+          "answers": [
+            {
+              "id": "duality_q1_a1",
+              "text": "Eine lineare Abbildung von einem Vektorraum nach ℝ",
+              "isCorrect": true
+            },
+            {
+              "id": "duality_q1_a2",
+              "text": "Eine quadratische Matrix",
+              "isCorrect": false
+            },
+            {
+              "id": "duality_q1_a3",
+              "text": "Ein Vektor ohne Koordinaten",
+              "isCorrect": false
+            },
+            {
+              "id": "duality_q1_a4",
+              "text": "Eine Abbildung, die nur addiert",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Ein Funktional liefert für jeden Vektor einen Skalar und bewahrt Linearität.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "duality_q2",
+          "prompt": "Welches Funktional wird durch [3 −2] dargestellt?",
+          "answers": [
+            {
+              "id": "duality_q2_a1",
+              "text": "ℓ(x,y)=3x−2y",
+              "isCorrect": true
+            },
+            {
+              "id": "duality_q2_a2",
+              "text": "ℓ(x,y)=3−2xy",
+              "isCorrect": false
+            },
+            {
+              "id": "duality_q2_a3",
+              "text": "ℓ(x,y)=x−y",
+              "isCorrect": false
+            },
+            {
+              "id": "duality_q2_a4",
+              "text": "ℓ(x,y)=3x+2y",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Die Zeile bildet das Skalarprodukt mit dem Spaltenvektor (x,y).",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "duality_q3",
+          "prompt": "Welche Zahl liefert ℓ(x,y)=3x−2y für (2,1)?",
+          "answers": [
+            {
+              "id": "duality_q3_a1",
+              "text": "4",
+              "isCorrect": true
+            },
+            {
+              "id": "duality_q3_a2",
+              "text": "5",
+              "isCorrect": false
+            },
+            {
+              "id": "duality_q3_a3",
+              "text": "1",
+              "isCorrect": false
+            },
+            {
+              "id": "duality_q3_a4",
+              "text": "−4",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "3·2−2·1=6−2=4.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "duality_q4",
+          "prompt": "Wozu gehört der Dualraum V*?",
+          "answers": [
+            {
+              "id": "duality_q4_a1",
+              "text": "Er enthält die linearen Funktionale auf V",
+              "isCorrect": true
+            },
+            {
+              "id": "duality_q4_a2",
+              "text": "Er enthält nur die Basisvektoren von V",
+              "isCorrect": false
+            },
+            {
+              "id": "duality_q4_a3",
+              "text": "Er ist immer identisch zu V ohne Wahl",
+              "isCorrect": false
+            },
+            {
+              "id": "duality_q4_a4",
+              "text": "Er besteht aus Matrizen mit Determinante null",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Der Dualraum sammelt alle linearen Abbildungen V→ℝ.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "duality_q5",
+          "prompt": "Warum ist V mit V* nicht in jedem Kontext automatisch identisch?",
+          "answers": [
+            {
+              "id": "duality_q5_a1",
+              "text": "Eine Identifikation kann ein Skalarprodukt oder weitere Struktur voraussetzen",
+              "isCorrect": true
+            },
+            {
+              "id": "duality_q5_a2",
+              "text": "Funktionale sind nie linear",
+              "isCorrect": false
+            },
+            {
+              "id": "duality_q5_a3",
+              "text": "V* enthält keine Zahlen",
+              "isCorrect": false
+            },
+            {
+              "id": "duality_q5_a4",
+              "text": "Jeder Vektorraum ist unendlichdimensional",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Die Zuordnung hängt von zusätzlicher Struktur ab; ohne sie gibt es nicht immer eine kanonische Gleichsetzung.",
+          "difficulty": "INTERMEDIATE"
+        }
+      ],
+      "xpPerCorrect": 5,
+      "completionBonus": 20,
+      "sources": [
+        {
+          "title": "Essence of Linear Algebra",
+          "institution": "3Blue1Brown · Grant Sanderson",
+          "url": "https://www.3blue1brown.com/topics/linear-algebra",
+          "chapter": "Kapitel 9: Dot products and duality"
+        }
+      ],
+      "prerequisites": [
+        "dot_product"
+      ],
+      "prerequisiteReason": "Das Skalarprodukt stellt die Verbindung zwischen linearen Messvorschriften und Vektoren her."
+    },
+    {
+      "id": "cross_product",
+      "worldId": "math",
+      "moduleId": "vector_products",
+      "title": "Das Kreuzprodukt",
+      "subtitle": "Ein senkrechter Vektor mit Flächenbedeutung",
+      "symbol": "u×v",
+      "difficulty": "INTERMEDIATE",
+      "estimatedMinutes": 13,
+      "order": 3,
+      "learningObjectives": [
+        {
+          "id": "cross_product_objective_1",
+          "text": "Das dreidimensionale Kreuzprodukt berechnen und deuten."
+        },
+        {
+          "id": "cross_product_objective_2",
+          "text": "Betrag und Orientierung mit dem Parallelogramm verbinden."
+        },
+        {
+          "id": "cross_product_objective_3",
+          "text": "Das 2D-Flächenprodukt vom 3D-Kreuzprodukt unterscheiden."
+        }
+      ],
+      "introduction": "Zwei nicht parallele Vektoren in ℝ³ bestimmen eine Ebene. Das Kreuzprodukt erzeugt einen Vektor senkrecht zu dieser Ebene; seine Länge misst die Fläche des aufgespannten Parallelogramms.",
+      "sections": [
+        {
+          "type": "DEFINITION",
+          "heading": "Kreuzprodukt in ℝ³",
+          "content": "Für u=(u₁,u₂,u₃) und v=(v₁,v₂,v₃) ist u×v ein Vektor, der zu beiden Eingaben orthogonal ist. Seine Richtung wird durch die Rechte-Hand-Regel festgelegt; Vertauschen der Faktoren kehrt die Richtung um."
+        },
+        {
+          "type": "FORMULA",
+          "heading": "Komponentenform",
+          "content": "u×v=(u₂v₃−u₃v₂, u₃v₁−u₁v₃, u₁v₂−u₂v₁). Die einzelnen Terme sind 2×2-Determinanten. Die Formel kodiert die Bedingung, dass das Ergebnis zu u und v senkrecht steht."
+        },
+        {
+          "type": "EXAMPLE",
+          "heading": "Fläche und Richtung",
+          "content": "Für u=(1,0,0) und v=(0,2,0) gilt u×v=(0,0,2). Das Ergebnis zeigt in positive z-Richtung und hat Länge 2. Das Parallelogramm hat Grundseite 1 und Höhe 2, also ebenfalls Fläche 2."
+        },
+        {
+          "type": "CONCEPT",
+          "heading": "Orientierte Fläche in zwei Dimensionen",
+          "content": "In ℝ² liefert die Determinante zweier Spalten einen orientierten Flächenwert, also eine Zahl. Das 3D-Kreuzprodukt dagegen liefert einen Vektor, dessen Länge die Fläche ist und dessen Richtung die Orientierung festhält."
+        },
+        {
+          "type": "APPLICATION",
+          "heading": "Flächennormale und Drehmoment",
+          "content": "Eine Flächennormale ist für Beleuchtung und Geometrie nützlich. In der Physik beschreibt r×F ein Drehmoment; die Richtung gibt die Drehachse gemäß Rechte-Hand-Regel an."
+        }
+      ],
+      "summary": [
+        "In ℝ³ ist u×v senkrecht auf u und v.",
+        "|u×v| ist die Parallelogrammfläche.",
+        "Das 2D-Determinantenprodukt ist eine Zahl, das 3D-Kreuzprodukt ein Vektor."
+      ],
+      "questions": [
+        {
+          "id": "cross_product_q1",
+          "prompt": "Was ist (1,0,0)×(0,2,0)?",
+          "answers": [
+            {
+              "id": "cross_product_q1_a1",
+              "text": "(0,0,2)",
+              "isCorrect": true
+            },
+            {
+              "id": "cross_product_q1_a2",
+              "text": "(0,2,0)",
+              "isCorrect": false
+            },
+            {
+              "id": "cross_product_q1_a3",
+              "text": "(1,2,0)",
+              "isCorrect": false
+            },
+            {
+              "id": "cross_product_q1_a4",
+              "text": "(0,0,−2)",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Das Kreuzprodukt zeigt nach +z; sein Betrag ist die Fläche 1·2=2.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "cross_product_q2",
+          "prompt": "Welche Länge hat u×v geometrisch?",
+          "answers": [
+            {
+              "id": "cross_product_q2_a1",
+              "text": "Die Fläche des aufgespannten Parallelogramms",
+              "isCorrect": true
+            },
+            {
+              "id": "cross_product_q2_a2",
+              "text": "Die Summe der Vektorlängen",
+              "isCorrect": false
+            },
+            {
+              "id": "cross_product_q2_a3",
+              "text": "Der Winkel zwischen u und v",
+              "isCorrect": false
+            },
+            {
+              "id": "cross_product_q2_a4",
+              "text": "Das Volumen eines Würfels",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Der Betrag des Kreuzprodukts ist |u||v|sin(θ).",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "cross_product_q3",
+          "prompt": "Was passiert bei v×u statt u×v?",
+          "answers": [
+            {
+              "id": "cross_product_q3_a1",
+              "text": "Die Richtung kehrt sich um",
+              "isCorrect": true
+            },
+            {
+              "id": "cross_product_q3_a2",
+              "text": "Der Vektor bleibt stets identisch",
+              "isCorrect": false
+            },
+            {
+              "id": "cross_product_q3_a3",
+              "text": "Das Ergebnis wird ein Skalar",
+              "isCorrect": false
+            },
+            {
+              "id": "cross_product_q3_a4",
+              "text": "Die Länge wird null",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Das Kreuzprodukt ist antisymmetrisch: v×u=−(u×v).",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "cross_product_q4",
+          "prompt": "Was ist der Unterschied zum orientierten 2D-Flächenprodukt?",
+          "answers": [
+            {
+              "id": "cross_product_q4_a1",
+              "text": "Das 2D-Ergebnis ist ein Skalar, das 3D-Kreuzprodukt ein Vektor",
+              "isCorrect": true
+            },
+            {
+              "id": "cross_product_q4_a2",
+              "text": "Beide liefern immer Matrizen",
+              "isCorrect": false
+            },
+            {
+              "id": "cross_product_q4_a3",
+              "text": "Das 3D-Ergebnis ist ein Winkel",
+              "isCorrect": false
+            },
+            {
+              "id": "cross_product_q4_a4",
+              "text": "Das 2D-Ergebnis ist stets positiv",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Dimension und Ergebnisart sind verschieden.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "cross_product_q5",
+          "prompt": "Wann ist u×v der Nullvektor?",
+          "answers": [
+            {
+              "id": "cross_product_q5_a1",
+              "text": "Wenn u und v parallel sind oder einer null ist",
+              "isCorrect": true
+            },
+            {
+              "id": "cross_product_q5_a2",
+              "text": "Wenn sie senkrecht stehen",
+              "isCorrect": false
+            },
+            {
+              "id": "cross_product_q5_a3",
+              "text": "Wenn ihre Längen verschieden sind",
+              "isCorrect": false
+            },
+            {
+              "id": "cross_product_q5_a4",
+              "text": "Nur wenn u=v",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Dann ist die aufgespannte Parallelogrammfläche null.",
+          "difficulty": "INTERMEDIATE"
+        }
+      ],
+      "xpPerCorrect": 5,
+      "completionBonus": 20,
+      "sources": [
+        {
+          "title": "Essence of Linear Algebra",
+          "institution": "3Blue1Brown · Grant Sanderson",
+          "url": "https://www.3blue1brown.com/topics/linear-algebra",
+          "chapter": "Kapitel 10: Cross products"
+        }
+      ],
+      "prerequisites": [
+        "dot_product",
+        "determinants_linear_systems"
+      ],
+      "prerequisiteReason": "Skalarprodukt und Determinante erklären Orthogonalität, Fläche und Orientierung des Kreuzprodukts."
+    },
+    {
+      "id": "cross_products_transformations",
+      "worldId": "math",
+      "moduleId": "vector_products",
+      "title": "Kreuzprodukt und Transformationen",
+      "subtitle": "Fläche, Normalen und Orientierung verbinden",
+      "symbol": "(Au)×(Av)",
+      "difficulty": "INTERMEDIATE",
+      "estimatedMinutes": 13,
+      "order": 4,
+      "learningObjectives": [
+        {
+          "id": "cross_products_transformations_objective_1",
+          "text": "Das Kreuzprodukt als durch ein Funktional charakterisierten Normalenvektor verstehen."
+        },
+        {
+          "id": "cross_products_transformations_objective_2",
+          "text": "Die Wirkung einer Transformation auf Flächen und Normalen verbinden."
+        },
+        {
+          "id": "cross_products_transformations_objective_3",
+          "text": "Die Determinante in einer Transformationsformel deuten."
+        }
+      ],
+      "introduction": "Kreuzprodukt, Skalarprodukt und Determinante beschreiben nicht getrennte Tricks. Zusammen zeigen sie, wie eine Fläche orientiert gemessen wird und wie diese Messung unter einer linearen Transformation mitwandert.",
+      "sections": [
+        {
+          "type": "CONCEPT",
+          "heading": "Eine Normale durch Messung finden",
+          "content": "Für feste Vektoren v,w ist u↦det([u,v,w]) ein lineares Funktional. Im euklidischen ℝ³ gibt es einen Vektor n mit u·n=det([u,v,w]) für jedes u. Dieser Vektor ist v×w: senkrecht zu v,w und mit passender orientierter Flächengröße."
+        },
+        {
+          "type": "EXPLANATION",
+          "heading": "Warum die Determinante auftaucht",
+          "content": "Die Determinante des Spaltenstapels [u,v,w] ist das orientierte Volumen. Betrachtet man u als variable Richtung, misst das Volumen die Projektion von u auf eine Flächennormale, multipliziert mit der Parallelogrammfläche von v,w. Genau diese Messvorschrift stellt das Skalarprodukt mit v×w dar."
+        },
+        {
+          "type": "FORMULA",
+          "heading": "Transformationsgesetz",
+          "content": "Für eine invertierbare 3×3-Matrix A gilt (Au)×(Av)=det(A)·A⁻ᵀ(u×v). Die inverse Transponierte ist nötig, damit Normalen weiterhin korrekt zur transformierten Fläche stehen; det(A) berücksichtigt Flächenskalierung und Orientierung."
+        },
+        {
+          "type": "EXAMPLE",
+          "heading": "Anisotrope Skalierung",
+          "content": "A=diag(2,1,1) streckt nur die x-Richtung. Die Fläche in der yz-Ebene bleibt gleich; eine Normalenrichtung e₁ ändert sich nicht. Im Gesetz gleichen sich der Faktor det(A)=2 und der x-Faktor 1/2 aus A⁻ᵀ aus."
+        },
+        {
+          "type": "WARNING",
+          "heading": "Gültigkeitsbereich beachten",
+          "content": "Die angegebene Formel setzt eine invertierbare 3D-Abbildung voraus. Bei singulärem A kann die Fläche auf eine Linie zusammenfallen; dann ist die inverse Transponierte nicht definiert und die geometrische Aussage muss über Determinanten direkt formuliert werden."
+        }
+      ],
+      "summary": [
+        "Das Kreuzprodukt ist der per Skalarprodukt dargestellte Flächenmessvektor.",
+        "Determinanten kodieren orientiertes Volumen.",
+        "Normalen transformieren mit A⁻ᵀ; die Determinante ergänzt den Flächenskalierungsfaktor."
+      ],
+      "questions": [
+        {
+          "id": "cross_products_transformations_q1",
+          "prompt": "Wofür steht det([u,v,w]) geometrisch?",
+          "answers": [
+            {
+              "id": "cross_products_transformations_q1_a1",
+              "text": "Für das orientierte Volumen des von drei Vektoren gebildeten Parallelepipeds",
+              "isCorrect": true
+            },
+            {
+              "id": "cross_products_transformations_q1_a2",
+              "text": "Für den Winkel zwischen u und v",
+              "isCorrect": false
+            },
+            {
+              "id": "cross_products_transformations_q1_a3",
+              "text": "Für die Länge von w",
+              "isCorrect": false
+            },
+            {
+              "id": "cross_products_transformations_q1_a4",
+              "text": "Für die Anzahl der Spalten",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Die Determinante misst vorzeichenbehaftetes Volumen.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "cross_products_transformations_q2",
+          "prompt": "Welche Eigenschaft hat v×w?",
+          "answers": [
+            {
+              "id": "cross_products_transformations_q2_a1",
+              "text": "Es steht senkrecht auf beiden und kodiert die orientierte Fläche",
+              "isCorrect": true
+            },
+            {
+              "id": "cross_products_transformations_q2_a2",
+              "text": "Es liegt stets parallel zu v",
+              "isCorrect": false
+            },
+            {
+              "id": "cross_products_transformations_q2_a3",
+              "text": "Es ist ein Skalar",
+              "isCorrect": false
+            },
+            {
+              "id": "cross_products_transformations_q2_a4",
+              "text": "Es ist unabhängig von w",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Das Kreuzprodukt repräsentiert die lineare Volumenmessung als Normalenvektor.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "cross_products_transformations_q3",
+          "prompt": "Welche Formel gilt für invertierbares A in ℝ³?",
+          "answers": [
+            {
+              "id": "cross_products_transformations_q3_a1",
+              "text": "(Au)×(Av)=det(A)A⁻ᵀ(u×v)",
+              "isCorrect": true
+            },
+            {
+              "id": "cross_products_transformations_q3_a2",
+              "text": "(Au)×(Av)=A(u×v) für jede A",
+              "isCorrect": false
+            },
+            {
+              "id": "cross_products_transformations_q3_a3",
+              "text": "(Au)×(Av)=det(A)(u+v)",
+              "isCorrect": false
+            },
+            {
+              "id": "cross_products_transformations_q3_a4",
+              "text": "(Au)×(Av)=A⁻¹(u·v)",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Das Transformationsgesetz berücksichtigt sowohl Normalenrichtung als auch orientierte Flächenskalierung.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "cross_products_transformations_q4",
+          "prompt": "Warum steht in der Normalentransformation eine inverse Transponierte?",
+          "answers": [
+            {
+              "id": "cross_products_transformations_q4_a1",
+              "text": "Damit die transformierte Normale orthogonal zu den transformierten Tangentialrichtungen bleibt",
+              "isCorrect": true
+            },
+            {
+              "id": "cross_products_transformations_q4_a2",
+              "text": "Weil Kreuzprodukte nur mit inversen Matrizen existieren",
+              "isCorrect": false
+            },
+            {
+              "id": "cross_products_transformations_q4_a3",
+              "text": "Damit jede Fläche zu null wird",
+              "isCorrect": false
+            },
+            {
+              "id": "cross_products_transformations_q4_a4",
+              "text": "Weil A und Aᵀ stets identisch sind",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Für n·u=0 folgt (A⁻ᵀn)·(Au)=n·u=0.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "cross_products_transformations_q5",
+          "prompt": "Was ist bei singulärem A an der Formel problematisch?",
+          "answers": [
+            {
+              "id": "cross_products_transformations_q5_a1",
+              "text": "A⁻ᵀ existiert nicht",
+              "isCorrect": true
+            },
+            {
+              "id": "cross_products_transformations_q5_a2",
+              "text": "Die Determinante ist nicht berechenbar",
+              "isCorrect": false
+            },
+            {
+              "id": "cross_products_transformations_q5_a3",
+              "text": "Das Kreuzprodukt wird immer ein Skalar",
+              "isCorrect": false
+            },
+            {
+              "id": "cross_products_transformations_q5_a4",
+              "text": "Die Dimension ändert sich zwingend",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Singuläre Matrizen besitzen keine Inverse.",
+          "difficulty": "INTERMEDIATE"
+        }
+      ],
+      "xpPerCorrect": 5,
+      "completionBonus": 20,
+      "sources": [
+        {
+          "title": "Essence of Linear Algebra",
+          "institution": "3Blue1Brown · Grant Sanderson",
+          "url": "https://www.3blue1brown.com/topics/linear-algebra",
+          "chapter": "Kapitel 11: Cross products in the light of linear transformations"
+        }
+      ],
+      "prerequisites": [
+        "cross_product",
+        "duality"
+      ],
+      "prerequisiteReason": "Kreuzprodukt und Dualität liefern Normalen und Flächenmessungen für transformierte Ebenen."
+    }
+  ]
+}

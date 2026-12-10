@@ -1,0 +1,831 @@
+{
+  "schemaVersion": 1,
+  "id": "statistics",
+  "worldId": "math",
+  "title": "Wahrscheinlichkeit und Statistik",
+  "description": "Daten auswerten und Zufall quantifizieren",
+  "order": 10,
+  "difficulty": "ADVANCED",
+  "lessons": [
+    {
+      "id": "descriptive_statistics",
+      "worldId": "math",
+      "moduleId": "statistics",
+      "title": "Daten und Lagewerte",
+      "subtitle": "Mittelwert, Median und Streuung",
+      "symbol": "x̄",
+      "difficulty": "ADVANCED",
+      "estimatedMinutes": 11,
+      "order": 1,
+      "learningObjectives": [
+        {
+          "id": "descriptive_statistics_objective_1",
+          "text": "Mittelwert, Median und Modalwert berechnen."
+        },
+        {
+          "id": "descriptive_statistics_objective_2",
+          "text": "Ausreißerwirkung beschreiben."
+        },
+        {
+          "id": "descriptive_statistics_objective_3",
+          "text": "Varianz und Standardabweichung als Streuungsmaße einordnen."
+        }
+      ],
+      "introduction": "Deskriptive Statistik fasst beobachtete Daten zusammen. Lagewerte beantworten, wo Daten ungefähr liegen; Streuungsmaße zeigen ihre Verteilung.",
+      "sections": [
+        {
+          "type": "DEFINITION",
+          "heading": "Mittelwert und Median",
+          "content": "Der arithmetische Mittelwert ist Summe der Werte geteilt durch ihre Anzahl. Der Median ist der mittlere sortierte Wert; bei gerader Anzahl der Mittelwert der zwei mittleren Werte."
+        },
+        {
+          "type": "CONCEPT",
+          "heading": "Modalwert und Ausreißer",
+          "content": "Der Modalwert kommt am häufigsten vor. Ein Ausreißer kann den Mittelwert stark verschieben, den Median aber oft weniger."
+        },
+        {
+          "type": "FORMULA",
+          "heading": "Varianz",
+          "content": "Die Populationsvarianz ist der Mittelwert der quadrierten Abweichungen vom Mittelwert. Bei einer Stichprobe wird häufig durch n−1 geteilt."
+        },
+        {
+          "type": "EXAMPLE",
+          "heading": "Daten 2, 4, 4, 10",
+          "content": "Der Mittelwert ist 5, der Median 4 und der Modalwert 4. Die verschiedenen Lagewerte zeigen unterschiedliche Aspekte."
+        }
+      ],
+      "summary": [
+        "Mittelwert reagiert empfindlich auf Ausreißer.",
+        "Median ist der mittlere sortierte Wert.",
+        "Varianz und Standardabweichung messen Streuung."
+      ],
+      "questions": [
+        {
+          "id": "stats_desc_q1",
+          "prompt": "Wie groß ist der Mittelwert der Daten 2, 4, 4, 10?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "5",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "4",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "6",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "20",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Die Summe 20 geteilt durch vier Werte ergibt 5.",
+          "difficulty": "ADVANCED"
+        },
+        {
+          "id": "stats_desc_q2",
+          "prompt": "Wie groß ist der Median von 2, 4, 4, 10?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "4",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "5",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "4,5",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "10",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Die mittleren Werte sind 4 und 4; ihr Mittelwert ist 4.",
+          "difficulty": "ADVANCED"
+        },
+        {
+          "id": "stats_desc_q3",
+          "prompt": "Welcher Lagewert ist bei starkem Ausreißer oft robuster?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "Median",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "Arithmetischer Mittelwert",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "Maximum",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Spannweite",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Der Median hängt nur von der Reihenfolge ab und wird durch die Größe eines einzelnen Extremwerts meist weniger verschoben.",
+          "difficulty": "ADVANCED"
+        },
+        {
+          "id": "stats_desc_q4",
+          "prompt": "Was misst die Standardabweichung?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "Die typische Streuung um den Mittelwert in der ursprünglichen Einheit",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "Die Anzahl der Beobachtungen",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "Den größten Datenwert",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Den Anteil fehlender Werte",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Sie ist die Wurzel der Varianz und damit wieder in der Einheit der Daten.",
+          "difficulty": "ADVANCED"
+        },
+        {
+          "id": "stats_desc_q5",
+          "prompt": "Für Daten 2 und 4 beträgt die Populationsvarianz 1. Warum?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "Die quadrierten Abweichungen 1 und 1 haben Mittelwert 1.",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "Der Mittelwert ist 1.",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "Die Spannweite ist 1.",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Die Daten sind identisch.",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Mittelwert 3; Abweichungen −1 und 1, Quadrate 1 und 1, deren Mittel ist 1.",
+          "difficulty": "ADVANCED"
+        }
+      ],
+      "xpPerCorrect": 5,
+      "completionBonus": 20,
+      "sources": [
+        {
+          "title": "Introductory Statistics 2e",
+          "institution": "OpenStax",
+          "url": "https://openstax.org/books/introductory-statistics-2e/pages/index",
+          "chapter": "Deskriptive Statistik"
+        }
+      ]
+    },
+    {
+      "id": "probability_basics",
+      "worldId": "math",
+      "moduleId": "statistics",
+      "title": "Wahrscheinlichkeit und Kombinatorik",
+      "subtitle": "Zufall quantifizieren und Möglichkeiten zählen",
+      "symbol": "P(A)",
+      "difficulty": "ADVANCED",
+      "estimatedMinutes": 11,
+      "order": 2,
+      "learningObjectives": [
+        {
+          "id": "probability_basics_objective_1",
+          "text": "Wahrscheinlichkeiten in Laplace-Experimenten berechnen."
+        },
+        {
+          "id": "probability_basics_objective_2",
+          "text": "Unabhängigkeit von Ereignissen erkennen."
+        },
+        {
+          "id": "probability_basics_objective_3",
+          "text": "Anordnungen und Auswahlen unterscheiden."
+        }
+      ],
+      "introduction": "Wahrscheinlichkeit modelliert Unsicherheit. Bei gleich wahrscheinlichen Ergebnissen lässt sie sich als günstige durch mögliche Ergebnisse berechnen.",
+      "sections": [
+        {
+          "type": "DEFINITION",
+          "heading": "Laplace-Wahrscheinlichkeit",
+          "content": "Bei gleich wahrscheinlichen Ergebnissen gilt P(A)=Anzahl günstiger Ergebnisse/Anzahl aller Ergebnisse."
+        },
+        {
+          "type": "CONCEPT",
+          "heading": "Unabhängigkeit",
+          "content": "A und B sind unabhängig, wenn das Eintreten von A die Wahrscheinlichkeit von B nicht verändert; dann gilt P(A∩B)=P(A)P(B)."
+        },
+        {
+          "type": "FORMULA",
+          "heading": "Kombinationen",
+          "content": "Die Anzahl von k-Auswahlen aus n verschiedenen Objekten ohne Reihenfolge ist C(n,k)=n!/[k!(n−k)!]."
+        },
+        {
+          "type": "EXAMPLE",
+          "heading": "Münzwurf",
+          "content": "Für eine faire Münze ist die Wahrscheinlichkeit für Kopf 1/2. Zwei unabhängige Kopfwürfe hintereinander haben Wahrscheinlichkeit 1/4."
+        }
+      ],
+      "summary": [
+        "Wahrscheinlichkeit liegt zwischen 0 und 1.",
+        "Unabhängige Ereignisse multiplizieren ihre Wahrscheinlichkeiten.",
+        "Bei Kombinationen zählt die Reihenfolge nicht."
+      ],
+      "questions": [
+        {
+          "id": "prob_basics_q1",
+          "prompt": "Wie groß ist bei einem fairen Würfel P(eine gerade Zahl)?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "1/2",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "1/6",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "2/3",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "1",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Drei von sechs Ergebnissen sind gerade: 3/6=1/2.",
+          "difficulty": "ADVANCED"
+        },
+        {
+          "id": "prob_basics_q2",
+          "prompt": "Zwei faire Münzen werden geworfen. Wie wahrscheinlich ist zweimal Kopf?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "1/4",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "1/2",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "1/3",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "3/4",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Unabhängige Ereignisse: 1/2·1/2=1/4.",
+          "difficulty": "ADVANCED"
+        },
+        {
+          "id": "prob_basics_q3",
+          "prompt": "Wann sind Ereignisse A und B unabhängig?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "Wenn P(A∩B)=P(A)P(B) gilt.",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "Wenn sie sich immer ausschließen.",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "Wenn beide Wahrscheinlichkeit 1/2 haben.",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Wenn A Teilmenge von B ist.",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Das Produktgesetz ist ein Kriterium für Unabhängigkeit.",
+          "difficulty": "ADVANCED"
+        },
+        {
+          "id": "prob_basics_q4",
+          "prompt": "Wie viele Zweiergruppen lassen sich aus 4 Personen wählen, wenn die Reihenfolge egal ist?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "6",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "12",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "8",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "4",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "C(4,2)=4·3/(2·1)=6.",
+          "difficulty": "ADVANCED"
+        },
+        {
+          "id": "prob_basics_q5",
+          "prompt": "Ein Ereignis hat Wahrscheinlichkeit 0,2. Wie groß ist die Gegenwahrscheinlichkeit?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "0,8",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "0,2",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "1,2",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "0",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "P(nicht A)=1−P(A)=0,8.",
+          "difficulty": "ADVANCED"
+        }
+      ],
+      "xpPerCorrect": 5,
+      "completionBonus": 20,
+      "sources": [
+        {
+          "title": "Introductory Statistics 2e",
+          "institution": "OpenStax",
+          "url": "https://openstax.org/books/introductory-statistics-2e/pages/index",
+          "chapter": "Wahrscheinlichkeit"
+        }
+      ]
+    },
+    {
+      "id": "conditional_probability",
+      "worldId": "math",
+      "moduleId": "statistics",
+      "title": "Bedingte Wahrscheinlichkeit und Bayes",
+      "subtitle": "Information in Wahrscheinlichkeiten einrechnen",
+      "symbol": "P(A|B)",
+      "difficulty": "ADVANCED",
+      "estimatedMinutes": 11,
+      "order": 3,
+      "learningObjectives": [
+        {
+          "id": "conditional_probability_objective_1",
+          "text": "Bedingte Wahrscheinlichkeiten berechnen."
+        },
+        {
+          "id": "conditional_probability_objective_2",
+          "text": "Bedingung und gemeinsame Wahrscheinlichkeit unterscheiden."
+        },
+        {
+          "id": "conditional_probability_objective_3",
+          "text": "Bayes-Regel auf ein Diagnosebeispiel anwenden."
+        }
+      ],
+      "introduction": "Neue Informationen verändern oft die Einschätzung eines Ereignisses. Bedingte Wahrscheinlichkeit macht diese Information mathematisch präzise.",
+      "sections": [
+        {
+          "type": "DEFINITION",
+          "heading": "Bedingte Wahrscheinlichkeit",
+          "content": "Für P(B)>0 gilt P(A|B)=P(A∩B)/P(B). Die Bedingung B bildet den neuen Bezugsraum."
+        },
+        {
+          "type": "FORMULA",
+          "heading": "Bayes-Regel",
+          "content": "P(A|B)=P(B|A)P(A)/P(B). Sie kehrt eine bedingte Wahrscheinlichkeit um."
+        },
+        {
+          "type": "EXAMPLE",
+          "heading": "Diagnosetest",
+          "content": "Ein positives Testergebnis bedeutet nicht automatisch, dass eine Krankheit wahrscheinlich ist; Grundhäufigkeit und Fehlalarmrate müssen berücksichtigt werden."
+        },
+        {
+          "type": "WARNING",
+          "heading": "Grundrate beachten",
+          "content": "Auch ein guter Test kann bei einer seltenen Krankheit viele positive Ergebnisse unter Gesunden liefern."
+        }
+      ],
+      "summary": [
+        "Die Bedingung verändert den Bezugsraum.",
+        "Bayes verbindet Vorwissen mit Beobachtung.",
+        "Grundhäufigkeiten sind für Interpretation entscheidend."
+      ],
+      "questions": [
+        {
+          "id": "cond_prob_q1",
+          "prompt": "Wie ist P(A|B) definiert, wenn P(B)>0?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "P(A∩B)/P(B)",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "P(A)P(B)",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "P(A)/P(B∩A)",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "P(B)/P(A)",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Unter den Fällen B wird der Anteil berechnet, der zugleich A erfüllt.",
+          "difficulty": "ADVANCED"
+        },
+        {
+          "id": "cond_prob_q2",
+          "prompt": "In einer Gruppe von 20 Personen sind 8 Brillenträger. Unter diesen 8 sind 5 Linkshänder. Wie groß ist P(Linkshänder|Brille)?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "5/8",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "5/20",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "8/20",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "3/8",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Der Bezugsraum sind die 8 Brillenträger; davon sind 5 Linkshänder.",
+          "difficulty": "ADVANCED"
+        },
+        {
+          "id": "cond_prob_q3",
+          "prompt": "Was berechnet die Bayes-Regel?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "P(A|B) aus P(B|A), P(A) und P(B)",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "Nur P(A∩B)",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "Den Mittelwert einer Stichprobe",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Die Wahrscheinlichkeit unabhängiger Ereignisse",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Bayes kehrt die Richtung der Bedingung um und berücksichtigt die Grundrate P(A).",
+          "difficulty": "ADVANCED"
+        },
+        {
+          "id": "cond_prob_q4",
+          "prompt": "Warum kann ein positives Ergebnis bei einem seltenen Zustand trotzdem oft ein Fehlalarm sein?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "Weil die Grundhäufigkeit gering ist und viele Gesunde getestet werden.",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "Weil Sensitivität immer null ist.",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "Weil bedingte Wahrscheinlichkeiten symmetrisch sind.",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Weil ein Test die Grundrate ignoriert.",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Bei sehr vielen Gesunden können auch wenige Fehlalarme absolut zahlreich sein; der positive Vorhersagewert hängt von der Grundrate ab.",
+          "difficulty": "ADVANCED"
+        },
+        {
+          "id": "cond_prob_q5",
+          "prompt": "Für unabhängige A und B gilt P(A|B)=?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "P(A)",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "P(B)",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "P(A)+P(B)",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "1−P(A)",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Unabhängigkeit bedeutet, dass B die Wahrscheinlichkeit von A nicht ändert.",
+          "difficulty": "ADVANCED"
+        }
+      ],
+      "xpPerCorrect": 5,
+      "completionBonus": 20,
+      "sources": [
+        {
+          "title": "Introductory Statistics 2e",
+          "institution": "OpenStax",
+          "url": "https://openstax.org/books/introductory-statistics-2e/pages/index",
+          "chapter": "Bedingte Wahrscheinlichkeit"
+        }
+      ]
+    },
+    {
+      "id": "random_variables_distributions",
+      "worldId": "math",
+      "moduleId": "statistics",
+      "title": "Zufallsvariablen und Verteilungen",
+      "subtitle": "Binomial- und Normalmodell verstehen",
+      "symbol": "X ~ B(n,p)",
+      "difficulty": "ADVANCED",
+      "estimatedMinutes": 10,
+      "order": 4,
+      "learningObjectives": [
+        {
+          "id": "random_variables_distributions_objective_1",
+          "text": "Eine Zufallsvariable als Abbildung von Ergebnissen auf Zahlen verstehen."
+        },
+        {
+          "id": "random_variables_distributions_objective_2",
+          "text": "Die Parameter einer Binomialverteilung deuten."
+        },
+        {
+          "id": "random_variables_distributions_objective_3",
+          "text": "Eine Normalverteilung als stetiges Modell interpretieren."
+        }
+      ],
+      "introduction": "Eine Wahrscheinlichkeitsverteilung beschreibt, welche Werte eine Zufallsvariable annehmen kann und wie wahrscheinlich diese Werte sind. Das Modell muss zu den Annahmen des Experiments passen.",
+      "sections": [
+        {
+          "type": "DEFINITION",
+          "heading": "Zufallsvariable",
+          "content": "Eine Zufallsvariable ordnet jedem Ergebnis eines Zufallsexperiments eine Zahl zu. Ihr Erwartungswert beschreibt den langfristigen Durchschnitt, nicht zwingend einen möglichen Einzelwert."
+        },
+        {
+          "type": "CONCEPT",
+          "heading": "Binomialverteilung",
+          "content": "X~B(n,p) zählt Erfolge in n unabhängigen, gleichartigen Versuchen mit unveränderter Erfolgswahrscheinlichkeit p. Es gilt E(X)=np und Var(X)=np(1−p)."
+        },
+        {
+          "type": "EXAMPLE",
+          "heading": "Münzwürfe",
+          "content": "Bei zehn unabhängigen Würfen einer fairen Münze ist die Zahl der Köpfe binomialverteilt mit n=10 und p=0,5. Der Erwartungswert beträgt 5; das garantiert nicht fünf Köpfe in jeder Serie."
+        },
+        {
+          "type": "EXPLANATION",
+          "heading": "Normalverteilung",
+          "content": "Die Normalverteilung ist stetig und symmetrisch um ihren Mittelwert μ. Wahrscheinlichkeiten entsprechen Flächen unter der Dichte; ein einzelner exakter Wert hat Wahrscheinlichkeit null."
+        }
+      ],
+      "summary": [
+        "Verteilungen beschreiben Zufallsvariablen und benötigen passende Modellannahmen.",
+        "Für B(n,p) gilt E(X)=np und Var(X)=np(1−p).",
+        "Bei einer stetigen Normalverteilung werden Intervallwahrscheinlichkeiten als Flächen berechnet."
+      ],
+      "questions": [
+        {
+          "id": "random_variables_distributions_q1",
+          "prompt": "Was zählt X~B(10, 1/2)?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "Die Zahl der Erfolge in zehn unabhängigen Versuchen mit Erfolgswahrscheinlichkeit 0,5.",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "Die Zahl der Misserfolge in genau fünf Versuchen.",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "Eine stetige Messgröße mit Mittelwert 10.",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Die Wahrscheinlichkeit, dass alle zehn Versuche Erfolge sind.",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Die Binomialverteilung zählt Erfolge in einer festen Zahl unabhängiger Versuche mit gleicher Erfolgswahrscheinlichkeit.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "random_variables_distributions_q2",
+          "prompt": "Wie groß ist der Erwartungswert von B(10, 1/2)?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "5",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "0,5",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "10",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "2,5",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "E(X)=np=10·0,5=5.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "random_variables_distributions_q3",
+          "prompt": "Welche Varianz hat B(10, 1/2)?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "2,5",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "5",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "0,25",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "10",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Var(X)=np(1−p)=10·0,5·0,5=2,5.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "random_variables_distributions_q4",
+          "prompt": "Was bedeutet eine Wahrscheinlichkeit bei einer stetigen Normalverteilung?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "Sie entspricht einer Fläche über einem Intervall unter der Dichtekurve.",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "Jeder exakte Zahlenwert hat positive Einzelwahrscheinlichkeit.",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "Die Dichtehöhe ist direkt die Intervallwahrscheinlichkeit.",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Die Verteilung enthält nur ganze Zahlen.",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Bei stetigen Verteilungen wird Wahrscheinlichkeit über Intervalle integriert; ein einzelner Punkt hat Wahrscheinlichkeit null.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "random_variables_distributions_q5",
+          "prompt": "Was sagt E(X)=5 bei einer Binomialverteilung aus?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "Der langfristige Durchschnitt vieler Wiederholungen liegt bei 5.",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "Jede einzelne Durchführung ergibt genau 5.",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "5 ist die größte mögliche Ausprägung.",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Die Wahrscheinlichkeit für X=5 beträgt 100%.",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Der Erwartungswert ist ein Mittelwert über Wiederholungen und keine Garantie für ein einzelnes Experiment.",
+          "difficulty": "INTERMEDIATE"
+        }
+      ],
+      "xpPerCorrect": 5,
+      "completionBonus": 20,
+      "sources": [
+        {
+          "title": "Introductory Statistics 2e",
+          "institution": "OpenStax",
+          "url": "https://openstax.org/books/introductory-statistics-2e/pages/index",
+          "chapter": "Discrete Random Variables"
+        }
+      ]
+    }
+  ]
+}

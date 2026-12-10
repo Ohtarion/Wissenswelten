@@ -1,0 +1,632 @@
+{
+  "schemaVersion": 1,
+  "id": "physics_basics",
+  "worldId": "phys",
+  "title": "Grundlagen der Physik",
+  "description": "Messgrößen, Bewegung, Energie und Wellen",
+  "order": 1,
+  "difficulty": "BEGINNER",
+  "lessons": [
+    {
+      "id": "phys_motion",
+      "worldId": "phys",
+      "moduleId": "physics_basics",
+      "title": "Bewegung und Geschwindigkeit",
+      "subtitle": "Strecke pro Zeit",
+      "symbol": "v",
+      "difficulty": "BEGINNER",
+      "estimatedMinutes": 8,
+      "order": 1,
+      "learningObjectives": [
+        {
+          "id": "phys_motion_objective_1",
+          "text": "Mittlere Geschwindigkeit berechnen."
+        },
+        {
+          "id": "phys_motion_objective_2",
+          "text": "Geschwindigkeit mit passenden Einheiten beschreiben."
+        },
+        {
+          "id": "phys_motion_objective_3",
+          "text": "Mittlere und momentane Geschwindigkeit unterscheiden."
+        }
+      ],
+      "introduction": "Wenn sich der Ort eines Körpers mit der Zeit ändert, bewegt er sich. Geschwindigkeit verknüpft Strecke und Zeit.",
+      "sections": [
+        {
+          "type": "FORMULA",
+          "heading": "Mittlere Geschwindigkeit",
+          "content": "v=s/t. Im SI-System wird sie in Metern pro Sekunde (m/s) angegeben."
+        },
+        {
+          "type": "CONCEPT",
+          "heading": "Durchschnitt und Momentanwert",
+          "content": "Die mittlere Geschwindigkeit bezieht sich auf ein Zeitintervall. Die momentane Geschwindigkeit beschreibt den Wert zu einem bestimmten Zeitpunkt."
+        },
+        {
+          "type": "EXAMPLE",
+          "heading": "Fahrradfahrt",
+          "content": "150 m in 30 s ergeben v=150/30=5 m/s, entsprechend 18 km/h."
+        },
+        {
+          "type": "APPLICATION",
+          "heading": "Bewegungsmodell",
+          "content": "Bei konstanter Geschwindigkeit gilt s=v·t; bei beschleunigter Bewegung reicht diese einfache Formel nicht für jeden Zeitpunkt."
+        }
+      ],
+      "summary": [
+        "v=s/t für mittlere Geschwindigkeit.",
+        "1 m/s entspricht 3,6 km/h.",
+        "Einheiten müssen zur Rechnung passen."
+      ],
+      "questions": [
+        {
+          "id": "phys_motion_q1",
+          "prompt": "Welche Formel berechnet die mittlere Geschwindigkeit?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "v=s/t",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "v=s·t",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "v=t/s",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "v=s+t",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Geschwindigkeit ist zurückgelegte Strecke geteilt durch benötigte Zeit.",
+          "difficulty": "BEGINNER"
+        },
+        {
+          "id": "phys_motion_q2",
+          "prompt": "Ein Läufer legt 100 m in 20 s zurück. Wie groß ist seine mittlere Geschwindigkeit?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "5 m/s",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "0,2 m/s",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "2 000 m/s",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "80 m/s",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "100 m geteilt durch 20 s ergibt 5 m/s.",
+          "difficulty": "BEGINNER"
+        },
+        {
+          "id": "phys_motion_q3",
+          "prompt": "Was bedeutet eine Geschwindigkeit von 4 m/s?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "Der Ort ändert sich im Mittel um 4 m je Sekunde.",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "Der Körper legt immer exakt 4 m zurück.",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "Die Beschleunigung beträgt 4 m/s.",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Der Körper bewegt sich 4 Sekunden.",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "m/s bedeutet Meter pro Sekunde; daraus folgt keine Aussage über konstante Geschwindigkeit.",
+          "difficulty": "BEGINNER"
+        },
+        {
+          "id": "phys_motion_q4",
+          "prompt": "Ein Fahrzeug fährt 72 km/h. Wie viel ist das in m/s?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "20 m/s",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "72 m/s",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "259,2 m/s",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "7,2 m/s",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Zur Umrechnung von km/h in m/s durch 3,6 teilen: 72/3,6=20.",
+          "difficulty": "BEGINNER"
+        },
+        {
+          "id": "phys_motion_q5",
+          "prompt": "Ein Körper bewegt sich gleichförmig. Was gilt für seine Geschwindigkeit?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "Sie bleibt konstant.",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "Sie nimmt jede Sekunde zu.",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "Sie ist immer null.",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Sie wechselt zwingend die Richtung.",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Gleichförmige Bewegung bedeutet konstante Geschwindigkeit.",
+          "difficulty": "BEGINNER"
+        }
+      ],
+      "xpPerCorrect": 5,
+      "completionBonus": 20,
+      "sources": [
+        {
+          "title": "College Physics 2e",
+          "institution": "OpenStax",
+          "url": "https://openstax.org/books/college-physics-2e/pages/index",
+          "chapter": "Bewegung und Geschwindigkeit"
+        }
+      ]
+    },
+    {
+      "id": "phys_si",
+      "worldId": "phys",
+      "moduleId": "physics_basics",
+      "title": "SI-Basiseinheiten",
+      "subtitle": "Messgrößen vergleichbar angeben",
+      "symbol": "m · kg · s",
+      "difficulty": "BEGINNER",
+      "estimatedMinutes": 8,
+      "order": 2,
+      "learningObjectives": [
+        {
+          "id": "phys_si_objective_1",
+          "text": "Länge, Masse und Zeit den SI-Einheiten zuordnen."
+        },
+        {
+          "id": "phys_si_objective_2",
+          "text": "Einheiten bei Rechnungen mitführen."
+        }
+      ],
+      "introduction": "Einheiten machen Messwerte nachvollziehbar und vergleichbar. Das Internationale Einheitensystem (SI) legt gemeinsame Basiseinheiten fest.",
+      "sections": [
+        {
+          "type": "DEFINITION",
+          "heading": "Basiseinheiten",
+          "content": "Die SI-Basiseinheiten umfassen unter anderem Meter (m) für Länge, Kilogramm (kg) für Masse und Sekunde (s) für Zeit."
+        },
+        {
+          "type": "CONCEPT",
+          "heading": "Einheit als Teil der Größe",
+          "content": "Ein Zahlenwert ohne Einheit ist oft unvollständig. Beim Umrechnen muss dieselbe physikalische Größe erhalten bleiben."
+        },
+        {
+          "type": "EXAMPLE",
+          "heading": "Geschwindigkeit",
+          "content": "Aus 10 m in 2 s folgt 5 m/s; Strecke und Zeit bleiben in der Einheit erkennbar."
+        }
+      ],
+      "summary": [
+        "Meter misst Länge.",
+        "Kilogramm misst Masse.",
+        "Sekunde misst Zeit."
+      ],
+      "questions": [
+        {
+          "id": "phys_si_q1",
+          "prompt": "Welche Einheit gehört zur Länge?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "Meter (m)",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "Kilogramm (kg)",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "Sekunde (s)",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Kelvin (K)",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Der Meter ist die SI-Basiseinheit der Länge.",
+          "difficulty": "BEGINNER"
+        }
+      ],
+      "xpPerCorrect": 5,
+      "completionBonus": 20,
+      "sources": [
+        {
+          "title": "College Physics 2e",
+          "institution": "OpenStax",
+          "url": "https://openstax.org/books/college-physics-2e/pages/index",
+          "chapter": "SI-Basiseinheiten"
+        }
+      ]
+    },
+    {
+      "id": "phys_f",
+      "worldId": "phys",
+      "moduleId": "physics_basics",
+      "title": "Kraft",
+      "subtitle": "Wechselwirkungen und Newton",
+      "symbol": "F",
+      "difficulty": "BEGINNER",
+      "estimatedMinutes": 8,
+      "order": 3,
+      "learningObjectives": [
+        {
+          "id": "phys_f_objective_1",
+          "text": "Kraft als Wechselwirkung einordnen."
+        },
+        {
+          "id": "phys_f_objective_2",
+          "text": "Newton als SI-Einheit verwenden."
+        }
+      ],
+      "introduction": "Kräfte können den Bewegungszustand ändern oder Körper verformen.",
+      "sections": [
+        {
+          "type": "DEFINITION",
+          "heading": "Kraft",
+          "content": "Kraft ist eine gerichtete physikalische Größe. Die SI-Einheit Newton (N) ist definiert als 1 N=1 kg·m/s²."
+        },
+        {
+          "type": "CONCEPT",
+          "heading": "Beschleunigung",
+          "content": "Nach Newtons zweitem Gesetz gilt für konstante Masse F=m·a."
+        },
+        {
+          "type": "EXAMPLE",
+          "heading": "Einkaufswagen",
+          "content": "Eine resultierende Kraft kann einen Wagen beschleunigen oder seine Richtung ändern."
+        }
+      ],
+      "summary": [
+        "Kraft wird in Newton gemessen.",
+        "Eine resultierende Kraft verursacht bei Masse eine Beschleunigung."
+      ],
+      "questions": [
+        {
+          "id": "phys_f_q1",
+          "prompt": "Wie heißt die SI-Einheit der Kraft?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "Newton (N)",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "Joule (J)",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "Watt (W)",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Pascal (Pa)",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Kraft wird in Newton gemessen.",
+          "difficulty": "BEGINNER"
+        }
+      ],
+      "xpPerCorrect": 5,
+      "completionBonus": 20,
+      "sources": [
+        {
+          "title": "College Physics 2e",
+          "institution": "OpenStax",
+          "url": "https://openstax.org/books/college-physics-2e/pages/index",
+          "chapter": "Kraft"
+        }
+      ]
+    },
+    {
+      "id": "phys_i",
+      "worldId": "phys",
+      "moduleId": "physics_basics",
+      "title": "Elektrische Stromstärke",
+      "subtitle": "Ladung pro Zeit",
+      "symbol": "I",
+      "difficulty": "BEGINNER",
+      "estimatedMinutes": 8,
+      "order": 4,
+      "learningObjectives": [
+        {
+          "id": "phys_i_objective_1",
+          "text": "Stromstärke als Ladungsfluss pro Zeit deuten."
+        },
+        {
+          "id": "phys_i_objective_2",
+          "text": "Ampere als SI-Einheit erkennen."
+        }
+      ],
+      "introduction": "Elektrischer Strom beschreibt die Bewegung elektrischer Ladung durch einen Leiter oder einen anderen leitfähigen Stoff.",
+      "sections": [
+        {
+          "type": "FORMULA",
+          "heading": "Stromstärke",
+          "content": "I=ΔQ/Δt beschreibt transportierte Ladung pro Zeit. Ein Ampere entspricht einem Coulomb pro Sekunde."
+        },
+        {
+          "type": "EXAMPLE",
+          "heading": "Ladungsmenge",
+          "content": "Bei 0,5 A fließen in einer Sekunde 0,5 C Ladung durch den Querschnitt."
+        },
+        {
+          "type": "CONCEPT",
+          "heading": "Stromkreis",
+          "content": "Ein anhaltender Strom benötigt einen geschlossenen leitenden Weg und eine antreibende Spannung."
+        }
+      ],
+      "summary": [
+        "Die SI-Einheit der Stromstärke ist Ampere (A).",
+        "I=ΔQ/Δt."
+      ],
+      "questions": [
+        {
+          "id": "phys_i_q1",
+          "prompt": "In welcher Einheit misst man die elektrische Stromstärke?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "Ampere (A)",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "Volt (V)",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "Ohm (Ω)",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Coulomb (C)",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Ampere ist die SI-Einheit der Stromstärke; Coulomb misst Ladung.",
+          "difficulty": "BEGINNER"
+        }
+      ],
+      "xpPerCorrect": 5,
+      "completionBonus": 20,
+      "sources": [
+        {
+          "title": "College Physics 2e",
+          "institution": "OpenStax",
+          "url": "https://openstax.org/books/college-physics-2e/pages/index",
+          "chapter": "Stromstärke"
+        }
+      ]
+    },
+    {
+      "id": "phys_lambda",
+      "worldId": "phys",
+      "moduleId": "physics_basics",
+      "title": "Wellenlänge",
+      "subtitle": "Abstand gleicher Phase",
+      "symbol": "λ",
+      "difficulty": "BEGINNER",
+      "estimatedMinutes": 8,
+      "order": 5,
+      "learningObjectives": [
+        {
+          "id": "phys_lambda_objective_1",
+          "text": "Wellenlänge räumlich deuten."
+        },
+        {
+          "id": "phys_lambda_objective_2",
+          "text": "Frequenz und Wellenlänge über die Ausbreitungsgeschwindigkeit verbinden."
+        }
+      ],
+      "introduction": "Wellen wiederholen ihre Form in Raum und Zeit. Die Wellenlänge beschreibt eine räumliche Periode.",
+      "sections": [
+        {
+          "type": "DEFINITION",
+          "heading": "Wellenlänge",
+          "content": "λ ist der Abstand zwischen benachbarten Punkten gleicher Phase, etwa zwei Wellenbergen."
+        },
+        {
+          "type": "FORMULA",
+          "heading": "Wellengleichung",
+          "content": "Für eine periodische Welle gilt v=f·λ, wobei v die Ausbreitungsgeschwindigkeit und f die Frequenz bezeichnet."
+        },
+        {
+          "type": "EXAMPLE",
+          "heading": "Frequenz und Länge",
+          "content": "Bei gleicher Ausbreitungsgeschwindigkeit führt eine höhere Frequenz zu kürzerer Wellenlänge."
+        }
+      ],
+      "summary": [
+        "λ bezeichnet häufig die Wellenlänge.",
+        "v=f·λ verbindet Geschwindigkeit, Frequenz und Wellenlänge."
+      ],
+      "questions": [
+        {
+          "id": "phys_lambda_q1",
+          "prompt": "Welches Formelzeichen steht häufig für die Wellenlänge?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "λ",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "μ",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "Ω",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "ν",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Lambda (λ) wird häufig für die Wellenlänge verwendet.",
+          "difficulty": "BEGINNER"
+        }
+      ],
+      "xpPerCorrect": 5,
+      "completionBonus": 20,
+      "sources": [
+        {
+          "title": "College Physics 2e",
+          "institution": "OpenStax",
+          "url": "https://openstax.org/books/college-physics-2e/pages/index",
+          "chapter": "Wellenlänge"
+        }
+      ]
+    },
+    {
+      "id": "phys_energy",
+      "worldId": "phys",
+      "moduleId": "physics_basics",
+      "title": "Energie und Erhaltung",
+      "subtitle": "Energieformen umwandeln",
+      "symbol": "E",
+      "difficulty": "BEGINNER",
+      "estimatedMinutes": 8,
+      "order": 6,
+      "learningObjectives": [
+        {
+          "id": "phys_energy_objective_1",
+          "text": "Energieübertragung von Energieumwandlung unterscheiden."
+        },
+        {
+          "id": "phys_energy_objective_2",
+          "text": "Energieerhaltung in einem abgeschlossenen System anwenden."
+        }
+      ],
+      "introduction": "Energie beschreibt die Möglichkeit, Veränderungen zu bewirken. Sie tritt in unterschiedlichen Formen auf.",
+      "sections": [
+        {
+          "type": "CONCEPT",
+          "heading": "Energieerhaltung",
+          "content": "In einem abgeschlossenen System bleibt die Gesamtenergie erhalten, auch wenn sie zwischen verschiedenen Formen umgewandelt wird."
+        },
+        {
+          "type": "EXAMPLE",
+          "heading": "Fallender Körper",
+          "content": "Beim Fallen wird Lageenergie in Bewegungsenergie umgewandelt; Reibung kann zusätzlich thermische Energie erzeugen."
+        },
+        {
+          "type": "WARNING",
+          "heading": "Systemgrenze benennen",
+          "content": "In einem offenen System kann Energie die betrachtete Grenze verlassen oder von außen zugeführt werden."
+        }
+      ],
+      "summary": [
+        "Energie wird umgewandelt und übertragen.",
+        "In einem abgeschlossenen System bleibt die Gesamtenergie erhalten."
+      ],
+      "questions": [
+        {
+          "id": "phys_energy_q1",
+          "prompt": "Was passiert beim idealisierten Fallen eines Körpers mit seiner Energie?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "Lageenergie wird in Bewegungsenergie umgewandelt.",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "Energie verschwindet vollständig.",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "Bewegungsenergie wird zu Masse.",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Die Gesamtenergie wird immer größer.",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Ohne Verluste nimmt Lageenergie ab und Bewegungsenergie zu; die Gesamtenergie bleibt erhalten.",
+          "difficulty": "BEGINNER"
+        }
+      ],
+      "xpPerCorrect": 5,
+      "completionBonus": 20,
+      "sources": [
+        {
+          "title": "College Physics 2e",
+          "institution": "OpenStax",
+          "url": "https://openstax.org/books/college-physics-2e/pages/index",
+          "chapter": "Energie"
+        }
+      ]
+    }
+  ]
+}

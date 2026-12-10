@@ -1,0 +1,657 @@
+{
+  "schemaVersion": 1,
+  "id": "eigenvalues",
+  "worldId": "math",
+  "title": "Basiswechsel und Eigenwerte",
+  "description": "Koordinatenwechsel, invariante Richtungen und Eigenbasis",
+  "order": 13,
+  "difficulty": "ADVANCED",
+  "lessons": [
+    {
+      "id": "change_of_basis",
+      "worldId": "math",
+      "moduleId": "eigenvalues",
+      "title": "Basiswechsel",
+      "subtitle": "Dieselbe Geometrie in einer anderen Koordinatensprache",
+      "symbol": "A_B=P⁻¹AP",
+      "difficulty": "INTERMEDIATE",
+      "estimatedMinutes": 14,
+      "order": 1,
+      "learningObjectives": [
+        {
+          "id": "change_of_basis_objective_1",
+          "text": "Koordinaten als Darstellung relativ zu einer Basis deuten."
+        },
+        {
+          "id": "change_of_basis_objective_2",
+          "text": "Zwischen Standardkoordinaten und einer neuen Basis umrechnen."
+        },
+        {
+          "id": "change_of_basis_objective_3",
+          "text": "Die Transformationsmatrix in einer neuen Basis formulieren."
+        }
+      ],
+      "introduction": "Koordinaten sind eine Sprache für Vektoren und hängen von der gewählten Basis ab. Ein Basiswechsel ändert diese Zahlenbeschreibung, nicht den geometrischen Vektor und nicht die zugrunde liegende Abbildung.",
+      "sections": [
+        {
+          "type": "CONCEPT",
+          "heading": "Basisvektoren als Koordinatenmaßstab",
+          "content": "In der Standardbasis bedeutet (x,y)=x·e₁+y·e₂. Bei einer neuen Basis b₁,b₂ bedeutet dieselbe Zahlenliste dagegen x·b₁+y·b₂. Die Zahlen sind erst zusammen mit ihrer Basis eine vollständige Beschreibung."
+        },
+        {
+          "type": "FORMULA",
+          "heading": "Neue Basis als Spaltenmatrix",
+          "content": "Setze die neuen Basisvektoren, in Standardkoordinaten geschrieben, als Spalten in P. Dann gilt v_standard=P·v_neu und v_neu=P⁻¹·v_standard. P muss invertierbar sein, damit die neuen Vektoren eine Basis bilden."
+        },
+        {
+          "type": "EXAMPLE",
+          "heading": "Koordinaten desselben Pfeils",
+          "content": "Wähle b₁=(1,1), b₂=(1,−1). Für den geometrischen Vektor v=(3,1) lösen wir αb₁+βb₂=(3,1): α+β=3 und α−β=1. Daraus α=2, β=1. Der gleiche Pfeil hat also neue Koordinaten (2,1)."
+        },
+        {
+          "type": "FORMULA",
+          "heading": "Eine Abbildung aus neuer Sicht",
+          "content": "Ist A in Standardkoordinaten gegeben, lautet ihre Darstellung in der neuen Basis A_neu=P⁻¹AP. Rechts wird die Eingabe in Standardkoordinaten übersetzt, in der Mitte wirkt A, links werden die Ausgabe-Koordinaten zurück in die neue Sprache übersetzt."
+        },
+        {
+          "type": "KEY_POINT",
+          "heading": "Geometrie bleibt, Darstellung wechselt",
+          "content": "Ein Basiswechsel ist keine neue physische Bewegung. Er ändert die Koordinatenmatrix, mit der wir dieselbe Abbildung beschreiben. Deshalb können manche Matrizen in einer passenden Basis besonders einfach werden."
+        }
+      ],
+      "summary": [
+        "Koordinaten sind relativ zu einer Basis.",
+        "P übersetzt neue Koordinaten in die Standardbasis; P⁻¹ übersetzt zurück.",
+        "A_neu=P⁻¹AP beschreibt dieselbe Transformation in einer neuen Basis."
+      ],
+      "questions": [
+        {
+          "id": "change_of_basis_q1",
+          "prompt": "Was bleibt bei einem Basiswechsel unverändert?",
+          "answers": [
+            {
+              "id": "change_of_basis_q1_a1",
+              "text": "Der geometrische Vektor selbst",
+              "isCorrect": true
+            },
+            {
+              "id": "change_of_basis_q1_a2",
+              "text": "Seine Koordinatenliste",
+              "isCorrect": false
+            },
+            {
+              "id": "change_of_basis_q1_a3",
+              "text": "Die Matrixdarstellung jeder Abbildung",
+              "isCorrect": false
+            },
+            {
+              "id": "change_of_basis_q1_a4",
+              "text": "Die gewählten Basisvektoren",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Nur die Koordinatendarstellung ändert sich.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "change_of_basis_q2",
+          "prompt": "Welche Spalten enthält P?",
+          "answers": [
+            {
+              "id": "change_of_basis_q2_a1",
+              "text": "Die neuen Basisvektoren in Standardkoordinaten",
+              "isCorrect": true
+            },
+            {
+              "id": "change_of_basis_q2_a2",
+              "text": "Die Eigenwerte von A",
+              "isCorrect": false
+            },
+            {
+              "id": "change_of_basis_q2_a3",
+              "text": "Die Zeilen des Zielvektors",
+              "isCorrect": false
+            },
+            {
+              "id": "change_of_basis_q2_a4",
+              "text": "Die Inverse der alten Basis",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Die Spalten beschreiben, wie neue Koordinaten zu einem Standardvektor zusammengesetzt werden.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "change_of_basis_q3",
+          "prompt": "Für b₁=(1,1), b₂=(1,−1): Welche neuen Koordinaten hat (3,1)?",
+          "answers": [
+            {
+              "id": "change_of_basis_q3_a1",
+              "text": "(2,1)",
+              "isCorrect": true
+            },
+            {
+              "id": "change_of_basis_q3_a2",
+              "text": "(1,2)",
+              "isCorrect": false
+            },
+            {
+              "id": "change_of_basis_q3_a3",
+              "text": "(3,1)",
+              "isCorrect": false
+            },
+            {
+              "id": "change_of_basis_q3_a4",
+              "text": "(2,−1)",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "2b₁+1b₂=(3,1).",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "change_of_basis_q4",
+          "prompt": "Wie lautet A in der neuen Basis, wenn P deren Basisvektoren enthält?",
+          "answers": [
+            {
+              "id": "change_of_basis_q4_a1",
+              "text": "P⁻¹AP",
+              "isCorrect": true
+            },
+            {
+              "id": "change_of_basis_q4_a2",
+              "text": "PAP⁻¹",
+              "isCorrect": false
+            },
+            {
+              "id": "change_of_basis_q4_a3",
+              "text": "AP⁻¹A",
+              "isCorrect": false
+            },
+            {
+              "id": "change_of_basis_q4_a4",
+              "text": "A+P",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Eingabe umrechnen, A anwenden, Ergebnis zurück umrechnen.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "change_of_basis_q5",
+          "prompt": "Warum muss P invertierbar sein?",
+          "answers": [
+            {
+              "id": "change_of_basis_q5_a1",
+              "text": "Die neuen Vektoren müssen eine Basis mit eindeutigen Koordinaten bilden",
+              "isCorrect": true
+            },
+            {
+              "id": "change_of_basis_q5_a2",
+              "text": "Damit die Determinante von A null wird",
+              "isCorrect": false
+            },
+            {
+              "id": "change_of_basis_q5_a3",
+              "text": "Damit P quadratisch aussehen darf",
+              "isCorrect": false
+            },
+            {
+              "id": "change_of_basis_q5_a4",
+              "text": "Damit alle Vektoren normiert sind",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Nur unabhängige, den Raum aufspannende Vektoren geben ein gültiges Koordinatensystem.",
+          "difficulty": "INTERMEDIATE"
+        }
+      ],
+      "xpPerCorrect": 5,
+      "completionBonus": 20,
+      "sources": [
+        {
+          "title": "Essence of Linear Algebra",
+          "institution": "3Blue1Brown · Grant Sanderson",
+          "url": "https://www.3blue1brown.com/topics/linear-algebra",
+          "chapter": "Kapitel 13: Change of basis"
+        }
+      ],
+      "prerequisites": [
+        "matrices_intro",
+        "span_basis"
+      ],
+      "prerequisiteReason": "Spann, Basis und Matrixspalten erklären, wie Koordinaten beim Basiswechsel übersetzt werden."
+    },
+    {
+      "id": "eigenvectors_eigenvalues",
+      "worldId": "math",
+      "moduleId": "eigenvalues",
+      "title": "Eigenvektoren und Eigenwerte",
+      "subtitle": "Richtungen, die eine Transformation nicht verlässt",
+      "symbol": "Av=λv",
+      "difficulty": "INTERMEDIATE",
+      "estimatedMinutes": 15,
+      "order": 2,
+      "learningObjectives": [
+        {
+          "id": "eigenvectors_eigenvalues_objective_1",
+          "text": "Eigenvektor und Eigenwert geometrisch definieren."
+        },
+        {
+          "id": "eigenvectors_eigenvalues_objective_2",
+          "text": "Eigenpaare über (A−λI)v=0 herleiten."
+        },
+        {
+          "id": "eigenvectors_eigenvalues_objective_3",
+          "text": "Determinanten mit möglichen Eigenwerten verbinden."
+        }
+      ],
+      "introduction": "Eine Transformation kann die meisten Richtungen drehen, aber einige besondere Richtungen bleiben auf derselben Geraden durch den Ursprung. Diese invariante Spannrichtung ist die geometrische Idee hinter Eigenvektoren.",
+      "sections": [
+        {
+          "type": "DEFINITION",
+          "heading": "Eine erhaltene Spannrichtung",
+          "content": "Ein von null verschiedener Vektor v ist Eigenvektor von A, wenn Av=λv für eine Zahl λ gilt. λ heißt Eigenwert: positiv streckt oder staucht die Richtung, negativ kehrt sie zusätzlich um. Der Nullvektor zählt nicht als Eigenvektor."
+        },
+        {
+          "type": "EXAMPLE",
+          "heading": "Eigenpaare einer symmetrischen Matrix",
+          "content": "Für A=[[2,1],[1,2]] gilt A(1,1)=(3,3)=3(1,1); also λ=3. Außerdem A(1,−1)=(1,−1); dort ist λ=1. In der Basis dieser beiden Eigenvektoren wird A diagonal."
+        },
+        {
+          "type": "FORMULA",
+          "heading": "Von der Geometrie zur Gleichung",
+          "content": "Aus Av=λv folgt (A−λI)v=0. Damit eine nichttriviale Lösung v≠0 existiert, muss A−λI singulär sein, also det(A−λI)=0. Die Nullstellen dieses charakteristischen Polynoms sind mögliche Eigenwerte."
+        },
+        {
+          "type": "WARNING",
+          "heading": "Nicht jede reelle Abbildung hat reelle Eigenrichtungen",
+          "content": "Eine Drehung um 90° in der Ebene verschiebt jede reelle Richtung von ihrer Geraden weg. Ihr charakteristisches Polynom hat keine reellen Nullstellen; über den komplexen Zahlen existieren dennoch Eigenwerte ±i."
+        },
+        {
+          "type": "APPLICATION",
+          "heading": "Warum Eigenrichtungen nützlich sind",
+          "content": "Die Drehachse einer 3D-Rotation ist eine Eigenrichtung mit Eigenwert 1. Wenn eine Matrix eine Eigenbasis besitzt, wird sie in dieser Basis diagonal; wiederholte Anwendung skaliert dann jede Basisrichtung separat."
+        }
+      ],
+      "summary": [
+        "Eigenvektoren behalten ihre Spannrichtung; der Eigenwert ist der Skalierungsfaktor.",
+        "det(A−λI)=0 liefert mögliche Eigenwerte.",
+        "Eine Eigenbasis kann die Matrixdarstellung diagonal und Potenzen einfacher machen."
+      ],
+      "questions": [
+        {
+          "id": "eigenvectors_eigenvalues_q1",
+          "prompt": "Wann ist ein von null verschiedener v ein Eigenvektor von A?",
+          "answers": [
+            {
+              "id": "eigenvectors_eigenvalues_q1_a1",
+              "text": "Wenn Av=λv für einen Skalar λ gilt",
+              "isCorrect": true
+            },
+            {
+              "id": "eigenvectors_eigenvalues_q1_a2",
+              "text": "Wenn Av=v+λ",
+              "isCorrect": false
+            },
+            {
+              "id": "eigenvectors_eigenvalues_q1_a3",
+              "text": "Wenn A−v=0",
+              "isCorrect": false
+            },
+            {
+              "id": "eigenvectors_eigenvalues_q1_a4",
+              "text": "Wenn |v|=1",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Das Bild liegt auf derselben Spannrichtung wie v.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "eigenvectors_eigenvalues_q2",
+          "prompt": "Für A=[[2,1],[1,2]], was ist der Eigenwert zu (1,1)?",
+          "answers": [
+            {
+              "id": "eigenvectors_eigenvalues_q2_a1",
+              "text": "3",
+              "isCorrect": true
+            },
+            {
+              "id": "eigenvectors_eigenvalues_q2_a2",
+              "text": "1",
+              "isCorrect": false
+            },
+            {
+              "id": "eigenvectors_eigenvalues_q2_a3",
+              "text": "2",
+              "isCorrect": false
+            },
+            {
+              "id": "eigenvectors_eigenvalues_q2_a4",
+              "text": "−1",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "A(1,1)=(3,3)=3(1,1).",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "eigenvectors_eigenvalues_q3",
+          "prompt": "Warum muss det(A−λI)=0 für einen Eigenwert gelten?",
+          "answers": [
+            {
+              "id": "eigenvectors_eigenvalues_q3_a1",
+              "text": "Weil (A−λI)v=0 eine nichttriviale Lösung haben soll",
+              "isCorrect": true
+            },
+            {
+              "id": "eigenvectors_eigenvalues_q3_a2",
+              "text": "Weil λ immer null ist",
+              "isCorrect": false
+            },
+            {
+              "id": "eigenvectors_eigenvalues_q3_a3",
+              "text": "Weil A eine Nullmatrix ist",
+              "isCorrect": false
+            },
+            {
+              "id": "eigenvectors_eigenvalues_q3_a4",
+              "text": "Weil v normiert sein muss",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Eine singuläre Matrix besitzt einen nichttrivialen Kern.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "eigenvectors_eigenvalues_q4",
+          "prompt": "Was bedeutet λ=−1/2 geometrisch?",
+          "answers": [
+            {
+              "id": "eigenvectors_eigenvalues_q4_a1",
+              "text": "Die Richtung wird umgekehrt und die Länge halbiert",
+              "isCorrect": true
+            },
+            {
+              "id": "eigenvectors_eigenvalues_q4_a2",
+              "text": "Die Richtung bleibt und die Länge verdoppelt sich",
+              "isCorrect": false
+            },
+            {
+              "id": "eigenvectors_eigenvalues_q4_a3",
+              "text": "Der Vektor wird zu null",
+              "isCorrect": false
+            },
+            {
+              "id": "eigenvectors_eigenvalues_q4_a4",
+              "text": "Der Vektor wird um 90° gedreht",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Das Vorzeichen kehrt die Richtung um, der Betrag skaliert die Länge.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "eigenvectors_eigenvalues_q5",
+          "prompt": "Welche Aussage gilt für eine 90°-Drehung in ℝ²?",
+          "answers": [
+            {
+              "id": "eigenvectors_eigenvalues_q5_a1",
+              "text": "Sie besitzt keine reellen Eigenvektoren",
+              "isCorrect": true
+            },
+            {
+              "id": "eigenvectors_eigenvalues_q5_a2",
+              "text": "Jede Richtung ist Eigenrichtung mit λ=1",
+              "isCorrect": false
+            },
+            {
+              "id": "eigenvectors_eigenvalues_q5_a3",
+              "text": "Sie besitzt nur den Nullvektor als Eigenvektor",
+              "isCorrect": false
+            },
+            {
+              "id": "eigenvectors_eigenvalues_q5_a4",
+              "text": "Ihre Matrix ist singulär",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Jede nichtnull reelle Richtung wird auf eine andere Gerade gedreht.",
+          "difficulty": "INTERMEDIATE"
+        }
+      ],
+      "xpPerCorrect": 5,
+      "completionBonus": 20,
+      "sources": [
+        {
+          "title": "Essence of Linear Algebra",
+          "institution": "3Blue1Brown · Grant Sanderson",
+          "url": "https://www.3blue1brown.com/topics/linear-algebra",
+          "chapter": "Kapitel 14: Eigenvectors and eigenvalues"
+        }
+      ],
+      "prerequisites": [
+        "change_of_basis",
+        "determinants_linear_systems",
+        "linear_transformations"
+      ],
+      "visualization": "EIGENVECTOR",
+      "prerequisiteReason": "Transformationen, Basiswechsel und Determinanten führen von Av=λv zu det(A−λI)=0."
+    },
+    {
+      "id": "eigenvalue_2x2_trick",
+      "worldId": "math",
+      "moduleId": "eigenvalues",
+      "title": "Eigenwerte einer 2×2-Matrix schnell bestimmen",
+      "subtitle": "Spur und Determinante als Summe und Produkt",
+      "symbol": "λ=m±√(m²−p)",
+      "difficulty": "INTERMEDIATE",
+      "estimatedMinutes": 11,
+      "order": 3,
+      "learningObjectives": [
+        {
+          "id": "eigenvalue_2x2_trick_objective_1",
+          "text": "Spur und Determinante einer 2×2-Matrix bestimmen."
+        },
+        {
+          "id": "eigenvalue_2x2_trick_objective_2",
+          "text": "Die Eigenwerte aus ihrem Mittelwert und Produkt berechnen."
+        },
+        {
+          "id": "eigenvalue_2x2_trick_objective_3",
+          "text": "Den Geltungsbereich der Abkürzung benennen."
+        }
+      ],
+      "introduction": "Für eine 2×2-Matrix sind Summe und Produkt der beiden Eigenwerte direkt an Spur und Determinante gekoppelt. Dadurch lassen sich die Eigenwerte in manchen Beispielen ohne vollständiges Ausmultiplizieren des charakteristischen Polynoms finden.",
+      "sections": [
+        {
+          "type": "CONCEPT",
+          "heading": "Spur und Determinante",
+          "content": "Die Spur tr(A) ist die Summe der Diagonaleinträge und entspricht λ₁+λ₂. Die Determinante entspricht λ₁λ₂. Damit sind Mittelwert m=tr(A)/2 und Produkt p=det(A) der beiden Eigenwerte bekannt."
+        },
+        {
+          "type": "FORMULA",
+          "heading": "Mittelwert-Produkt-Formel",
+          "content": "Zwei Zahlen mit Mittelwert m liegen bei m±d. Ihr Produkt ist m²−d²=p, also d=√(m²−p). Für eine 2×2-Matrix folgt λ₁,₂=m±√(m²−p). Bei negativem Radikanden sind die Werte komplex."
+        },
+        {
+          "type": "EXAMPLE",
+          "heading": "Die Werte direkt ablesen",
+          "content": "Für A=[[3,1],[4,1]] gilt tr(A)=4, also m=2, und det(A)=3·1−1·4=−1. Daher λ=2±√(4−(−1))=2±√5. Die beiden Werte haben Mittelwert 2 und Produkt −1."
+        },
+        {
+          "type": "EXPLANATION",
+          "heading": "Beziehung zum charakteristischen Polynom",
+          "content": "Das Polynom lautet λ²−tr(A)λ+det(A). Die Formel löst dieselbe quadratische Gleichung, fasst ihre Koeffizienten aber als Mittelwert und Produkt. Sie ist deshalb eine Umformulierung, kein anderes Eigenwertprinzip."
+        },
+        {
+          "type": "WARNING",
+          "heading": "Nur für zwei Eigenwerte",
+          "content": "Die Abkürzung mit einem einzigen Mittelwert und Produkt gilt hier für 2×2-Matrizen. Bei größeren Matrizen reichen Spur und Determinante allein nicht, um alle Eigenwerte zu bestimmen."
+        }
+      ],
+      "summary": [
+        "Für 2×2 gilt λ₁+λ₂=tr(A) und λ₁λ₂=det(A).",
+        "Die Eigenwerte sind m±√(m²−p), m=tr(A)/2 und p=det(A).",
+        "Bei größeren Matrizen braucht man allgemeinere Verfahren."
+      ],
+      "questions": [
+        {
+          "id": "eigenvalue_2x2_trick_q1",
+          "prompt": "Welche Zahl ist m für A=[[8,1],[2,6]]?",
+          "answers": [
+            {
+              "id": "eigenvalue_2x2_trick_q1_a1",
+              "text": "7",
+              "isCorrect": true
+            },
+            {
+              "id": "eigenvalue_2x2_trick_q1_a2",
+              "text": "14",
+              "isCorrect": false
+            },
+            {
+              "id": "eigenvalue_2x2_trick_q1_a3",
+              "text": "48",
+              "isCorrect": false
+            },
+            {
+              "id": "eigenvalue_2x2_trick_q1_a4",
+              "text": "2",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Die Spur ist 8+6=14; der Mittelwert ist 14/2=7.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "eigenvalue_2x2_trick_q2",
+          "prompt": "Welche Größe ist das Produkt der Eigenwerte einer 2×2-Matrix?",
+          "answers": [
+            {
+              "id": "eigenvalue_2x2_trick_q2_a1",
+              "text": "Die Determinante",
+              "isCorrect": true
+            },
+            {
+              "id": "eigenvalue_2x2_trick_q2_a2",
+              "text": "Die Spur",
+              "isCorrect": false
+            },
+            {
+              "id": "eigenvalue_2x2_trick_q2_a3",
+              "text": "Die Summe der Matrixeinträge",
+              "isCorrect": false
+            },
+            {
+              "id": "eigenvalue_2x2_trick_q2_a4",
+              "text": "Die Matrixnorm",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "λ₁λ₂=det(A).",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "eigenvalue_2x2_trick_q3",
+          "prompt": "Für Mittelwert m=5 und Produkt p=9: Welche Werte ergeben sich?",
+          "answers": [
+            {
+              "id": "eigenvalue_2x2_trick_q3_a1",
+              "text": "2 und 8",
+              "isCorrect": true
+            },
+            {
+              "id": "eigenvalue_2x2_trick_q3_a2",
+              "text": "5 und 9",
+              "isCorrect": false
+            },
+            {
+              "id": "eigenvalue_2x2_trick_q3_a3",
+              "text": "−2 und 12",
+              "isCorrect": false
+            },
+            {
+              "id": "eigenvalue_2x2_trick_q3_a4",
+              "text": "3 und 7",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "d=√(25−9)=4, daher 5±4.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "eigenvalue_2x2_trick_q4",
+          "prompt": "Für A=[[3,1],[4,1]]: Was sind die Eigenwerte?",
+          "answers": [
+            {
+              "id": "eigenvalue_2x2_trick_q4_a1",
+              "text": "2±√5",
+              "isCorrect": true
+            },
+            {
+              "id": "eigenvalue_2x2_trick_q4_a2",
+              "text": "4±√5",
+              "isCorrect": false
+            },
+            {
+              "id": "eigenvalue_2x2_trick_q4_a3",
+              "text": "2±√3",
+              "isCorrect": false
+            },
+            {
+              "id": "eigenvalue_2x2_trick_q4_a4",
+              "text": "−2±√5",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "m=(3+1)/2=2 und p=3·1−1·4=−1.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "eigenvalue_2x2_trick_q5",
+          "prompt": "Warum darf die Formel nicht direkt auf beliebige n×n-Matrizen übertragen werden?",
+          "answers": [
+            {
+              "id": "eigenvalue_2x2_trick_q5_a1",
+              "text": "Spur und Determinante liefern bei n>2 nicht alle Eigenwerte",
+              "isCorrect": true
+            },
+            {
+              "id": "eigenvalue_2x2_trick_q5_a2",
+              "text": "Größere Matrizen haben keine Eigenwerte",
+              "isCorrect": false
+            },
+            {
+              "id": "eigenvalue_2x2_trick_q5_a3",
+              "text": "Die Spur ist nur für 2×2 definiert",
+              "isCorrect": false
+            },
+            {
+              "id": "eigenvalue_2x2_trick_q5_a4",
+              "text": "Die Determinante ist nur für Diagonalmatrizen definiert",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Für mehr als zwei Werte reichen Summe und Produkt zur eindeutigen Bestimmung nicht.",
+          "difficulty": "INTERMEDIATE"
+        }
+      ],
+      "xpPerCorrect": 5,
+      "completionBonus": 20,
+      "sources": [
+        {
+          "title": "Essence of Linear Algebra",
+          "institution": "3Blue1Brown · Grant Sanderson",
+          "url": "https://www.3blue1brown.com/topics/linear-algebra",
+          "chapter": "Kapitel 15: A quick trick for computing eigenvalues"
+        }
+      ],
+      "prerequisites": [
+        "eigenvectors_eigenvalues"
+      ],
+      "prerequisiteReason": "Eigenwerte sowie Spur und Determinante liefern Summe und Produkt des Eigenwertpaars."
+    }
+  ]
+}

@@ -1,0 +1,830 @@
+{
+  "schemaVersion": 1,
+  "id": "equations",
+  "worldId": "math",
+  "title": "Gleichungen und Ungleichungen",
+  "description": "Gleichungen lösen und Lösungen interpretieren",
+  "order": 4,
+  "difficulty": "INTERMEDIATE",
+  "lessons": [
+    {
+      "id": "equation_linear",
+      "worldId": "math",
+      "moduleId": "equations",
+      "title": "Lineare Gleichungen",
+      "subtitle": "Äquivalenzumformungen verstehen",
+      "symbol": "ax+b=c",
+      "difficulty": "INTERMEDIATE",
+      "estimatedMinutes": 10,
+      "order": 1,
+      "learningObjectives": [
+        {
+          "id": "equation_linear_objective_1",
+          "text": "Lineare Gleichungen schrittweise lösen."
+        },
+        {
+          "id": "equation_linear_objective_2",
+          "text": "Äquivalenzumformungen begründen."
+        },
+        {
+          "id": "equation_linear_objective_3",
+          "text": "Lösungen durch Einsetzen prüfen."
+        }
+      ],
+      "introduction": "Eine Gleichung behauptet, dass zwei Terme denselben Wert haben. Zulässige Umformungen erhalten die Lösungsmenge.",
+      "sections": [
+        {
+          "type": "DEFINITION",
+          "heading": "Äquivalenzumformung",
+          "content": "Auf beiden Seiten dieselbe Zahl addieren oder mit derselben von null verschiedenen Zahl multiplizieren verändert die Lösungsmenge nicht."
+        },
+        {
+          "type": "CONCEPT",
+          "heading": "Ziel: Variable isolieren",
+          "content": "Bringe zuerst konstante Terme auf eine Seite und teile danach durch den Koeffizienten der Variablen."
+        },
+        {
+          "type": "EXAMPLE",
+          "heading": "Schrittfolge",
+          "content": "3x+5=20 → 3x=15 → x=5. Einsetzen ergibt 3·5+5=20."
+        },
+        {
+          "type": "WARNING",
+          "heading": "Division durch null",
+          "content": "Eine Gleichung darf nicht durch einen Ausdruck geteilt werden, der für eine Lösung null sein könnte, ohne diesen Fall separat zu prüfen."
+        }
+      ],
+      "summary": [
+        "Gleiche Operation auf beiden Seiten erhält Lösungen.",
+        "Zum Schluss durch Einsetzen prüfen."
+      ],
+      "questions": [
+        {
+          "id": "equation_linear_q1",
+          "prompt": "Löse 3x+5=20.",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "x=5",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "x=25/3",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "x=15",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "x=−5",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Subtrahiere 5: 3x=15. Teile durch 3: x=5.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "equation_linear_q2",
+          "prompt": "Löse 2(x−3)=10.",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "x=8",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "x=2",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "x=7",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "x=13",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Ausmultiplizieren oder durch 2 teilen ergibt x−3=5, also x=8.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "equation_linear_q3",
+          "prompt": "Löse x/3+2=5.",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "x=9",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "x=1",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "x=7",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "x=21",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Subtrahiere 2 und multipliziere mit 3: x=9.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "equation_linear_q4",
+          "prompt": "Wie viele Lösungen hat x+1=x+2?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "Keine",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "Genau eine",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "Unendlich viele",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Zwei",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Nach Subtraktion von x bliebe 1=2, ein Widerspruch.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "equation_linear_q5",
+          "prompt": "Was ergibt 2x+4=2(x+2) nach Vereinfachung?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "Eine wahre Identität mit unendlich vielen Lösungen",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "Keine Lösung",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "Nur x=2",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Nur x=0",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Beide Seiten ergeben 2x+4; die Gleichung gilt für alle reellen x.",
+          "difficulty": "INTERMEDIATE"
+        }
+      ],
+      "xpPerCorrect": 5,
+      "completionBonus": 20,
+      "sources": [
+        {
+          "title": "College Algebra 2e",
+          "institution": "OpenStax",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/index",
+          "chapter": "Lineare Gleichungen"
+        }
+      ]
+    },
+    {
+      "id": "equation_quadratic",
+      "worldId": "math",
+      "moduleId": "equations",
+      "title": "Quadratische Gleichungen",
+      "subtitle": "Nullstellen, Faktorisierung und Diskriminante",
+      "symbol": "ax²+bx+c=0",
+      "difficulty": "INTERMEDIATE",
+      "estimatedMinutes": 10,
+      "order": 2,
+      "learningObjectives": [
+        {
+          "id": "equation_quadratic_objective_1",
+          "text": "Quadratische Gleichungen in Normalform bringen."
+        },
+        {
+          "id": "equation_quadratic_objective_2",
+          "text": "Faktorisierte Gleichungen mit der Nullproduktregel lösen."
+        },
+        {
+          "id": "equation_quadratic_objective_3",
+          "text": "Die Diskriminante zur Anzahl reeller Lösungen nutzen."
+        }
+      ],
+      "introduction": "Quadratische Gleichungen können zwei, eine oder keine reelle Lösung besitzen. Die Form ax²+bx+c=0 macht die Struktur sichtbar.",
+      "sections": [
+        {
+          "type": "FORMULA",
+          "heading": "Mitternachtsformel",
+          "content": "Für ax²+bx+c=0 mit a≠0 gilt x=(-b±√(b²−4ac))/(2a)."
+        },
+        {
+          "type": "CONCEPT",
+          "heading": "Diskriminante",
+          "content": "D=b²−4ac entscheidet über reelle Lösungen: D>0 zwei, D=0 eine doppelte und D<0 keine reelle Lösung."
+        },
+        {
+          "type": "EXAMPLE",
+          "heading": "Faktorisieren",
+          "content": "x²−5x+6=(x−2)(x−3)=0, daher x=2 oder x=3."
+        },
+        {
+          "type": "APPLICATION",
+          "heading": "Lösungen deuten",
+          "content": "In einer Sachaufgabe muss geprüft werden, ob beide algebraischen Lösungen im gegebenen Kontext zulässig sind."
+        }
+      ],
+      "summary": [
+        "Eine quadratische Gleichung hat höchstens zwei reelle Lösungen.",
+        "D=b²−4ac bestimmt ihre Anzahl.",
+        "Die Nullproduktregel gilt bei einem Produkt gleich null."
+      ],
+      "questions": [
+        {
+          "id": "equation_quad_q1",
+          "prompt": "Löse x²−5x+6=0.",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "x=2 oder x=3",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "x=−2 oder x=−3",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "x=1 oder x=6",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "x=−5 oder x=6",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Faktorisiere: (x−2)(x−3)=0.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "equation_quad_q2",
+          "prompt": "Wie viele reelle Lösungen hat x²+1=0?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "Keine",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "Genau eine",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "Zwei",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Unendlich viele",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Für reelle x gilt x²≥0, also x²+1>0.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "equation_quad_q3",
+          "prompt": "Was bedeutet Diskriminante D=0?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "Eine doppelte reelle Lösung",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "Zwei verschiedene reelle Lösungen",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "Keine reelle Lösung",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Die Gleichung ist linear",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Bei D=0 verschwindet die Wurzel in der Mitternachtsformel; beide Vorzeichen liefern denselben Wert.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "equation_quad_q4",
+          "prompt": "Löse x²=16 über den reellen Zahlen.",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "x=−4 oder x=4",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "Nur x=4",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "Nur x=−4",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "x=8",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Sowohl 4² als auch (−4)² sind 16.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "equation_quad_q5",
+          "prompt": "Welche Gleichung hat die Lösungen 1 und −4?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "x²+3x−4=0",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "x²−3x−4=0",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "x²+4x+1=0",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "x²−4=0",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "(x−1)(x+4)=x²+3x−4.",
+          "difficulty": "INTERMEDIATE"
+        }
+      ],
+      "xpPerCorrect": 5,
+      "completionBonus": 20,
+      "sources": [
+        {
+          "title": "College Algebra 2e",
+          "institution": "OpenStax",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/index",
+          "chapter": "Quadratische Gleichungen"
+        }
+      ]
+    },
+    {
+      "id": "linear_systems",
+      "worldId": "math",
+      "moduleId": "equations",
+      "title": "Lineare Gleichungssysteme",
+      "subtitle": "Mehrere Bedingungen gemeinsam erfüllen",
+      "symbol": "Ax=b",
+      "difficulty": "INTERMEDIATE",
+      "estimatedMinutes": 10,
+      "order": 3,
+      "learningObjectives": [
+        {
+          "id": "linear_systems_objective_1",
+          "text": "Lineare Gleichungssysteme durch Einsetzen oder Addieren lösen."
+        },
+        {
+          "id": "linear_systems_objective_2",
+          "text": "Lösungen als Schnittpunkte von Geraden interpretieren."
+        },
+        {
+          "id": "linear_systems_objective_3",
+          "text": "Keine, eine oder unendlich viele Lösungen unterscheiden."
+        }
+      ],
+      "introduction": "Ein Gleichungssystem bündelt mehrere lineare Bedingungen. Eine Lösung muss alle Gleichungen gleichzeitig erfüllen.",
+      "sections": [
+        {
+          "type": "CONCEPT",
+          "heading": "Geometrische Bedeutung",
+          "content": "In zwei Variablen beschreibt jede lineare Gleichung meist eine Gerade. Eine gemeinsame Lösung ist ihr Schnittpunkt."
+        },
+        {
+          "type": "CONCEPT",
+          "heading": "Additionsverfahren",
+          "content": "Gleichungen dürfen so multipliziert werden, dass sich beim Addieren eine Variable aufhebt."
+        },
+        {
+          "type": "EXAMPLE",
+          "heading": "Lösung berechnen",
+          "content": "2x+y=7 und x−y=2: Addieren ergibt 3x=9, also x=3; dann y=1."
+        },
+        {
+          "type": "DEFINITION",
+          "heading": "Lösungsfälle",
+          "content": "Nicht parallele Geraden schneiden sich einmal; verschiedene parallele Geraden nie; identische Geraden haben unendlich viele gemeinsame Punkte."
+        }
+      ],
+      "summary": [
+        "Eine Lösung erfüllt jede Gleichung des Systems.",
+        "Geometrisch sind Lösungen gemeinsame Schnittpunkte.",
+        "Abhängige Gleichungen können unendlich viele Lösungen bedeuten."
+      ],
+      "questions": [
+        {
+          "id": "systems_q1",
+          "prompt": "Löse 2x+y=7 und x−y=2.",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "x=3, y=1",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "x=2, y=3",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "x=1, y=5",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "x=4, y=−1",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Addiere: 3x=9, also x=3. Dann 3−y=2, daher y=1.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "systems_q2",
+          "prompt": "Welche Lösung erfüllt x+y=5 und x−y=1?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "x=3, y=2",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "x=2, y=3",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "x=5, y=1",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "x=1, y=4",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Addieren ergibt 2x=6 und damit x=3; einsetzen liefert y=2.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "systems_q3",
+          "prompt": "Was bedeutet ein Schnittpunkt zweier Geraden für das Gleichungssystem?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "Er ist eine gemeinsame Lösung beider Gleichungen.",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "Er ist eine Lösung nur der ersten Gleichung.",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "Er zeigt, dass das System keine Lösung hat.",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Er ist stets der Ursprung.",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Die Koordinaten des Schnittpunkts erfüllen beide Geradengleichungen.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "systems_q4",
+          "prompt": "Was gilt für zwei verschiedene parallele Geraden?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "Das Gleichungssystem hat keine Lösung.",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "Es hat genau eine Lösung.",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "Es hat unendlich viele Lösungen.",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Es hat genau zwei Lösungen.",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Parallele, verschiedene Geraden schneiden sich nicht.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "systems_q5",
+          "prompt": "Was bedeutet, wenn beide Gleichungen dieselbe Gerade beschreiben?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "Unendlich viele Lösungen",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "Keine Lösung",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "Genau eine Lösung",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Genau zwei Lösungen",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Jeder Punkt auf der gemeinsamen Geraden erfüllt beide Gleichungen.",
+          "difficulty": "INTERMEDIATE"
+        }
+      ],
+      "xpPerCorrect": 5,
+      "completionBonus": 20,
+      "sources": [
+        {
+          "title": "College Algebra 2e",
+          "institution": "OpenStax",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/index",
+          "chapter": "Lineare Gleichungssysteme"
+        }
+      ]
+    },
+    {
+      "id": "inequalities_absolute_vieta",
+      "worldId": "math",
+      "moduleId": "equations",
+      "title": "Ungleichungen, Betrag und Vieta",
+      "subtitle": "Lösungsmengen richtig deuten",
+      "symbol": "≤  |x|",
+      "difficulty": "INTERMEDIATE",
+      "estimatedMinutes": 10,
+      "order": 4,
+      "learningObjectives": [
+        {
+          "id": "inequalities_absolute_vieta_objective_1",
+          "text": "Lineare Ungleichungen schrittweise lösen."
+        },
+        {
+          "id": "inequalities_absolute_vieta_objective_2",
+          "text": "Beim Multiplizieren mit einer negativen Zahl das Zeichen umkehren."
+        },
+        {
+          "id": "inequalities_absolute_vieta_objective_3",
+          "text": "Betrag als Abstand und Vieta-Beziehungen interpretieren."
+        }
+      ],
+      "introduction": "Ungleichungen beschreiben meist ganze Bereiche auf der Zahlengeraden. Der Betrag führt eine zweite Fallunterscheidung ein, weil ein Abstand nicht negativ sein kann.",
+      "sections": [
+        {
+          "type": "CONCEPT",
+          "heading": "Ungleichungen",
+          "content": "Addiert oder subtrahiert man auf beiden Seiten dieselbe Zahl, bleibt das Ungleichheitszeichen erhalten. Bei Multiplikation oder Division durch eine negative Zahl wird es umgedreht."
+        },
+        {
+          "type": "EXAMPLE",
+          "heading": "Vorzeichenwechsel",
+          "content": "−2x+3<7 führt zu −2x<4. Division durch −2 kehrt das Zeichen um: x>−2."
+        },
+        {
+          "type": "DEFINITION",
+          "heading": "Betrag",
+          "content": "|x−a| ist der Abstand von x zu a. |x−2|=3 bedeutet daher x−2=3 oder x−2=−3; die Lösungen sind 5 und −1."
+        },
+        {
+          "type": "KEY_POINT",
+          "heading": "Satz von Vieta",
+          "content": "Für ax²+bx+c=0 mit a≠0 und den beiden Lösungen x₁,x₂ gilt x₁+x₂=−b/a und x₁·x₂=c/a. Die Beziehung hilft beim Prüfen oder Finden von Lösungen."
+        }
+      ],
+      "summary": [
+        "Beim Teilen durch eine negative Zahl wird das Ungleichheitszeichen umgedreht.",
+        "Betragsgleichungen beschreiben Abstände und haben oft zwei Fälle.",
+        "Vieta verknüpft Summe und Produkt der quadratischen Lösungen mit den Koeffizienten."
+      ],
+      "questions": [
+        {
+          "id": "inequalities_absolute_vieta_q1",
+          "prompt": "Welche Lösung hat −2x+3<7?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "x>−2",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "x<−2",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "x>2",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "x<2",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Nach −2x<4 wird durch −2 geteilt; dabei dreht sich < zu > um.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "inequalities_absolute_vieta_q2",
+          "prompt": "Welche Zahlen lösen |x−2|=3?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "x=−1 und x=5",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "x=1 und x=5",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "Nur x=5",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "x=−5 und x=1",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Der Abstand von x zu 2 beträgt 3: x=2−3 oder x=2+3.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "inequalities_absolute_vieta_q3",
+          "prompt": "Welche Lösungsmenge hat 2x≤6?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "x≤3",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "x≥3",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "x≤−3",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "x≥−3",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Teilen durch die positive Zahl 2 lässt das Zeichen unverändert.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "inequalities_absolute_vieta_q4",
+          "prompt": "Welche Summe haben die Lösungen von x²−5x+6=0 nach Vieta?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "5",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "−5",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "6",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "−6",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Hier ist a=1 und b=−5, also x₁+x₂=−b/a=5.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "inequalities_absolute_vieta_q5",
+          "prompt": "Welche Aussage über |x| ist für reelle x immer richtig?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "|x|≥0",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "|x|<0",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "|x|=x",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "|x|=−x",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Der Betrag ist ein Abstand und daher nie negativ.",
+          "difficulty": "INTERMEDIATE"
+        }
+      ],
+      "xpPerCorrect": 5,
+      "completionBonus": 20,
+      "sources": [
+        {
+          "title": "College Algebra 2e",
+          "institution": "OpenStax",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/index",
+          "chapter": "Linear Inequalities and Quadratic Equations"
+        }
+      ]
+    }
+  ]
+}

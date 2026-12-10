@@ -1,0 +1,226 @@
+{
+  "schemaVersion": 1,
+  "id": "abstract_vector_spaces",
+  "worldId": "math",
+  "title": "Abstrakte Vektorräume",
+  "description": "Funktionen, Polynome und lineare Operatoren",
+  "order": 14,
+  "difficulty": "ADVANCED",
+  "lessons": [
+    {
+      "id": "abstract_vector_spaces",
+      "worldId": "math",
+      "moduleId": "abstract_vector_spaces",
+      "title": "Abstrakte Vektorräume",
+      "subtitle": "Wenn Funktionen ebenfalls Vektoren sein können",
+      "symbol": "V, +, ·",
+      "difficulty": "INTERMEDIATE",
+      "estimatedMinutes": 16,
+      "order": 1,
+      "learningObjectives": [
+        {
+          "id": "abstract_vector_spaces_objective_1",
+          "text": "Vektoren als Elemente einer abstrakten Struktur begreifen."
+        },
+        {
+          "id": "abstract_vector_spaces_objective_2",
+          "text": "Funktionen und Polynome mit Vektoroperationen behandeln."
+        },
+        {
+          "id": "abstract_vector_spaces_objective_3",
+          "text": "Die Ableitung als linearen Operator auf Funktionen einordnen."
+        }
+      ],
+      "introduction": "Pfeile und Zahlenlisten sind anschauliche Beispiele für Vektoren, aber nicht die einzigen. Entscheidend für lineare Algebra ist nicht die äußere Form eines Objekts, sondern ob Addition und Skalarmultiplikation passend definiert sind.",
+      "sections": [
+        {
+          "type": "CONCEPT",
+          "heading": "Eine gemeinsame Struktur",
+          "content": "Ein Vektorraum besteht aus Objekten, die addiert und mit Skalaren multipliziert werden können und dabei die üblichen Rechengesetze erfüllen. Diese Objekte können Pfeile, Zahlenlisten, Polynome oder Funktionen sein."
+        },
+        {
+          "type": "DEFINITION",
+          "heading": "Axiome als Prüfliste",
+          "content": "Die Axiome sichern unter anderem Assoziativität und Kommutativität der Addition, ein Nullelement, additive Gegenelemente, Distributivität sowie die verträgliche Skalierung. Sie dienen als Schnittstelle: Ein bewiesener Satz gilt in jeder Struktur, die diese Regeln erfüllt."
+        },
+        {
+          "type": "EXAMPLE",
+          "heading": "Polynome als Koordinatenlisten",
+          "content": "Für Polynome vom Grad höchstens 2 nutzen wir die Basis (1,x,x²). Das Polynom f(x)=x²+3x+5 hat Koordinaten (5,3,1). Die Reihenfolge folgt den Koeffizienten vor 1, x und x²."
+        },
+        {
+          "type": "APPLICATION",
+          "heading": "Die Ableitung ist linear",
+          "content": "Die Ableitung D erfüllt D(f+g)=D(f)+D(g) und D(cf)=cD(f). In der Basis (1,x,x²) und im Zielraum der linearen Polynome hat D die Matrix [[0,1,0],[0,0,2]]. Auf (5,3,1) angewandt liefert sie (3,2), also f'(x)=3+2x."
+        },
+        {
+          "type": "KEY_POINT",
+          "heading": "Von der Intuition zur Abstraktion",
+          "content": "Geometrische Pfeile helfen beim Einstieg; abstrakte Vektorräume erklären, warum dieselben Werkzeuge auf Funktionen übertragbar sind. Ein unendlichdimensionaler Raum braucht zusätzliche Sorgfalt, aber die Linearitätsideen bleiben erhalten."
+        }
+      ],
+      "summary": [
+        "Vektorräume werden durch Addition, Skalare und Axiome beschrieben.",
+        "Funktionen und Polynome können Vektoren sein.",
+        "Lineare Operatoren wie die Ableitung lassen sich mit Matrizen darstellen."
+      ],
+      "questions": [
+        {
+          "id": "abstract_vector_spaces_q1",
+          "prompt": "Was macht eine Menge zusammen mit zwei Operationen zu einem Vektorraum?",
+          "answers": [
+            {
+              "id": "abstract_vector_spaces_q1_a1",
+              "text": "Addition und Skalierung erfüllen die Vektorraumaxiome",
+              "isCorrect": true
+            },
+            {
+              "id": "abstract_vector_spaces_q1_a2",
+              "text": "Alle Elemente sind Pfeile in der Ebene",
+              "isCorrect": false
+            },
+            {
+              "id": "abstract_vector_spaces_q1_a3",
+              "text": "Jedes Element hat Länge eins",
+              "isCorrect": false
+            },
+            {
+              "id": "abstract_vector_spaces_q1_a4",
+              "text": "Es gibt eine Multiplikation der Vektoren",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Die konkrete Form ist nebensächlich; entscheidend sind die Rechengesetze.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "abstract_vector_spaces_q2",
+          "prompt": "Welche Koordinaten hat x²+3x+5 in der geordneten Basis (1,x,x²)?",
+          "answers": [
+            {
+              "id": "abstract_vector_spaces_q2_a1",
+              "text": "(5,3,1)",
+              "isCorrect": true
+            },
+            {
+              "id": "abstract_vector_spaces_q2_a2",
+              "text": "(1,3,5)",
+              "isCorrect": false
+            },
+            {
+              "id": "abstract_vector_spaces_q2_a3",
+              "text": "(5,1,3)",
+              "isCorrect": false
+            },
+            {
+              "id": "abstract_vector_spaces_q2_a4",
+              "text": "(3,5,1)",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Die Einträge sind die Koeffizienten zu 1, x und x².",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "abstract_vector_spaces_q3",
+          "prompt": "Wie verhält sich die Ableitung gegenüber Addition?",
+          "answers": [
+            {
+              "id": "abstract_vector_spaces_q3_a1",
+              "text": "D(f+g)=D(f)+D(g)",
+              "isCorrect": true
+            },
+            {
+              "id": "abstract_vector_spaces_q3_a2",
+              "text": "D(f+g)=D(f)D(g)",
+              "isCorrect": false
+            },
+            {
+              "id": "abstract_vector_spaces_q3_a3",
+              "text": "D(f+g)=f+g",
+              "isCorrect": false
+            },
+            {
+              "id": "abstract_vector_spaces_q3_a4",
+              "text": "D(f+g)=D(f)+g",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Die Ableitung ist additiv.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "abstract_vector_spaces_q4",
+          "prompt": "Was ist die Ableitung von x²+3x+5?",
+          "answers": [
+            {
+              "id": "abstract_vector_spaces_q4_a1",
+              "text": "2x+3",
+              "isCorrect": true
+            },
+            {
+              "id": "abstract_vector_spaces_q4_a2",
+              "text": "x²+3",
+              "isCorrect": false
+            },
+            {
+              "id": "abstract_vector_spaces_q4_a3",
+              "text": "2x+5",
+              "isCorrect": false
+            },
+            {
+              "id": "abstract_vector_spaces_q4_a4",
+              "text": "x+3",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Potenzregel und Konstantenregel geben 2x+3+0.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "abstract_vector_spaces_q5",
+          "prompt": "Warum kann ein Satz über Vektorräume auch auf Funktionen anwendbar sein?",
+          "answers": [
+            {
+              "id": "abstract_vector_spaces_q5_a1",
+              "text": "Weil Funktionen mit geeigneter Addition und Skalierung dieselben Axiome erfüllen können",
+              "isCorrect": true
+            },
+            {
+              "id": "abstract_vector_spaces_q5_a2",
+              "text": "Weil Funktionen immer Zahlenlisten sind",
+              "isCorrect": false
+            },
+            {
+              "id": "abstract_vector_spaces_q5_a3",
+              "text": "Weil alle Funktionen linear sind",
+              "isCorrect": false
+            },
+            {
+              "id": "abstract_vector_spaces_q5_a4",
+              "text": "Weil die Axiome nur für Pfeile gelten",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Die abstrakte Formulierung hängt von den Operationen und Axiomen ab, nicht von der Darstellung.",
+          "difficulty": "INTERMEDIATE"
+        }
+      ],
+      "xpPerCorrect": 5,
+      "completionBonus": 20,
+      "sources": [
+        {
+          "title": "Essence of Linear Algebra",
+          "institution": "3Blue1Brown · Grant Sanderson",
+          "url": "https://www.3blue1brown.com/topics/linear-algebra",
+          "chapter": "Kapitel 16: Abstract vector spaces"
+        }
+      ],
+      "prerequisites": [
+        "eigenvectors_eigenvalues",
+        "linear_transformations"
+      ],
+      "prerequisiteReason": "Vektoroperationen und Linearität sind die gemeinsamen Regeln, die auf Funktionen übertragen werden."
+    }
+  ]
+}

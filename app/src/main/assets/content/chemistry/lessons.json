@@ -1,0 +1,631 @@
+{
+  "schemaVersion": 1,
+  "id": "chemistry_basics",
+  "worldId": "chem",
+  "title": "Atome und Stoffe",
+  "description": "Aufbau der Materie und chemische Schreibweise",
+  "order": 1,
+  "difficulty": "BEGINNER",
+  "lessons": [
+    {
+      "id": "chem_atom",
+      "worldId": "chem",
+      "moduleId": "chemistry_basics",
+      "title": "Aufbau eines Atoms",
+      "subtitle": "Kern und Elektronenhülle",
+      "symbol": "⚛",
+      "difficulty": "BEGINNER",
+      "estimatedMinutes": 7,
+      "order": 1,
+      "learningObjectives": [
+        {
+          "id": "chem_atom_objective_1",
+          "text": "Protonen, Neutronen und Elektronen unterscheiden."
+        },
+        {
+          "id": "chem_atom_objective_2",
+          "text": "Die Neutralität eines Atoms erklären."
+        },
+        {
+          "id": "chem_atom_objective_3",
+          "text": "Isotope über die Neutronenzahl einordnen."
+        }
+      ],
+      "introduction": "Alle Stoffe bestehen aus Atomen. Ein Atom besitzt einen kompakten Kern und eine Elektronenhülle.",
+      "sections": [
+        {
+          "type": "CONCEPT",
+          "heading": "Teilchen im Atom",
+          "content": "Protonen sind positiv, Neutronen elektrisch neutral und Elektronen negativ geladen. Protonen und Neutronen bilden den Kern; Elektronen befinden sich in der Hülle."
+        },
+        {
+          "type": "DEFINITION",
+          "heading": "Ordnungszahl und Isotope",
+          "content": "Die Ordnungszahl ist die Protonenzahl. Atome desselben Elements mit verschiedener Neutronenzahl heißen Isotope."
+        },
+        {
+          "type": "EXAMPLE",
+          "heading": "Kohlenstoff-12",
+          "content": "Ein neutrales Kohlenstoff-12-Atom besitzt 6 Protonen, 6 Neutronen und 6 Elektronen."
+        },
+        {
+          "type": "APPLICATION",
+          "heading": "Neutralität",
+          "content": "Bei einem neutralen Atom gleichen sich positive Protonen- und negative Elektronenladungen aus."
+        }
+      ],
+      "summary": [
+        "Protonen bestimmen das Element.",
+        "Neutronen verändern das Isotop.",
+        "Neutral bedeutet gleich viele Protonen und Elektronen."
+      ],
+      "questions": [
+        {
+          "id": "chem_atom_q1",
+          "prompt": "Wo befinden sich Protonen in einem Atom?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "Im Atomkern",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "In der Elektronenhülle",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "Zwischen zwei Atomen",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Außerhalb des Atoms",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Protonen und Neutronen bilden gemeinsam den Atomkern.",
+          "difficulty": "BEGINNER"
+        },
+        {
+          "id": "chem_atom_q2",
+          "prompt": "Welche Ladung hat ein Neutron?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "Keine elektrische Ladung",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "Positiv",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "Negativ",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Die Ladung eines Protons",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Neutronen sind elektrisch neutral.",
+          "difficulty": "BEGINNER"
+        },
+        {
+          "id": "chem_atom_q3",
+          "prompt": "Wie viele Elektronen hat ein neutrales Atom mit 8 Protonen?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "8",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "16",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "4",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "0",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Bei einem neutralen Atom gleichen sich positive und negative Ladungen aus.",
+          "difficulty": "BEGINNER"
+        },
+        {
+          "id": "chem_atom_q4",
+          "prompt": "Was gibt die Ordnungszahl eines Elements an?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "Die Zahl der Protonen im Kern",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "Die Zahl der Neutronen",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "Die Zahl aller Teilchen",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Die Masse in Gramm",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Die Protonenzahl legt die Identität des Elements fest.",
+          "difficulty": "BEGINNER"
+        },
+        {
+          "id": "chem_atom_q5",
+          "prompt": "Zwei Atome haben gleich viele Protonen, aber unterschiedlich viele Neutronen. Was sind sie?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "Isotope desselben Elements",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "Verschiedene Elemente",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "Ionen mit gleicher Ladung",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Moleküle desselben Stoffes",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Isotope haben gleiche Protonenzahl und unterschiedliche Neutronenzahl.",
+          "difficulty": "BEGINNER"
+        }
+      ],
+      "xpPerCorrect": 5,
+      "completionBonus": 20,
+      "sources": [
+        {
+          "title": "Chemistry 2e",
+          "institution": "OpenStax",
+          "url": "https://openstax.org/books/chemistry-2e/pages/index",
+          "chapter": "Atome"
+        }
+      ]
+    },
+    {
+      "id": "chem_h",
+      "worldId": "chem",
+      "moduleId": "chemistry_basics",
+      "title": "Elementsymbole",
+      "subtitle": "Zeichen chemischer Elemente",
+      "symbol": "H",
+      "difficulty": "BEGINNER",
+      "estimatedMinutes": 7,
+      "order": 2,
+      "learningObjectives": [
+        {
+          "id": "chem_h_objective_1",
+          "text": "Elementsymbole sicher Elementnamen zuordnen."
+        },
+        {
+          "id": "chem_h_objective_2",
+          "text": "Groß- und Kleinschreibung beachten."
+        }
+      ],
+      "introduction": "Jedes chemische Element erhält ein international eindeutiges Symbol aus einem oder zwei Buchstaben.",
+      "sections": [
+        {
+          "type": "DEFINITION",
+          "heading": "Schreibweise",
+          "content": "Der erste Buchstabe eines Symbols ist groß; ein zweiter Buchstabe wird klein geschrieben."
+        },
+        {
+          "type": "EXAMPLE",
+          "heading": "Historische Herkunft",
+          "content": "Na steht für Natrium; Fe für Eisen. Manche Symbole leiten sich vom lateinischen Namen ab."
+        },
+        {
+          "type": "WARNING",
+          "heading": "Groß-/Kleinschreibung ist wichtig",
+          "content": "Co ist Kobalt, während CO die Formel für ein Molekül aus Kohlenstoff und Sauerstoff ist."
+        }
+      ],
+      "summary": [
+        "Symbole sind eindeutig.",
+        "Der erste Buchstabe ist groß, der zweite falls vorhanden klein."
+      ],
+      "questions": [
+        {
+          "id": "chem_h_q1",
+          "prompt": "Welches Element hat das Symbol H?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "Wasserstoff",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "Helium",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "Quecksilber",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Hafnium",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "H steht für Wasserstoff (Hydrogenium).",
+          "difficulty": "BEGINNER"
+        }
+      ],
+      "xpPerCorrect": 5,
+      "completionBonus": 20,
+      "sources": [
+        {
+          "title": "Chemistry 2e",
+          "institution": "OpenStax",
+          "url": "https://openstax.org/books/chemistry-2e/pages/index",
+          "chapter": "Elementsymbole"
+        }
+      ]
+    },
+    {
+      "id": "chem_o",
+      "worldId": "chem",
+      "moduleId": "chemistry_basics",
+      "title": "Ordnungszahl",
+      "subtitle": "Protonenzahl und Elementidentität",
+      "symbol": "Z",
+      "difficulty": "BEGINNER",
+      "estimatedMinutes": 7,
+      "order": 3,
+      "learningObjectives": [
+        {
+          "id": "chem_o_objective_1",
+          "text": "Die Ordnungszahl als Protonenzahl deuten."
+        },
+        {
+          "id": "chem_o_objective_2",
+          "text": "Elemente im Periodensystem identifizieren."
+        }
+      ],
+      "introduction": "Das Periodensystem sortiert Elemente nach steigender Ordnungszahl.",
+      "sections": [
+        {
+          "type": "DEFINITION",
+          "heading": "Ordnungszahl",
+          "content": "Die Ordnungszahl Z ist die Anzahl der Protonen im Atomkern."
+        },
+        {
+          "type": "CONCEPT",
+          "heading": "Elementidentität",
+          "content": "Wird die Protonenzahl verändert, liegt ein anderes Element vor. Die Neutronenzahl darf sich bei Isotopen ändern."
+        },
+        {
+          "type": "EXAMPLE",
+          "heading": "Sauerstoff",
+          "content": "Sauerstoff hat Z=8 und damit acht Protonen. Ein neutrales Sauerstoffatom besitzt zusätzlich acht Elektronen."
+        }
+      ],
+      "summary": [
+        "Z ist die Protonenzahl.",
+        "Die Protonenzahl bestimmt das Element."
+      ],
+      "questions": [
+        {
+          "id": "chem_o_q1",
+          "prompt": "Was gibt die Ordnungszahl an?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "Die Anzahl der Protonen",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "Die Anzahl der Neutronen",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "Die Atommasse in Gramm",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Die Zahl aller Elektronen in jedem Ion",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Die Ordnungszahl entspricht der Protonenzahl im Kern.",
+          "difficulty": "BEGINNER"
+        }
+      ],
+      "xpPerCorrect": 5,
+      "completionBonus": 20,
+      "sources": [
+        {
+          "title": "Chemistry 2e",
+          "institution": "OpenStax",
+          "url": "https://openstax.org/books/chemistry-2e/pages/index",
+          "chapter": "Ordnungszahl"
+        }
+      ]
+    },
+    {
+      "id": "chem_period",
+      "worldId": "chem",
+      "moduleId": "chemistry_basics",
+      "title": "Perioden und Gruppen",
+      "subtitle": "Das Periodensystem lesen",
+      "symbol": "↔",
+      "difficulty": "BEGINNER",
+      "estimatedMinutes": 7,
+      "order": 4,
+      "learningObjectives": [
+        {
+          "id": "chem_period_objective_1",
+          "text": "Perioden als Zeilen und Gruppen als Spalten erkennen."
+        },
+        {
+          "id": "chem_period_objective_2",
+          "text": "Gemeinsame Eigenschaften von Gruppenelementen erklären."
+        }
+      ],
+      "introduction": "Das Periodensystem ordnet Elemente in Zeilen und Spalten und macht wiederkehrende Eigenschaften sichtbar.",
+      "sections": [
+        {
+          "type": "DEFINITION",
+          "heading": "Periode und Gruppe",
+          "content": "Perioden sind waagerechte Zeilen, Gruppen senkrechte Spalten."
+        },
+        {
+          "type": "CONCEPT",
+          "heading": "Chemische Ähnlichkeit",
+          "content": "Elemente einer Gruppe besitzen oft ähnliche Valenzelektronenkonfigurationen und zeigen deshalb verwandte chemische Eigenschaften."
+        },
+        {
+          "type": "EXAMPLE",
+          "heading": "Alkalimetalle",
+          "content": "Lithium und Natrium stehen in Gruppe 1 und reagieren beide stark; ihre Reaktivität und physikalischen Eigenschaften sind dennoch nicht identisch."
+        }
+      ],
+      "summary": [
+        "Gruppen sind Spalten und Perioden Zeilen.",
+        "Gruppenelemente haben oft ähnliche, aber nicht in jeder Hinsicht identische Eigenschaften."
+      ],
+      "questions": [
+        {
+          "id": "chem_period_q1",
+          "prompt": "Was verbindet Elemente einer Gruppe häufig?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "Ähnliche chemische Eigenschaften",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "Gleiche Protonenzahl",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "Gleiche Atommasse",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Gleiche Neutronenzahl",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Verwandte Valenzelektronenkonfigurationen führen oft zu ähnlichen chemischen Eigenschaften.",
+          "difficulty": "BEGINNER"
+        }
+      ],
+      "xpPerCorrect": 5,
+      "completionBonus": 20,
+      "sources": [
+        {
+          "title": "Chemistry 2e",
+          "institution": "OpenStax",
+          "url": "https://openstax.org/books/chemistry-2e/pages/index",
+          "chapter": "Perioden und Gruppen"
+        }
+      ]
+    },
+    {
+      "id": "chem_h2o",
+      "worldId": "chem",
+      "moduleId": "chemistry_basics",
+      "title": "Chemische Formeln lesen",
+      "subtitle": "Indizes und Teilchenzahlen",
+      "symbol": "H₂O",
+      "difficulty": "BEGINNER",
+      "estimatedMinutes": 7,
+      "order": 5,
+      "learningObjectives": [
+        {
+          "id": "chem_h2o_objective_1",
+          "text": "Chemische Indizes korrekt zuordnen."
+        },
+        {
+          "id": "chem_h2o_objective_2",
+          "text": "Atomzahlen aus einer Formel ablesen."
+        }
+      ],
+      "introduction": "Chemische Formeln verwenden Elementsymbole und tiefgestellte Zahlen, um die Zusammensetzung eines Teilchens darzustellen.",
+      "sections": [
+        {
+          "type": "DEFINITION",
+          "heading": "Index",
+          "content": "Ein tiefgestellter Index gibt an, wie viele Atome des unmittelbar davorstehenden Elementsymbols vorkommen."
+        },
+        {
+          "type": "EXAMPLE",
+          "heading": "Wasser",
+          "content": "H₂O enthält zwei Wasserstoffatome und ein Sauerstoffatom pro Molekül."
+        },
+        {
+          "type": "WARNING",
+          "heading": "Kein Index bedeutet eins",
+          "content": "Fehlt ein Index, ist die Anzahl eins. Eine Zahl vor der Formel würde dagegen die Anzahl ganzer Moleküle angeben."
+        }
+      ],
+      "summary": [
+        "Der Index gilt für das Symbol direkt davor.",
+        "Ohne Index ist ein Atom gemeint."
+      ],
+      "questions": [
+        {
+          "id": "chem_h2o_q1",
+          "prompt": "Was bedeutet die 2 in H₂O?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "Zwei Wasserstoffatome",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "Zwei Sauerstoffatome",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "Zwei Wassermoleküle",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Zwei Elemente insgesamt",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Der Index folgt auf H und gibt dessen Atomzahl an.",
+          "difficulty": "BEGINNER"
+        }
+      ],
+      "xpPerCorrect": 5,
+      "completionBonus": 20,
+      "sources": [
+        {
+          "title": "Chemistry 2e",
+          "institution": "OpenStax",
+          "url": "https://openstax.org/books/chemistry-2e/pages/index",
+          "chapter": "Chemische Formeln"
+        }
+      ]
+    },
+    {
+      "id": "chem_na",
+      "worldId": "chem",
+      "moduleId": "chemistry_basics",
+      "title": "Natrium",
+      "subtitle": "Ein Alkalimetall kennenlernen",
+      "symbol": "Na",
+      "difficulty": "BEGINNER",
+      "estimatedMinutes": 7,
+      "order": 6,
+      "learningObjectives": [
+        {
+          "id": "chem_na_objective_1",
+          "text": "Das Symbol Na Natrium zuordnen."
+        },
+        {
+          "id": "chem_na_objective_2",
+          "text": "Natrium in einer einfachen Verbindung einordnen."
+        }
+      ],
+      "introduction": "Natrium ist ein reaktives Alkalimetall. Sein Symbol stammt vom lateinischen Namen Natrium.",
+      "sections": [
+        {
+          "type": "CONCEPT",
+          "heading": "Eigenschaften",
+          "content": "Natrium ist ein weiches, silbrig glänzendes Metall und reagiert stark mit Wasser; elementares Natrium wird deshalb sicher unter Öl gelagert."
+        },
+        {
+          "type": "EXAMPLE",
+          "heading": "Kochsalz",
+          "content": "In Natriumchlorid liegt Natrium als positiv geladenes Natriumion Na⁺ vor."
+        },
+        {
+          "type": "WARNING",
+          "heading": "Symbol nicht verwechseln",
+          "content": "N steht für Stickstoff; Na steht für Natrium."
+        }
+      ],
+      "summary": [
+        "Das Symbol von Natrium ist Na.",
+        "In Kochsalz liegt Natrium als Na⁺ vor."
+      ],
+      "questions": [
+        {
+          "id": "chem_na_q1",
+          "prompt": "Wie lautet das Symbol von Natrium?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "Na",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "N",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "Nt",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Ne",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Na leitet sich vom lateinischen Namen Natrium ab.",
+          "difficulty": "BEGINNER"
+        }
+      ],
+      "xpPerCorrect": 5,
+      "completionBonus": 20,
+      "sources": [
+        {
+          "title": "Chemistry 2e",
+          "institution": "OpenStax",
+          "url": "https://openstax.org/books/chemistry-2e/pages/index",
+          "chapter": "Natrium"
+        }
+      ]
+    }
+  ]
+}

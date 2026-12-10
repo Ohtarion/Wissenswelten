@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 1,
+  "worldId": "math",
+  "modules": [
+    {
+      "id": "numbers",
+      "title": "Zahlen und Zahlensysteme",
+      "description": "Zahlenmengen, Zahlengerade und komplexe Zahlen",
+      "order": 1,
+      "difficulty": "BEGINNER",
+      "file": "mathematics/numbers.json",
+      "lessonIds": [
+        "math_n",
+        "math_z",
+        "math_q",
+        "math_r",
+        "math_c",
+        "math_sets"
+      ]
+    },
+    {
+      "id": "arithmetic",
+      "title": "Rechnen, Brüche und Prozent",
+      "description": "Sicher rechnen und Verhältnisse beschreiben",
+      "order": 2,
+      "difficulty": "BEGINNER",
+      "file": "mathematics/arithmetic.json",
+      "lessonIds": [
+        "arithmetic_rules",
+        "fractions",
+        "percentages",
+        "arithmetic_powers_roots"
+      ]
+    },
+    {
+      "id": "algebra",
+      "title": "Terme und Algebra",
+      "description": "Terme verstehen, umformen und faktorisieren",
+      "order": 3,
+      "difficulty": "INTERMEDIATE",
+      "file": "mathematics/algebra.json",
+      "lessonIds": [
+        "algebra_terms",
+        "algebra_binomial",
+        "algebra_factorization",
+        "algebraic_fractions"
+      ]
+    },
+    {
+      "id": "equations",
+      "title": "Gleichungen und Ungleichungen",
+      "description": "Gleichungen schrittweise lösen und Ergebnisse deuten",
+      "order": 4,
+      "difficulty": "INTERMEDIATE",
+      "file": "mathematics/equations.json",
+      "lessonIds": [
+        "equation_linear",
+        "equation_quadratic",
+        "linear_systems",
+        "inequalities_absolute_vieta"
+      ]
+    },
+    {
+      "id": "functions",
+      "title": "Funktionen und Graphen",
+      "description": "Zuordnungen algebraisch und geometrisch verstehen",
+      "order": 5,
+      "difficulty": "INTERMEDIATE",
+      "file": "mathematics/functions.json",
+      "lessonIds": [
+        "math_functions",
+        "functions_linear",
+        "functions_quadratic",
+        "function_domain_inverse_composition"
+      ]
+    },
+    {
+      "id": "geometry",
+      "title": "Geometrie und Trigonometrie",
+      "description": "Formen, Maße und Winkelbeziehungen",
+      "order": 6,
+      "difficulty": "INTERMEDIATE",
+      "file": "mathematics/geometry.json",
+      "lessonIds": [
+        "geometry_pythagoras",
+        "trig_triangle",
+        "unit_circle",
+        "geometry_measure_similarity"
+      ]
+    },
+    {
+      "id": "exponentials",
+      "title": "Exponentialfunktionen und Logarithmen",
+      "description": "Wachstum, Zerfall und Umkehrung modellieren",
+      "order": 7,
+      "difficulty": "ADVANCED",
+      "file": "mathematics/exponentials.json",
+      "lessonIds": [
+        "exponential_growth",
+        "logarithms",
+        "exponential_equations"
+      ]
+    },
+    {
+      "id": "analysis",
+      "title": "Grundlagen der Analysis",
+      "description": "Grenzwerte, Änderungsraten und Integrale",
+      "order": 8,
+      "difficulty": "ADVANCED",
+      "file": "mathematics/analysis.json",
+      "lessonIds": [
+        "limits_intro",
+        "derivatives_intro",
+        "integrals_intro",
+        "derivative_rules_curve_features"
+      ]
+    },
+    {
+      "id": "linear_algebra",
+      "title": "Vektoren und ihre Grundlagen",
+      "description": "Vektoren, Linearkombinationen, Spann und Basis",
+      "order": 9,
+      "difficulty": "BEGINNER",
+      "file": "mathematics/linear_algebra.json",
+      "lessonIds": [
+        "vectors_intro",
+        "linear_combinations",
+        "span_basis"
+      ]
+    },
+    {
+      "id": "linear_transformations",
+      "title": "Lineare Transformationen und Matrizen",
+      "description": "Abbildungen im Raum und Matrizen als ihre Darstellung",
+      "order": 10,
+      "difficulty": "INTERMEDIATE",
+      "file": "mathematics/linear_transformations.json",
+      "lessonIds": [
+        "linear_transformations",
+        "matrices_intro",
+        "matrix_composition",
+        "transformations_3d"
+      ]
+    },
+    {
+      "id": "linear_systems",
+      "title": "Determinanten, Rang und Gleichungssysteme",
+      "description": "Flächenfaktoren, Bildräume, Kerne und Lösbarkeit",
+      "order": 11,
+      "difficulty": "ADVANCED",
+      "file": "mathematics/linear_systems.json",
+      "lessonIds": [
+        "determinants_linear_systems",
+        "inverse_matrices",
+        "column_space_kernel",
+        "nonsquare_matrices",
+        "cramers_rule"
+      ]
+    },
+    {
+      "id": "vector_products",
+      "title": "Skalarprodukte und Kreuzprodukte",
+      "description": "Winkel, Dualität, orientierte Flächen und Transformationen",
+      "order": 12,
+      "difficulty": "ADVANCED",
+      "file": "mathematics/vector_products.json",
+      "lessonIds": [
+        "dot_product",
+        "duality",
+        "cross_product",
+        "cross_products_transformations"
+      ]
+    },
+    {
+      "id": "eigenvalues",
+      "title": "Basiswechsel und Eigenwerte",
+      "description": "Koordinatenwechsel, invariante Richtungen und Eigenbasis",
+      "order": 13,
+      "difficulty": "ADVANCED",
+      "file": "mathematics/eigenvalues.json",
+      "lessonIds": [
+        "change_of_basis",
+        "eigenvectors_eigenvalues",
+        "eigenvalue_2x2_trick"
+      ]
+    },
+    {
+      "id": "abstract_vector_spaces",
+      "title": "Abstrakte Vektorräume",
+      "description": "Funktionen, Polynome und lineare Operatoren",
+      "order": 14,
+      "difficulty": "ADVANCED",
+      "file": "mathematics/abstract_vector_spaces.json",
+      "lessonIds": [
+        "abstract_vector_spaces"
+      ]
+    },
+    {
+      "id": "statistics",
+      "title": "Wahrscheinlichkeit und Statistik",
+      "description": "Daten auswerten und Zufall quantifizieren",
+      "order": 15,
+      "difficulty": "ADVANCED",
+      "file": "mathematics/statistics.json",
+      "lessonIds": [
+        "descriptive_statistics",
+        "probability_basics",
+        "conditional_probability",
+        "random_variables_distributions"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,831 @@
+{
+  "schemaVersion": 1,
+  "id": "algebra",
+  "worldId": "math",
+  "title": "Terme und Algebra",
+  "description": "Terme verstehen, umformen und faktorisieren",
+  "order": 3,
+  "difficulty": "INTERMEDIATE",
+  "lessons": [
+    {
+      "id": "algebra_terms",
+      "worldId": "math",
+      "moduleId": "algebra",
+      "title": "Variablen und Terme",
+      "subtitle": "Unbekannte Größen ausdrücken",
+      "symbol": "x+…",
+      "difficulty": "BEGINNER",
+      "estimatedMinutes": 10,
+      "order": 1,
+      "learningObjectives": [
+        {
+          "id": "algebra_terms_objective_1",
+          "text": "Variablen und Terme unterscheiden."
+        },
+        {
+          "id": "algebra_terms_objective_2",
+          "text": "Gleichartige Terme zusammenfassen."
+        },
+        {
+          "id": "algebra_terms_objective_3",
+          "text": "Terme aus einer Situation aufstellen."
+        }
+      ],
+      "introduction": "Eine Variable steht für eine Zahl, die noch unbekannt oder veränderlich ist. Terme fassen Rechenoperationen symbolisch zusammen.",
+      "sections": [
+        {
+          "type": "CONCEPT",
+          "heading": "Variable und Koeffizient",
+          "content": "In 3x+5 heißt x Variable, 3 Koeffizient und 5 Konstante. Das Produkt 3x bedeutet 3·x."
+        },
+        {
+          "type": "DEFINITION",
+          "heading": "Gleichartige Terme",
+          "content": "Terme mit derselben Variablen in derselben Potenz dürfen über ihre Koeffizienten zusammengefasst werden: 4x+2x=6x."
+        },
+        {
+          "type": "EXAMPLE",
+          "heading": "Umfang eines Rechtecks",
+          "content": "Bei Seitenlängen x und 3 cm ist der Umfang 2x+6 cm. Einsetzen von x=4 ergibt 14 cm."
+        },
+        {
+          "type": "WARNING",
+          "heading": "Unterschiedliche Potenzen",
+          "content": "x und x² sind nicht gleichartig. Daher lässt sich x+x² nicht zu 2x² vereinfachen."
+        }
+      ],
+      "summary": [
+        "Koeffizienten multiplizieren die Variable.",
+        "Nur gleichartige Terme lassen sich addieren.",
+        "Eine Variable erhält ihre Bedeutung aus dem Kontext."
+      ],
+      "questions": [
+        {
+          "id": "algebra_terms_q1",
+          "prompt": "Vereinfache 4x+2x.",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "6x",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "6x²",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "8x",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "6",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Gleichartige Terme: Koeffizienten 4+2=6.",
+          "difficulty": "BEGINNER"
+        },
+        {
+          "id": "algebra_terms_q2",
+          "prompt": "Was ist der Koeffizient von x in −7x+3?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "−7",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "3",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "x",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "−4",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Der Faktor vor x ist −7.",
+          "difficulty": "BEGINNER"
+        },
+        {
+          "id": "algebra_terms_q3",
+          "prompt": "Welche Terme sind gleichartig?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "3a und −5a",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "3a und 3a²",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "a und b",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "2a und 2",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Beide enthalten dieselbe Variable a in derselben Potenz.",
+          "difficulty": "BEGINNER"
+        },
+        {
+          "id": "algebra_terms_q4",
+          "prompt": "Ein Heft kostet x Euro. Was kosten 4 Hefte und ein Stift für 2 Euro?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "4x+2",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "4(x+2)",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "x+6",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "2x+4",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Vier Hefte kosten 4x; dazu kommen 2 Euro.",
+          "difficulty": "BEGINNER"
+        },
+        {
+          "id": "algebra_terms_q5",
+          "prompt": "Kann x+x² zu 2x² zusammengefasst werden?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "Nein, die Potenzen sind verschieden.",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "Ja, weil beide Terme x enthalten.",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "Ja, das ergibt 2x.",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Nein, weil x² immer null ist.",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "x und x² sind keine gleichartigen Terme.",
+          "difficulty": "BEGINNER"
+        }
+      ],
+      "xpPerCorrect": 5,
+      "completionBonus": 20,
+      "sources": [
+        {
+          "title": "College Algebra 2e",
+          "institution": "OpenStax",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/index",
+          "chapter": "Terme"
+        }
+      ]
+    },
+    {
+      "id": "algebra_binomial",
+      "worldId": "math",
+      "moduleId": "algebra",
+      "title": "Klammern und binomische Formeln",
+      "subtitle": "Strukturen beim Ausmultiplizieren erkennen",
+      "symbol": "(a+b)²",
+      "difficulty": "INTERMEDIATE",
+      "estimatedMinutes": 10,
+      "order": 2,
+      "learningObjectives": [
+        {
+          "id": "algebra_binomial_objective_1",
+          "text": "Klammern mit dem Distributivgesetz ausmultiplizieren."
+        },
+        {
+          "id": "algebra_binomial_objective_2",
+          "text": "Die drei binomischen Formeln anwenden."
+        },
+        {
+          "id": "algebra_binomial_objective_3",
+          "text": "Häufige Fehler bei Quadraten vermeiden."
+        }
+      ],
+      "introduction": "Binomische Formeln sind Abkürzungen für wiederkehrende Produkte. Sie folgen aus dem Distributivgesetz und sind keine neuen Rechenregeln.",
+      "sections": [
+        {
+          "type": "FORMULA",
+          "heading": "Erste binomische Formel",
+          "content": "(a+b)²=a²+2ab+b². Das Kreuzprodukt 2ab entsteht aus den beiden gemischten Produkten."
+        },
+        {
+          "type": "FORMULA",
+          "heading": "Zweite und dritte Formel",
+          "content": "(a−b)²=a²−2ab+b² und (a+b)(a−b)=a²−b²."
+        },
+        {
+          "type": "EXAMPLE",
+          "heading": "Quadrat von x+3",
+          "content": "(x+3)²=x²+6x+9, denn 2·x·3=6x."
+        },
+        {
+          "type": "WARNING",
+          "heading": "Nicht nur Quadrate addieren",
+          "content": "(a+b)² ist nicht a²+b²; die gemischten Produkte fehlen dort."
+        }
+      ],
+      "summary": [
+        "Binomische Formeln lassen sich durch Ausmultiplizieren herleiten.",
+        "Das mittlere Glied enthält 2ab.",
+        "Ein Vorzeichenfehler verändert insbesondere das mittlere Glied."
+      ],
+      "questions": [
+        {
+          "id": "algebra_binomial_q1",
+          "prompt": "Entwickle (x+3)².",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "x²+6x+9",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "x²+9",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "x²+3x+9",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "x²−6x+9",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Mit der ersten binomischen Formel: x²+2·x·3+3².",
+          "difficulty": "BEGINNER"
+        },
+        {
+          "id": "algebra_binomial_q2",
+          "prompt": "Welche Identität gilt für (a−b)²?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "a²−2ab+b²",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "a²−b²",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "a²+2ab+b²",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "a²−ab+b²",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Aus (a−b)(a−b) entsteht a²−ab−ab+b².",
+          "difficulty": "BEGINNER"
+        },
+        {
+          "id": "algebra_binomial_q3",
+          "prompt": "Faktorisiere x²−16.",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "(x−4)(x+4)",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "(x−4)²",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "(x+8)(x−2)",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "(x−16)(x+1)",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "x²−16=x²−4² ist eine Differenz von Quadraten.",
+          "difficulty": "BEGINNER"
+        },
+        {
+          "id": "algebra_binomial_q4",
+          "prompt": "Was ist der Koeffizient des mittleren Glieds in (m+5)²?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "10m",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "5m",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "25m",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "2m",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Das mittlere Glied ist 2·m·5=10m.",
+          "difficulty": "BEGINNER"
+        },
+        {
+          "id": "algebra_binomial_q5",
+          "prompt": "Welche Gleichung ist falsch?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "(x+2)²=x²+4",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "(x+2)²=x²+4x+4",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "(x−2)²=x²−4x+4",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "(x+2)(x−2)=x²−4",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Beim Quadrat der Summe fehlt in x²+4 das gemischte Glied 4x.",
+          "difficulty": "BEGINNER"
+        }
+      ],
+      "xpPerCorrect": 5,
+      "completionBonus": 20,
+      "sources": [
+        {
+          "title": "College Algebra 2e",
+          "institution": "OpenStax",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/index",
+          "chapter": "Binomische Formeln"
+        }
+      ]
+    },
+    {
+      "id": "algebra_factorization",
+      "worldId": "math",
+      "moduleId": "algebra",
+      "title": "Ausmultiplizieren und Faktorisieren",
+      "subtitle": "Terme strukturgleich umformen",
+      "symbol": "ab+ac",
+      "difficulty": "INTERMEDIATE",
+      "estimatedMinutes": 10,
+      "order": 3,
+      "learningObjectives": [
+        {
+          "id": "algebra_factorization_objective_1",
+          "text": "Gemeinsame Faktoren ausklammern."
+        },
+        {
+          "id": "algebra_factorization_objective_2",
+          "text": "Produkte in Summen umformen und umgekehrt."
+        },
+        {
+          "id": "algebra_factorization_objective_3",
+          "text": "Faktorisierte Formen durch Rückmultiplizieren prüfen."
+        }
+      ],
+      "introduction": "Ausmultiplizieren und Ausklammern kehren das Distributivgesetz jeweils um. Die Produktform kann Nullstellen oder gemeinsame Faktoren sichtbar machen.",
+      "sections": [
+        {
+          "type": "FORMULA",
+          "heading": "Gemeinsamen Faktor ausklammern",
+          "content": "ab+ac=a(b+c). Der Faktor a steht in beiden Summanden."
+        },
+        {
+          "type": "CONCEPT",
+          "heading": "Faktorisieren",
+          "content": "Ein Polynom wird als Produkt einfacherer Terme geschrieben. So wird zum Beispiel x²+5x+6=(x+2)(x+3)."
+        },
+        {
+          "type": "EXAMPLE",
+          "heading": "Probe",
+          "content": "(x+2)(x+3)=x²+3x+2x+6=x²+5x+6."
+        },
+        {
+          "type": "APPLICATION",
+          "heading": "Nullprodukt",
+          "content": "Gilt (x+2)(x+3)=0, muss mindestens ein Faktor null sein; daher x=−2 oder x=−3."
+        }
+      ],
+      "summary": [
+        "Ausklammern ist rückwärts angewandtes Distributivgesetz.",
+        "Eine Probe durch Ausmultiplizieren kontrolliert die Faktorisierung.",
+        "Produktform hilft beim Lösen von Gleichungen."
+      ],
+      "questions": [
+        {
+          "id": "algebra_factor_q1",
+          "prompt": "Klammere 6x+9 aus.",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "3(2x+3)",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "6(x+9)",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "9(2x+1)",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "3(2x+9)",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Der größte gemeinsame ganzzahlige Faktor ist 3.",
+          "difficulty": "BEGINNER"
+        },
+        {
+          "id": "algebra_factor_q2",
+          "prompt": "Welche Faktorisierung ergibt x²+5x+6?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "(x+2)(x+3)",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "(x+1)(x+6)",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "(x−2)(x−3)",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "x(x+5)+6",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Die Zahlen 2 und 3 haben Produkt 6 und Summe 5.",
+          "difficulty": "BEGINNER"
+        },
+        {
+          "id": "algebra_factor_q3",
+          "prompt": "Welche Gleichung folgt aus (x−4)(x+1)=0?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "x=4 oder x=−1",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "x=−4 oder x=1",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "x=3",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "x=−5",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Nach dem Nullprodukt ist ein Faktor null: x−4=0 oder x+1=0.",
+          "difficulty": "BEGINNER"
+        },
+        {
+          "id": "algebra_factor_q4",
+          "prompt": "Wie erhält man aus 2ab+2ac eine ausgeklammerte Form?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "2a(b+c)",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "2(ab+c)",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "a(2b+c)",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "2(a+b+c)",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Der gemeinsame Faktor ist 2a.",
+          "difficulty": "BEGINNER"
+        },
+        {
+          "id": "algebra_factor_q5",
+          "prompt": "Welche Zahl ist Nullstelle von x²−9?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "3",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "2",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "−2",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "9",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "x²−9=(x−3)(x+3), daher sind 3 und −3 Nullstellen; unter den Antworten ist 3 korrekt.",
+          "difficulty": "BEGINNER"
+        }
+      ],
+      "xpPerCorrect": 5,
+      "completionBonus": 20,
+      "sources": [
+        {
+          "title": "College Algebra 2e",
+          "institution": "OpenStax",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/index",
+          "chapter": "Faktorisieren"
+        }
+      ]
+    },
+    {
+      "id": "algebraic_fractions",
+      "worldId": "math",
+      "moduleId": "algebra",
+      "title": "Algebraische Brüche",
+      "subtitle": "Definitionsmenge und zulässiges Kürzen",
+      "symbol": "P(x)/Q(x)",
+      "difficulty": "INTERMEDIATE",
+      "estimatedMinutes": 10,
+      "order": 4,
+      "learningObjectives": [
+        {
+          "id": "algebraic_fractions_objective_1",
+          "text": "Ausgeschlossene Nennerwerte erkennen."
+        },
+        {
+          "id": "algebraic_fractions_objective_2",
+          "text": "Gemeinsame Faktoren kürzen."
+        },
+        {
+          "id": "algebraic_fractions_objective_3",
+          "text": "Algebraische Brüche addieren und multiplizieren."
+        }
+      ],
+      "introduction": "Algebraische Brüche verhalten sich bei den Rechenregeln wie Zahlenbrüche. Der Nenner darf jedoch nie null sein; diese Einschränkung bleibt auch nach dem Kürzen bestehen.",
+      "sections": [
+        {
+          "type": "DEFINITION",
+          "heading": "Definitionsmenge",
+          "content": "Bei P(x)/Q(x) sind alle x ausgeschlossen, für die Q(x)=0 gilt. Diese Werte gehören auch dann nicht zur ursprünglichen Definitionsmenge, wenn sich ein gemeinsamer Faktor später kürzen lässt."
+        },
+        {
+          "type": "FORMULA",
+          "heading": "Kürzen und Rechnen",
+          "content": "Nur gemeinsame Faktoren dürfen gekürzt werden: (x²−4)/(x−2)=(x−2)(x+2)/(x−2)=x+2 für x≠2. Beim Addieren braucht man einen gemeinsamen Nenner."
+        },
+        {
+          "type": "EXAMPLE",
+          "heading": "Addieren",
+          "content": "1/x+1/2=2/(2x)+x/(2x)=(x+2)/(2x), mit x≠0."
+        },
+        {
+          "type": "WARNING",
+          "heading": "Terme sind keine Faktoren",
+          "content": "In (x+2)/(x+3) lässt sich das x nicht herauskürzen: x+2 und x+3 sind Summen, keine gemeinsamen Faktoren."
+        }
+      ],
+      "summary": [
+        "Nennernullstellen müssen ausgeschlossen werden.",
+        "Gekürzt werden gemeinsame Faktoren, keine Summanden.",
+        "Nach Kürzen bleibt die ursprüngliche Definitionsbedingung bestehen."
+      ],
+      "questions": [
+        {
+          "id": "algebraic_fractions_q1",
+          "prompt": "Welche Zahl ist aus der Definitionsmenge von 1/(x−3) ausgeschlossen?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "x=3",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "x=0",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "x=−3",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Keine Zahl",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Der Nenner wird bei x=3 null; Division durch null ist nicht definiert.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "algebraic_fractions_q2",
+          "prompt": "Wie vereinfacht sich (x²−9)/(x−3) für x≠3?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "x+3",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "x−3",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "x²−3",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "x+6",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Zerlege x²−9=(x−3)(x+3) und kürze den gemeinsamen Faktor; x=3 bleibt ausgeschlossen.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "algebraic_fractions_q3",
+          "prompt": "Wie lautet 1/x+1/2 für x≠0?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "(x+2)/(2x)",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "(1+x)/(2x)",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "(x+1)/2",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "(x+2)/x",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "2/(2x)+x/(2x)=(x+2)/(2x).",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "algebraic_fractions_q4",
+          "prompt": "Welche Umformung ist für x≠0 zulässig?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "(2/x)·(x/4)=1/2",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "(2/x)+(x/4)=2/4",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "(2/x)·(x/4)=x²/8",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "(2/x)−(x/4)=1/2",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Beim Multiplizieren dürfen gemeinsame Faktoren x gekürzt werden; x=0 bleibt ausgeschlossen.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "algebraic_fractions_q5",
+          "prompt": "Warum darf man x in (x+2)/(x+3) nicht kürzen?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "Weil x in Zähler und Nenner jeweils Teil einer Summe ist.",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "Weil Variablen grundsätzlich nicht gekürzt werden dürfen.",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "Weil der Nenner bei jedem x null ist.",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Weil Brüche mit Variablen nicht gekürzt werden dürfen.",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Nur gemeinsame Faktoren können gekürzt werden; hier sind die Summen x+2 und x+3 keine Faktoren.",
+          "difficulty": "INTERMEDIATE"
+        }
+      ],
+      "xpPerCorrect": 5,
+      "completionBonus": 20,
+      "sources": [
+        {
+          "title": "College Algebra 2e",
+          "institution": "OpenStax",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/index",
+          "chapter": "Rational Expressions and Equations"
+        }
+      ]
+    }
+  ]
+}

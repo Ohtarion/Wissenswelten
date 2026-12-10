@@ -1,0 +1,1017 @@
+{
+  "schemaVersion": 1,
+  "id": "linear_transformations",
+  "worldId": "math",
+  "title": "Lineare Transformationen und Matrizen",
+  "description": "Abbildungen im Raum und Matrizen als ihre Darstellung",
+  "order": 10,
+  "difficulty": "INTERMEDIATE",
+  "lessons": [
+    {
+      "id": "linear_transformations",
+      "worldId": "math",
+      "moduleId": "linear_transformations",
+      "title": "Was ist eine lineare Transformation?",
+      "subtitle": "Eine Vorschrift, die Vektoren auf Vektoren abbildet",
+      "symbol": "T(v)",
+      "difficulty": "INTERMEDIATE",
+      "estimatedMinutes": 13,
+      "order": 1,
+      "learningObjectives": [
+        {
+          "id": "linear_transformations_objective_1",
+          "text": "Eine Transformation als Funktion mit Vektoren als Eingaben verstehen."
+        },
+        {
+          "id": "linear_transformations_objective_2",
+          "text": "Additivität und Homogenität anwenden."
+        },
+        {
+          "id": "linear_transformations_objective_3",
+          "text": "Lineare Abbildungen von Verschiebungen unterscheiden."
+        }
+      ],
+      "introduction": "Eine Matrix ist mehr als ein Zahlenrechteck: Sie kann eine geometrische Vorschrift darstellen, die jeden Vektor an einen neuen Ort schickt. Die Linearitätsregeln erklären, weshalb eine solche Vorschrift vollständig durch das Verhalten an Basisvektoren festgelegt wird.",
+      "sections": [
+        {
+          "type": "CONCEPT",
+          "heading": "Das Bild eines Vektors",
+          "content": "Eine Transformation T ordnet jedem Eingabevektor v einen Ausgabevektor T(v) zu. In der Ebene können wir sie beobachten, indem wir ein Gitter verformen. Eine Drehung, Scherung oder Skalierung ist ein vertrautes Beispiel."
+        },
+        {
+          "type": "DEFINITION",
+          "heading": "Zwei Regeln für Linearität",
+          "content": "T ist linear, wenn T(u+v)=T(u)+T(v) und T(cu)=cT(u) für alle Vektoren u,v und Skalare c gelten. Die erste Regel heißt Additivität, die zweite Homogenität. Zusammen bewahren sie jede Linearkombination."
+        },
+        {
+          "type": "EXPLANATION",
+          "heading": "Warum Linien gleichmäßig bleiben",
+          "content": "Jeder Punkt einer Geraden lässt sich als p+t·d schreiben. Für eine lineare Abbildung gilt T(p+t·d)=T(p)+t·T(d): Die Parameterabstände entlang dieser Geraden bleiben gleichmäßig. Parallelität wird ebenfalls erhalten. Weil T(0)=0, muss der Ursprung fest bleiben."
+        },
+        {
+          "type": "WARNING",
+          "heading": "Nicht jede Gitterbewegung ist linear",
+          "content": "Eine Verschiebung um einen festen Vektor bildet zwar Geraden auf Geraden ab, schickt den Ursprung aber im Allgemeinen nicht auf sich selbst. Sie ist daher affin, aber nicht linear. Die Form „Geraden bleiben gerade“ allein genügt nicht."
+        },
+        {
+          "type": "EXAMPLE",
+          "heading": "Scherung als lineare Regel",
+          "content": "Die Matrix A=[[1,1],[0,1]] bildet (x,y) auf (x+y,y) ab. Die Basisvektoren e₁=(1,0) und e₂=(0,1) landen bei (1,0) und (1,1). Das Gitter wird schräg, aber parallele Linien bleiben parallel."
+        }
+      ],
+      "summary": [
+        "Lineare Abbildungen bewahren Addition und Skalierung.",
+        "Der Ursprung bleibt fest; Geraden und gleichmäßige Abstände auf ihnen bleiben erhalten.",
+        "Das Bild einer Linearkombination folgt aus den Bildern ihrer Bausteine."
+      ],
+      "questions": [
+        {
+          "id": "linear_transformations_q1",
+          "prompt": "Welche Bedingung muss für eine lineare Abbildung gelten?",
+          "answers": [
+            {
+              "id": "linear_transformations_q1_a1",
+              "text": "T(u+v)=T(u)+T(v) und T(cu)=cT(u)",
+              "isCorrect": true
+            },
+            {
+              "id": "linear_transformations_q1_a2",
+              "text": "T(u+v)=T(u)T(v)",
+              "isCorrect": false
+            },
+            {
+              "id": "linear_transformations_q1_a3",
+              "text": "T(0)=v für jedes v",
+              "isCorrect": false
+            },
+            {
+              "id": "linear_transformations_q1_a4",
+              "text": "T(cu)=T(u)+c",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Additivität und Homogenität definieren Linearität.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "linear_transformations_q2",
+          "prompt": "Was muss eine lineare Abbildung mit dem Nullvektor machen?",
+          "answers": [
+            {
+              "id": "linear_transformations_q2_a1",
+              "text": "Sie bildet 0 auf 0 ab",
+              "isCorrect": true
+            },
+            {
+              "id": "linear_transformations_q2_a2",
+              "text": "Sie verschiebt ihn immer nach rechts",
+              "isCorrect": false
+            },
+            {
+              "id": "linear_transformations_q2_a3",
+              "text": "Sie bildet ihn auf den Einheitsvektor ab",
+              "isCorrect": false
+            },
+            {
+              "id": "linear_transformations_q2_a4",
+              "text": "Das ist nicht festgelegt",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Aus Homogenität folgt T(0)=T(0·v)=0·T(v)=0.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "linear_transformations_q3",
+          "prompt": "Ist T(v)=v+(2,0) linear?",
+          "answers": [
+            {
+              "id": "linear_transformations_q3_a1",
+              "text": "Nein, außer der Zusatzvektor wäre null",
+              "isCorrect": true
+            },
+            {
+              "id": "linear_transformations_q3_a2",
+              "text": "Ja, weil es eine Verschiebung ist",
+              "isCorrect": false
+            },
+            {
+              "id": "linear_transformations_q3_a3",
+              "text": "Ja, weil Geraden gerade bleiben",
+              "isCorrect": false
+            },
+            {
+              "id": "linear_transformations_q3_a4",
+              "text": "Nur für positive v",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "T(0)=(2,0) ist nicht der Nullvektor.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "linear_transformations_q4",
+          "prompt": "Was passiert mit gleichmäßig markierten Punkten auf einer Geraden?",
+          "answers": [
+            {
+              "id": "linear_transformations_q4_a1",
+              "text": "Ihre Bilder bleiben gleichmäßig entlang der Bildgeraden verteilt",
+              "isCorrect": true
+            },
+            {
+              "id": "linear_transformations_q4_a2",
+              "text": "Sie werden zwingend gleich weit vom Ursprung entfernt",
+              "isCorrect": false
+            },
+            {
+              "id": "linear_transformations_q4_a3",
+              "text": "Sie bilden immer einen Kreis",
+              "isCorrect": false
+            },
+            {
+              "id": "linear_transformations_q4_a4",
+              "text": "Die Abstände werden unabhängig verändert",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Aus T(p+t·d)=T(p)+t·T(d) folgt die gleichmäßige Parameterstruktur.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "linear_transformations_q5",
+          "prompt": "Warum reichen Bilder der Basisvektoren aus, um T zu bestimmen?",
+          "answers": [
+            {
+              "id": "linear_transformations_q5_a1",
+              "text": "Jeder Vektor ist eine Linearkombination der Basisvektoren",
+              "isCorrect": true
+            },
+            {
+              "id": "linear_transformations_q5_a2",
+              "text": "Weil nur Basisvektoren transformiert werden",
+              "isCorrect": false
+            },
+            {
+              "id": "linear_transformations_q5_a3",
+              "text": "Weil T stets die Identität ist",
+              "isCorrect": false
+            },
+            {
+              "id": "linear_transformations_q5_a4",
+              "text": "Weil Skalare bei T verschwinden",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Linearität überträgt die bekannte Wirkung auf alle Linearkombinationen.",
+          "difficulty": "INTERMEDIATE"
+        }
+      ],
+      "xpPerCorrect": 5,
+      "completionBonus": 20,
+      "sources": [
+        {
+          "title": "Essence of Linear Algebra",
+          "institution": "3Blue1Brown · Grant Sanderson",
+          "url": "https://www.3blue1brown.com/topics/linear-algebra",
+          "chapter": "Kapitel 3: Linear transformations and matrices"
+        }
+      ],
+      "prerequisites": [
+        "span_basis"
+      ],
+      "visualization": "LINEAR_TRANSFORMATION",
+      "prerequisiteReason": "Spann und Basis erklären, wie jeder Vektor aus Grundrichtungen zusammengesetzt wird."
+    },
+    {
+      "id": "matrices_intro",
+      "worldId": "math",
+      "moduleId": "linear_transformations",
+      "title": "Matrizen als Transformationen",
+      "subtitle": "Bilder der Basisvektoren bestimmen jede Wirkung",
+      "symbol": "A·v",
+      "difficulty": "INTERMEDIATE",
+      "estimatedMinutes": 13,
+      "order": 2,
+      "learningObjectives": [
+        {
+          "id": "matrices_intro_objective_1",
+          "text": "Matrixspalten als Bilder der Basisvektoren lesen."
+        },
+        {
+          "id": "matrices_intro_objective_2",
+          "text": "Matrix-Vektor-Multiplikation aus Linearkombinationen herleiten."
+        },
+        {
+          "id": "matrices_intro_objective_3",
+          "text": "Eine einfache Matrixwirkung rechnerisch und geometrisch deuten."
+        }
+      ],
+      "introduction": "Eine Matrix speichert nicht bloß Zahlen in einem Raster. Ihre Spalten sagen, wohin die Basisrichtungen geschickt werden. Aus diesen Bildern entsteht durch Linearität die Wirkung auf jeden Eingabevektor.",
+      "sections": [
+        {
+          "type": "CONCEPT",
+          "heading": "Die Standardbasis wird verformt",
+          "content": "Für eine 2×2-Matrix sind die Spalten A(e₁) und A(e₂). Zeichnet man diese Vektoren als neue Gitterachsen, sieht man, wie die gesamte Ebene gedreht, gestreckt oder geschert wird."
+        },
+        {
+          "type": "FORMULA",
+          "heading": "Matrix-Vektor-Produkt aus den Spalten",
+          "content": "Ist v=(x,y), dann ist Av=xA(e₁)+yA(e₂). Mit Spalten (a,c) und (b,d) ergibt sich Av=(ax+by,cx+dy). Das Produkt ist also eine Linearkombination der transformierten Basisrichtungen."
+        },
+        {
+          "type": "EXAMPLE",
+          "heading": "Ein Punkt wird geschert",
+          "content": "A=[[2,1],[1,3]] und v=(2,−1). Dann Av=2(2,1)−(1,3)=(3,−1). Die Rechnung folgt direkt aus den beiden Matrixspalten."
+        },
+        {
+          "type": "EXPLANATION",
+          "heading": "Warum die Basis alle Punkte erklärt",
+          "content": "Jeder Vektor ist eine Linearkombination der Basisvektoren. Weil A diese Kombination bewahrt, reichen die zwei Basisbilder zur Beschreibung der gesamten Ebene."
+        },
+        {
+          "type": "APPLICATION",
+          "heading": "Matrizen und Komposition",
+          "content": "Matrizen stellen Drehungen, Skalierungen und Scherungen dar. Hintereinander ausgeführte Abbildungen werden durch Matrixmultiplikation zusammengefasst."
+        }
+      ],
+      "summary": [
+        "Matrixspalten sind Bilder der Standardbasisvektoren.",
+        "Av kombiniert diese Spalten mit den Eingabekoordinaten.",
+        "Die geometrische Abbildung ist die Bedeutung der Matrix."
+      ],
+      "questions": [
+        {
+          "id": "matrices_q1",
+          "prompt": "Welche Dimension muss B haben, damit A mit Dimension 2×3 mit B multipliziert werden kann?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "3×n",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "2×n",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "n×3",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "3×2 ausschließlich",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Die inneren Dimensionen müssen übereinstimmen: A hat drei Spalten, also braucht B drei Zeilen.",
+          "difficulty": "ADVANCED"
+        },
+        {
+          "id": "matrices_q2",
+          "prompt": "Berechne [[1,2],[0,1]]·(3,4).",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "(11,4)",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "(7,4)",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "(11,3)",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "(3,4)",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Erste Zeile: 1·3+2·4=11; zweite Zeile: 0·3+1·4=4.",
+          "difficulty": "ADVANCED"
+        },
+        {
+          "id": "matrices_q3",
+          "prompt": "Was bewirkt die Identitätsmatrix I?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "Sie lässt jeden passenden Vektor unverändert.",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "Sie setzt alle Einträge auf null.",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "Sie dreht jeden Vektor um 90°.",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Sie ändert stets die Dimension.",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Für jeden kompatiblen Vektor gilt I·x=x.",
+          "difficulty": "ADVANCED"
+        },
+        {
+          "id": "matrices_q4",
+          "prompt": "Welche Aussage über Matrixmultiplikation ist im Allgemeinen korrekt?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "AB muss nicht gleich BA sein.",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "AB=BA gilt immer.",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "Matrixprodukte sind nie definiert.",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "AB ist stets symmetrisch.",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Die Reihenfolge beeinflusst Wirkung und oft auch die Dimension; Matrixmultiplikation ist allgemein nicht kommutativ.",
+          "difficulty": "ADVANCED"
+        },
+        {
+          "id": "matrices_q5",
+          "prompt": "Welche Operation ist bei gleich großen Matrizen immer möglich?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "Addition der entsprechenden Einträge",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "Multiplikation ohne Dimensionsprüfung",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "Division der Matrizen",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Bildung einer Umkehrmatrix",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Matrizen gleicher Dimension können komponentenweise addiert werden.",
+          "difficulty": "ADVANCED"
+        },
+        {
+          "id": "matrices_intro_new_q1",
+          "prompt": "A hat Spalten (2,1) und (1,3). Was ist A(2,−1)?",
+          "answers": [
+            {
+              "id": "matrices_intro_new_q1_a1",
+              "text": "(3,−1)",
+              "isCorrect": true
+            },
+            {
+              "id": "matrices_intro_new_q1_a2",
+              "text": "(5,4)",
+              "isCorrect": false
+            },
+            {
+              "id": "matrices_intro_new_q1_a3",
+              "text": "(3,1)",
+              "isCorrect": false
+            },
+            {
+              "id": "matrices_intro_new_q1_a4",
+              "text": "(−1,−2)",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "2(2,1)−(1,3)=(4,2)−(1,3)=(3,−1).",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "matrices_intro_new_q2",
+          "prompt": "Was kodiert die erste Spalte einer Matrix A?",
+          "answers": [
+            {
+              "id": "matrices_intro_new_q2_a1",
+              "text": "Das Bild von e₁ unter A",
+              "isCorrect": true
+            },
+            {
+              "id": "matrices_intro_new_q2_a2",
+              "text": "Das Bild jedes Vektors mit erster Komponente 1",
+              "isCorrect": false
+            },
+            {
+              "id": "matrices_intro_new_q2_a3",
+              "text": "Den Rang von A",
+              "isCorrect": false
+            },
+            {
+              "id": "matrices_intro_new_q2_a4",
+              "text": "Die inverse Matrix",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Die Spalten sind die transformierten Standardbasisvektoren.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "matrices_intro_new_q3",
+          "prompt": "Wenn A(e₁)=(1,2) und A(e₂)=(0,1), was ist A(3,−1)?",
+          "answers": [
+            {
+              "id": "matrices_intro_new_q3_a1",
+              "text": "(3,5)",
+              "isCorrect": true
+            },
+            {
+              "id": "matrices_intro_new_q3_a2",
+              "text": "(3,−1)",
+              "isCorrect": false
+            },
+            {
+              "id": "matrices_intro_new_q3_a3",
+              "text": "(1,5)",
+              "isCorrect": false
+            },
+            {
+              "id": "matrices_intro_new_q3_a4",
+              "text": "(−3,−5)",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "3(1,2)−(0,1)=(3,5).",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "matrices_intro_new_q4",
+          "prompt": "Warum sind die Koordinaten einer Eingabe die Gewichte der Spalten?",
+          "answers": [
+            {
+              "id": "matrices_intro_new_q4_a1",
+              "text": "Weil v=x e₁+y e₂ und A linear ist",
+              "isCorrect": true
+            },
+            {
+              "id": "matrices_intro_new_q4_a2",
+              "text": "Weil jede Matrix Spalten addiert",
+              "isCorrect": false
+            },
+            {
+              "id": "matrices_intro_new_q4_a3",
+              "text": "Weil x und y immer gleich sein müssen",
+              "isCorrect": false
+            },
+            {
+              "id": "matrices_intro_new_q4_a4",
+              "text": "Weil A den Ursprung verschiebt",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "A(xe₁+ye₂)=xA(e₁)+yA(e₂).",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "matrices_intro_new_q5",
+          "prompt": "Welche geometrische Abbildung beschreibt [[1,1],[0,1]]?",
+          "answers": [
+            {
+              "id": "matrices_intro_new_q5_a1",
+              "text": "Eine Scherung, die x um y verschiebt",
+              "isCorrect": true
+            },
+            {
+              "id": "matrices_intro_new_q5_a2",
+              "text": "Eine Drehung um 90°",
+              "isCorrect": false
+            },
+            {
+              "id": "matrices_intro_new_q5_a3",
+              "text": "Eine Spiegelung an der x-Achse",
+              "isCorrect": false
+            },
+            {
+              "id": "matrices_intro_new_q5_a4",
+              "text": "Eine Verschiebung des ganzen Raums",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Die Regel (x,y)↦(x+y,y) schert das Gitter.",
+          "difficulty": "INTERMEDIATE"
+        }
+      ],
+      "xpPerCorrect": 5,
+      "completionBonus": 20,
+      "sources": [
+        {
+          "title": "Linear Algebra (18.06SC)",
+          "institution": "MIT OpenCourseWare",
+          "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/",
+          "chapter": "Matrizen"
+        },
+        {
+          "title": "Essence of Linear Algebra",
+          "institution": "3Blue1Brown · Grant Sanderson",
+          "url": "https://www.3blue1brown.com/topics/linear-algebra",
+          "chapter": "Kapitel 3: Linear transformations and matrices"
+        }
+      ],
+      "prerequisites": [
+        "linear_transformations"
+      ],
+      "visualization": "LINEAR_TRANSFORMATION",
+      "prerequisiteReason": "Die Abbildungsidee erklärt, warum Matrixspalten die transformierten Basisvektoren speichern."
+    },
+    {
+      "id": "matrix_composition",
+      "worldId": "math",
+      "moduleId": "linear_transformations",
+      "title": "Matrixmultiplikation als Verkettung",
+      "subtitle": "Warum die Reihenfolge der Abbildungen zählt",
+      "symbol": "B·A",
+      "difficulty": "INTERMEDIATE",
+      "estimatedMinutes": 13,
+      "order": 3,
+      "learningObjectives": [
+        {
+          "id": "matrix_composition_objective_1",
+          "text": "Ein Matrixprodukt als zwei nacheinander ausgeführte Abbildungen deuten."
+        },
+        {
+          "id": "matrix_composition_objective_2",
+          "text": "Die Rechts-nach-links-Reihenfolge anwenden."
+        },
+        {
+          "id": "matrix_composition_objective_3",
+          "text": "Nichtvertauschbarkeit an einem Beispiel erklären."
+        }
+      ],
+      "introduction": "Ein Produkt zweier Matrizen beschreibt meist keine neue isolierte Rechenregel, sondern zwei hintereinander ausgeführte Transformationen. Diese Sicht erklärt sowohl die Spalten des Produkts als auch, weshalb die Reihenfolge beim Multiplizieren zählt.",
+      "sections": [
+        {
+          "type": "CONCEPT",
+          "heading": "Erst rechts, dann links",
+          "content": "Für Matrizen A und B steht BA für die Abbildung v↦B(A(v)). Zuerst wird A auf v angewendet, anschließend B auf das Zwischenergebnis. Die Schreibweise folgt der Reihenfolge der Funktionsverkettung."
+        },
+        {
+          "type": "EXPLANATION",
+          "heading": "Spalte für Spalte zusammensetzen",
+          "content": "Die erste Spalte von BA ist B(A(e₁)), die zweite B(A(e₂)). Man transformiert also jeden von A gelieferten Basisvektor erneut mit B. Darum ist das Matrixprodukt selbst wieder die Matrix einer linearen Abbildung."
+        },
+        {
+          "type": "EXAMPLE",
+          "heading": "Scherung und Drehung",
+          "content": "Sei R=[[0,−1],[1,0]] eine Vierteldrehung und S=[[1,1],[0,1]] eine Scherung. Bei SR wird e₁ zuerst zu (0,1) gedreht und danach zu (1,1) geschert. Bei RS bleibt e₁ zunächst (1,0) und wird danach (0,1) gedreht."
+        },
+        {
+          "type": "KEY_POINT",
+          "heading": "Warum AB meist nicht BA ist",
+          "content": "Die beiden Reihenfolgen im Beispiel liefern für denselben Startvektor verschiedene Ergebnisse. Daher gilt im Allgemeinen AB≠BA. Sind Dimensionen passend, sind beide Produkte möglich, aber sie beschreiben unterschiedliche Abläufe."
+        },
+        {
+          "type": "APPLICATION",
+          "heading": "Mehrere Schritte in einem Modell",
+          "content": "In Computergrafik oder Robotik werden etwa lokale Bewegung, Drehung und Weltkoordinatensystem zu einer Gesamttransformation verkettet. Klammerung ist dank Assoziativität flexibel, die Reihenfolge der Schritte bleibt jedoch wesentlich."
+        }
+      ],
+      "summary": [
+        "BA bedeutet zuerst A, dann B.",
+        "Die Spalten des Produkts sind Bilder der durch A transformierten Basisvektoren.",
+        "Matrixmultiplikation ist assoziativ, aber im Allgemeinen nicht kommutativ."
+      ],
+      "questions": [
+        {
+          "id": "matrix_composition_q1",
+          "prompt": "Was bedeutet BA·v in der üblichen Funktionslesart?",
+          "answers": [
+            {
+              "id": "matrix_composition_q1_a1",
+              "text": "Zuerst A auf v, danach B auf das Ergebnis",
+              "isCorrect": true
+            },
+            {
+              "id": "matrix_composition_q1_a2",
+              "text": "Zuerst B auf v, danach A",
+              "isCorrect": false
+            },
+            {
+              "id": "matrix_composition_q1_a3",
+              "text": "A und B gleichzeitig auf v",
+              "isCorrect": false
+            },
+            {
+              "id": "matrix_composition_q1_a4",
+              "text": "A⁻¹ auf v, danach B",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Matrixmultiplikation steht links vor dem Vektor; BA(v)=B(A(v)).",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "matrix_composition_q2",
+          "prompt": "Warum ist die erste Spalte von BA gleich B(A(e₁))?",
+          "answers": [
+            {
+              "id": "matrix_composition_q2_a1",
+              "text": "Weil die erste Matrixspalte das Bild des ersten Basisvektors angibt",
+              "isCorrect": true
+            },
+            {
+              "id": "matrix_composition_q2_a2",
+              "text": "Weil Spalten addiert werden",
+              "isCorrect": false
+            },
+            {
+              "id": "matrix_composition_q2_a3",
+              "text": "Weil e₁ immer unverändert bleibt",
+              "isCorrect": false
+            },
+            {
+              "id": "matrix_composition_q2_a4",
+              "text": "Weil B nur die erste Koordinate liest",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Die Spalten einer Abbildungsmatrix sind die Bilder der Standardbasisvektoren.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "matrix_composition_q3",
+          "prompt": "Was zeigt das Beispiel mit Drehung und Scherung?",
+          "answers": [
+            {
+              "id": "matrix_composition_q3_a1",
+              "text": "Die Reihenfolge kann das Ergebnis ändern",
+              "isCorrect": true
+            },
+            {
+              "id": "matrix_composition_q3_a2",
+              "text": "Jede Scherung ist eine Drehung",
+              "isCorrect": false
+            },
+            {
+              "id": "matrix_composition_q3_a3",
+              "text": "Drehungen sind nicht linear",
+              "isCorrect": false
+            },
+            {
+              "id": "matrix_composition_q3_a4",
+              "text": "Die Matrizen sind gleich",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Die beiden Kompositionen schicken e₁ an unterschiedliche Orte.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "matrix_composition_q4",
+          "prompt": "Welche Aussage gilt für drei passend dimensionierte Matrizen?",
+          "answers": [
+            {
+              "id": "matrix_composition_q4_a1",
+              "text": "(AB)C=A(BC)",
+              "isCorrect": true
+            },
+            {
+              "id": "matrix_composition_q4_a2",
+              "text": "AB=BA",
+              "isCorrect": false
+            },
+            {
+              "id": "matrix_composition_q4_a3",
+              "text": "(AB)C=A(BC) gilt nur bei Diagonalmatrizen",
+              "isCorrect": false
+            },
+            {
+              "id": "matrix_composition_q4_a4",
+              "text": "AC=BC",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Assoziativität folgt aus der Verkettung dreier Funktionen.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "matrix_composition_q5",
+          "prompt": "Was kann trotz AB≠BA beim Produkt verschieden bleiben?",
+          "answers": [
+            {
+              "id": "matrix_composition_q5_a1",
+              "text": "Die Reihenfolge ist unterschiedlich, nicht zwingend die Dimension",
+              "isCorrect": true
+            },
+            {
+              "id": "matrix_composition_q5_a2",
+              "text": "Das eine Produkt muss immer undefiniert sein",
+              "isCorrect": false
+            },
+            {
+              "id": "matrix_composition_q5_a3",
+              "text": "Eines der Produkte muss null sein",
+              "isCorrect": false
+            },
+            {
+              "id": "matrix_composition_q5_a4",
+              "text": "Beide Produkte müssen gleiche Einträge haben",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Bei quadratischen Matrizen gleicher Größe sind beide Produkte definiert, können aber verschieden wirken.",
+          "difficulty": "INTERMEDIATE"
+        }
+      ],
+      "xpPerCorrect": 5,
+      "completionBonus": 20,
+      "sources": [
+        {
+          "title": "Essence of Linear Algebra",
+          "institution": "3Blue1Brown · Grant Sanderson",
+          "url": "https://www.3blue1brown.com/topics/linear-algebra",
+          "chapter": "Kapitel 4: Matrix multiplication as composition"
+        }
+      ],
+      "prerequisites": [
+        "matrices_intro"
+      ],
+      "visualization": "LINEAR_TRANSFORMATION",
+      "prerequisiteReason": "Erst Matrixspalten als Abbildungen zu lesen, macht die Verkettung zweier Matrizen verständlich."
+    },
+    {
+      "id": "transformations_3d",
+      "worldId": "math",
+      "moduleId": "linear_transformations",
+      "title": "Lineare Transformationen im Raum",
+      "subtitle": "Drei Basisrichtungen beschreiben 3D-Bewegungen",
+      "symbol": "A∈ℝ³ˣ³",
+      "difficulty": "INTERMEDIATE",
+      "estimatedMinutes": 11,
+      "order": 4,
+      "learningObjectives": [
+        {
+          "id": "transformations_3d_objective_1",
+          "text": "Die drei Spalten einer 3×3-Matrix geometrisch lesen."
+        },
+        {
+          "id": "transformations_3d_objective_2",
+          "text": "Eine räumliche Drehung als lineare Abbildung beschreiben."
+        },
+        {
+          "id": "transformations_3d_objective_3",
+          "text": "Anwendungen räumlicher Matrizen einordnen."
+        }
+      ],
+      "introduction": "In drei Dimensionen braucht eine lineare Abbildung drei Basisbilder. Die Matrixspalten legen fest, wo die x-, y- und z-Richtung landen; damit ist die Wirkung auf jeden Raumpunkt bestimmt.",
+      "sections": [
+        {
+          "type": "CONCEPT",
+          "heading": "Drei Basisvektoren",
+          "content": "Im Raum sind e₁=(1,0,0), e₂=(0,1,0) und e₃=(0,0,1) die Standardbasis. Eine 3×3-Matrix speichert als erste, zweite und dritte Spalte jeweils T(e₁), T(e₂) und T(e₃)."
+        },
+        {
+          "type": "FORMULA",
+          "heading": "Ein Beispiel für räumliche Drehung",
+          "content": "Die Matrix [[0,0,1],[0,1,0],[−1,0,0]] bildet (x,y,z) auf (z,y,−x) ab. Sie dreht um 90° um die y-Achse: Die y-Richtung bleibt fest, während x- und z-Richtungen in die neue Lage übergehen."
+        },
+        {
+          "type": "EXPLANATION",
+          "heading": "Ein Gitter aus Ebenen",
+          "content": "Ein räumliches Koordinatengitter besteht aus Ebenenfamilien. Eine lineare Abbildung schickt diese Ebenen in Ebenen oder, bei Dimensionsverlust, in niedrigere Dimensionen. Die Spalten zeigen die Grundform; Linearkombinationen beschreiben alle übrigen Punkte."
+        },
+        {
+          "type": "EXAMPLE",
+          "heading": "Punkt transformieren",
+          "content": "Für v=(1,2,3) liefert die Beispielmatrix (3,2,−1), denn x'=z=3, y'=y=2 und z'=−x=−1. Die Länge bleibt hier gleich, weil die Abbildung eine Drehung ist."
+        },
+        {
+          "type": "APPLICATION",
+          "heading": "Grafik und Robotik",
+          "content": "3D-Grafik verwendet Matrizen für Objektorientierung und Kameraansicht. Roboterarme verketten lokale Gelenkbewegungen zu Positionen im Raum. Bei Translationen nutzt man oft erweiterte homogene Koordinaten, weil reine lineare Abbildungen den Ursprung festhalten."
+        }
+      ],
+      "summary": [
+        "Eine 3×3-Matrix bildet ℝ³ nach ℝ³ ab.",
+        "Ihre Spalten sind die Bilder der drei Standardbasisvektoren.",
+        "Drehungen, Skalierungen und Scherungen lassen sich über solche Abbildungen kombinieren."
+      ],
+      "questions": [
+        {
+          "id": "transformations_3d_q1",
+          "prompt": "Wofür steht die dritte Spalte einer 3×3-Abbildungsmatrix?",
+          "answers": [
+            {
+              "id": "transformations_3d_q1_a1",
+              "text": "Für das Bild des Basisvektors e₃",
+              "isCorrect": true
+            },
+            {
+              "id": "transformations_3d_q1_a2",
+              "text": "Für das Bild jedes dritten Punkts",
+              "isCorrect": false
+            },
+            {
+              "id": "transformations_3d_q1_a3",
+              "text": "Für die Determinante",
+              "isCorrect": false
+            },
+            {
+              "id": "transformations_3d_q1_a4",
+              "text": "Für die z-Koordinate aller Ausgaben",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Spalte j enthält T(eⱼ).",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "transformations_3d_q2",
+          "prompt": "Was bewirkt die Beispielmatrix auf (1,2,3)?",
+          "answers": [
+            {
+              "id": "transformations_3d_q2_a1",
+              "text": "(3,2,−1)",
+              "isCorrect": true
+            },
+            {
+              "id": "transformations_3d_q2_a2",
+              "text": "(1,2,3)",
+              "isCorrect": false
+            },
+            {
+              "id": "transformations_3d_q2_a3",
+              "text": "(−3,2,1)",
+              "isCorrect": false
+            },
+            {
+              "id": "transformations_3d_q2_a4",
+              "text": "(3,−2,1)",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Die Regel lautet (x,y,z)↦(z,y,−x).",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "transformations_3d_q3",
+          "prompt": "Welche Richtung bleibt bei der angegebenen Drehung fest?",
+          "answers": [
+            {
+              "id": "transformations_3d_q3_a1",
+              "text": "Die y-Achsenrichtung",
+              "isCorrect": true
+            },
+            {
+              "id": "transformations_3d_q3_a2",
+              "text": "Die x-Achsenrichtung",
+              "isCorrect": false
+            },
+            {
+              "id": "transformations_3d_q3_a3",
+              "text": "Die z-Achsenrichtung",
+              "isCorrect": false
+            },
+            {
+              "id": "transformations_3d_q3_a4",
+              "text": "Keine Richtung",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Die mittlere Koordinate bleibt unverändert.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "transformations_3d_q4",
+          "prompt": "Warum genügt es, die drei Basisbilder zu kennen?",
+          "answers": [
+            {
+              "id": "transformations_3d_q4_a1",
+              "text": "Jeder Vektor in ℝ³ ist ihre Linearkombination",
+              "isCorrect": true
+            },
+            {
+              "id": "transformations_3d_q4_a2",
+              "text": "Weil ein Raum nur drei Punkte hat",
+              "isCorrect": false
+            },
+            {
+              "id": "transformations_3d_q4_a3",
+              "text": "Weil Matrixeinträge keine Bedeutung haben",
+              "isCorrect": false
+            },
+            {
+              "id": "transformations_3d_q4_a4",
+              "text": "Weil die Transformation keine Skalare akzeptiert",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Linearität legt das Bild aus den Bildern der Basis fest.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "transformations_3d_q5",
+          "prompt": "Warum benötigt eine reine lineare Abbildung eine separate Technik für Translationen?",
+          "answers": [
+            {
+              "id": "transformations_3d_q5_a1",
+              "text": "Sie muss den Ursprung auf den Ursprung abbilden",
+              "isCorrect": true
+            },
+            {
+              "id": "transformations_3d_q5_a2",
+              "text": "Sie erhält immer alle Längen",
+              "isCorrect": false
+            },
+            {
+              "id": "transformations_3d_q5_a3",
+              "text": "Sie kann nur in zwei Dimensionen arbeiten",
+              "isCorrect": false
+            },
+            {
+              "id": "transformations_3d_q5_a4",
+              "text": "Sie vertauscht die Koordinaten",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Eine nichttriviale Verschiebung hat T(0)≠0 und ist daher nicht linear.",
+          "difficulty": "INTERMEDIATE"
+        }
+      ],
+      "xpPerCorrect": 5,
+      "completionBonus": 20,
+      "sources": [
+        {
+          "title": "Essence of Linear Algebra",
+          "institution": "3Blue1Brown · Grant Sanderson",
+          "url": "https://www.3blue1brown.com/topics/linear-algebra",
+          "chapter": "Kapitel 5: Three-dimensional linear transformations"
+        }
+      ],
+      "prerequisites": [
+        "matrix_composition"
+      ],
+      "visualization": "LINEAR_TRANSFORMATION",
+      "prerequisiteReason": "Die Bedeutung von Basisbildern und Verkettung überträgt sich auf drei Raumrichtungen."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "worldId": "phys",
+  "modules": [
+    {
+      "id": "physics_basics",
+      "title": "Grundlagen der Physik",
+      "description": "Messgrößen, Bewegung, Energie und Wellen",
+      "order": 1,
+      "difficulty": "BEGINNER",
+      "file": "physics/lessons.json",
+      "lessonIds": [
+        "phys_motion",
+        "phys_si",
+        "phys_f",
+        "phys_i",
+        "phys_lambda",
+        "phys_energy"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "1.2.0",
+  "worlds": [
+    {
+      "id": "math",
+      "name": "Mathematik",
+      "emoji": "∑",
+      "color": "#E9DFFF",
+      "description": "Muster erkennen, Zusammenhänge verstehen",
+      "order": 1,
+      "manifest": "mathematics/manifest.json"
+    },
+    {
+      "id": "chem",
+      "name": "Chemie",
+      "emoji": "⚗",
+      "color": "#D9F4E9",
+      "description": "Atome, Stoffe und ihre Reaktionen",
+      "order": 2,
+      "manifest": "chemistry/manifest.json"
+    },
+    {
+      "id": "phys",
+      "name": "Physik",
+      "emoji": "ϟ",
+      "color": "#FFE8C7",
+      "description": "Bewegung, Energie und Naturgesetze",
+      "order": 3,
+      "manifest": "physics/manifest.json"
+    }
+  ]
+}

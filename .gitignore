@@ -7,3 +7,9 @@
 /local.properties
 /.idea/caches/
 /.idea/workspace.xml
+
+# Android Studio generated module files
+/.idea/modules/
+
+# Local source material - do not publish
+/docs/source-material/

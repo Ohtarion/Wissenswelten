@@ -1,0 +1,831 @@
+{
+  "schemaVersion": 1,
+  "id": "arithmetic",
+  "worldId": "math",
+  "title": "Rechnen, Brüche und Prozentrechnung",
+  "description": "Rechenregeln und Verhältnisse sicher anwenden",
+  "order": 2,
+  "difficulty": "BEGINNER",
+  "lessons": [
+    {
+      "id": "arithmetic_rules",
+      "worldId": "math",
+      "moduleId": "arithmetic",
+      "title": "Rechenregeln und Klammern",
+      "subtitle": "Reihenfolge sicher anwenden",
+      "symbol": "·",
+      "difficulty": "BEGINNER",
+      "estimatedMinutes": 9,
+      "order": 1,
+      "learningObjectives": [
+        {
+          "id": "arithmetic_rules_objective_1",
+          "text": "Rechenausdrücke mit der üblichen Reihenfolge berechnen."
+        },
+        {
+          "id": "arithmetic_rules_objective_2",
+          "text": "Distributivgesetz anwenden."
+        },
+        {
+          "id": "arithmetic_rules_objective_3",
+          "text": "Zwischen Rechenregel und bloßer Leserichtung unterscheiden."
+        }
+      ],
+      "introduction": "Ein Rechenausdruck darf nicht von links nach rechts beliebig abgearbeitet werden. Vereinbarte Rechenregeln sorgen dafür, dass alle dieselbe Bedeutung lesen.",
+      "sections": [
+        {
+          "type": "CONCEPT",
+          "heading": "Reihenfolge",
+          "content": "Zuerst Klammern, dann Potenzen, danach Punktrechnung und zuletzt Strichrechnung. Gleichrangige Operationen werden von links nach rechts ausgeführt."
+        },
+        {
+          "type": "FORMULA",
+          "heading": "Distributivgesetz",
+          "content": "a(b+c)=ab+ac. Die Zahl vor der Klammer wird mit jedem Summanden multipliziert."
+        },
+        {
+          "type": "EXAMPLE",
+          "heading": "Schrittweise rechnen",
+          "content": "8−2·3 = 8−6 = 2. Würde man zuerst 8−2 rechnen, änderte man unzulässig die vereinbarte Reihenfolge."
+        },
+        {
+          "type": "WARNING",
+          "heading": "Klammern verändern die Bedeutung",
+          "content": "(8−2)·3=18 ist ein anderer Ausdruck als 8−2·3=2."
+        }
+      ],
+      "summary": [
+        "Klammern vor Potenzen, Punkt vor Strich.",
+        "Gleichrangiges von links nach rechts.",
+        "Das Distributivgesetz multipliziert jeden Klammerterm."
+      ],
+      "questions": [
+        {
+          "id": "arithmetic_rules_q1",
+          "prompt": "Berechne 8−2·3.",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "2",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "18",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "6",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "−6",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Multiplikation vor Subtraktion: 8−6=2.",
+          "difficulty": "BEGINNER"
+        },
+        {
+          "id": "arithmetic_rules_q2",
+          "prompt": "Wie wird 3(x+4) korrekt ausmultipliziert?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "3x+12",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "3x+4",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "x+12",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "7x",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Der Faktor 3 multipliziert beide Summanden: 3·x+3·4.",
+          "difficulty": "BEGINNER"
+        },
+        {
+          "id": "arithmetic_rules_q3",
+          "prompt": "Berechne (8−2)·3.",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "18",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "2",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "12",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "24",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Zuerst die Klammer: 8−2=6; dann 6·3=18.",
+          "difficulty": "BEGINNER"
+        },
+        {
+          "id": "arithmetic_rules_q4",
+          "prompt": "Welcher Ausdruck ist gleich 2a+2b?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "2(a+b)",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "2ab",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "a+b+2",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "(a+2)(b+2)",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Nach dem Distributivgesetz ist 2(a+b)=2a+2b.",
+          "difficulty": "BEGINNER"
+        },
+        {
+          "id": "arithmetic_rules_q5",
+          "prompt": "Berechne 18÷3·2 nach der üblichen Reihenfolge.",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "12",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "3",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "9",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "1/3",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Division und Multiplikation sind gleichrangig und werden von links nach rechts ausgeführt: 18÷3·2=6·2=12.",
+          "difficulty": "BEGINNER"
+        }
+      ],
+      "xpPerCorrect": 5,
+      "completionBonus": 20,
+      "sources": [
+        {
+          "title": "Zahlen und Größen – Grundlagen und Übungen",
+          "institution": "Serlo",
+          "url": "https://de.serlo.org/mathe/1385/zahlen-und-groessen",
+          "chapter": "Rechenregeln"
+        }
+      ]
+    },
+    {
+      "id": "fractions",
+      "worldId": "math",
+      "moduleId": "arithmetic",
+      "title": "Brüche verstehen und rechnen",
+      "subtitle": "Anteile, Kürzen und Grundoperationen",
+      "symbol": "a/b",
+      "difficulty": "BEGINNER",
+      "estimatedMinutes": 9,
+      "order": 2,
+      "learningObjectives": [
+        {
+          "id": "fractions_objective_1",
+          "text": "Gleichwertige Brüche bilden."
+        },
+        {
+          "id": "fractions_objective_2",
+          "text": "Brüche addieren und multiplizieren."
+        },
+        {
+          "id": "fractions_objective_3",
+          "text": "Durch einen Bruch dividieren."
+        }
+      ],
+      "introduction": "Ein Bruch beschreibt einen Anteil oder eine Division. Der Nenner darf nicht null sein; Zähler und Nenner legen gemeinsam den Wert fest.",
+      "sections": [
+        {
+          "type": "DEFINITION",
+          "heading": "Zähler und Nenner",
+          "content": "Im Bruch a/b zählt a die betrachteten Teile und b gibt die Größe der gleich großen Teile an."
+        },
+        {
+          "type": "FORMULA",
+          "heading": "Brüche addieren",
+          "content": "Zum Addieren braucht man einen gemeinsamen Nenner: a/b+c/d=(ad+bc)/(bd), sofern b,d≠0."
+        },
+        {
+          "type": "FORMULA",
+          "heading": "Multiplizieren und dividieren",
+          "content": "Beim Multiplizieren werden Zähler und Nenner multipliziert. Durch c/d teilen heißt mit d/c multiplizieren."
+        },
+        {
+          "type": "EXAMPLE",
+          "heading": "Ein Sechstel ergänzen",
+          "content": "1/3+1/6=2/6+1/6=3/6=1/2."
+        }
+      ],
+      "summary": [
+        "Gleichnamige Brüche werden über ihre Zähler addiert.",
+        "Beim Multiplizieren Zähler mit Zähler und Nenner mit Nenner.",
+        "Division durch einen Bruch ist Multiplikation mit seinem Kehrwert."
+      ],
+      "questions": [
+        {
+          "id": "fractions_q1",
+          "prompt": "Welcher Bruch ist gleich 3/4?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "6/8",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "3/8",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "4/6",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "9/16",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Zähler und Nenner mit 2 multipliziert ergeben 6/8.",
+          "difficulty": "BEGINNER"
+        },
+        {
+          "id": "fractions_q2",
+          "prompt": "Berechne 1/3+1/6.",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "1/2",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "2/9",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "1/9",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "2/6",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "1/3=2/6; daher 2/6+1/6=3/6=1/2.",
+          "difficulty": "BEGINNER"
+        },
+        {
+          "id": "fractions_q3",
+          "prompt": "Berechne 2/3·3/5.",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "2/5",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "5/2",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "6/8",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "1/5",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Zähler und Nenner multiplizieren: 6/15; gekürzt 2/5.",
+          "difficulty": "BEGINNER"
+        },
+        {
+          "id": "fractions_q4",
+          "prompt": "Berechne 3/4÷1/2.",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "3/2",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "3/8",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "2/3",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "1/4",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Durch 1/2 teilen heißt mit 2 multiplizieren: 3/4·2=3/2.",
+          "difficulty": "BEGINNER"
+        },
+        {
+          "id": "fractions_q5",
+          "prompt": "Welche Aussage ist falsch?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "Ein Nenner darf null sein.",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "6/8 und 3/4 sind gleichwertig.",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "Ein Bruch kann größer als 1 sein.",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "0/5 ist gleich 0.",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Division durch null ist nicht definiert; ein Bruchnenner muss daher ungleich null sein.",
+          "difficulty": "BEGINNER"
+        }
+      ],
+      "xpPerCorrect": 5,
+      "completionBonus": 20,
+      "sources": [
+        {
+          "title": "Zahlen und Größen – Grundlagen und Übungen",
+          "institution": "Serlo",
+          "url": "https://de.serlo.org/mathe/1385/zahlen-und-groessen",
+          "chapter": "Bruchrechnung"
+        }
+      ]
+    },
+    {
+      "id": "percentages",
+      "worldId": "math",
+      "moduleId": "arithmetic",
+      "title": "Prozent, Verhältnis und Zins",
+      "subtitle": "Anteile vergleichen und berechnen",
+      "symbol": "%",
+      "difficulty": "BEGINNER",
+      "estimatedMinutes": 9,
+      "order": 3,
+      "learningObjectives": [
+        {
+          "id": "percentages_objective_1",
+          "text": "Prozentwert, Grundwert und Prozentsatz unterscheiden."
+        },
+        {
+          "id": "percentages_objective_2",
+          "text": "Prozentänderungen berechnen."
+        },
+        {
+          "id": "percentages_objective_3",
+          "text": "Verhältnisse auf Gesamtmengen übertragen."
+        }
+      ],
+      "introduction": "Prozent bedeutet „von hundert“. Prozentangaben machen Anteile vergleichbar, wenn der jeweilige Grundwert klar ist.",
+      "sections": [
+        {
+          "type": "DEFINITION",
+          "heading": "Drei Größen",
+          "content": "Prozentwert W ist der Anteil, Grundwert G das Ganze und p der Prozentsatz. Es gilt W=(p/100)·G."
+        },
+        {
+          "type": "FORMULA",
+          "heading": "Prozentänderung",
+          "content": "Änderung in Prozent = (neuer Wert−alter Wert)/alter Wert·100 %. Der alte Wert ist der Bezugsgrundwert."
+        },
+        {
+          "type": "EXAMPLE",
+          "heading": "20 Prozent von 80",
+          "content": "W=0,20·80=16. Der Anteil beträgt 16 Einheiten."
+        },
+        {
+          "type": "WARNING",
+          "heading": "Änderungen sind nicht symmetrisch",
+          "content": "Nach +10 % wird eine anschließende Senkung um 10 % auf den erhöhten Wert berechnet; man landet nicht beim Ausgangswert."
+        }
+      ],
+      "summary": [
+        "p Prozent entsprechen p/100.",
+        "Der Grundwert ist die Bezugsgröße.",
+        "Aufeinanderfolgende Prozentänderungen beziehen sich auf jeweils aktuelle Werte."
+      ],
+      "questions": [
+        {
+          "id": "percentages_q1",
+          "prompt": "Wie viel sind 20 % von 80?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "16",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "20",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "40",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "0,16",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "20/100·80=16.",
+          "difficulty": "BEGINNER"
+        },
+        {
+          "id": "percentages_q2",
+          "prompt": "Ein Preis steigt von 50 € auf 60 €. Wie groß ist die Erhöhung in Prozent?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "20 %",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "10 %",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "16,7 %",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "120 %",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Die Erhöhung beträgt 10 € bezogen auf 50 €: 10/50=0,2=20 %.",
+          "difficulty": "BEGINNER"
+        },
+        {
+          "id": "percentages_q3",
+          "prompt": "Ein Wert 100 steigt um 10 % und sinkt danach um 10 %. Wo landet er?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "99",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "100",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "90",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "101",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "100·1,10·0,90=99. Die zweite Änderung bezieht sich auf 110.",
+          "difficulty": "BEGINNER"
+        },
+        {
+          "id": "percentages_q4",
+          "prompt": "Ein Verhältnis ist 2:3 bei insgesamt 25 Gegenständen. Wie groß sind die beiden Teile?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "10 und 15",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "2 und 23",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "12 und 13",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "8 und 17",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Das Verhältnis hat 5 Teile; jeder Teil zählt 25/5=5, also 10 und 15.",
+          "difficulty": "BEGINNER"
+        },
+        {
+          "id": "percentages_q5",
+          "prompt": "Wie viel sind 5 % Jahreszins auf 1.000 € für ein Jahr ohne weitere Einzahlungen?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "50 €",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "5 €",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "500 €",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "1.050 € Zinsen",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "5 % von 1.000 € sind 0,05·1.000=50 € Zinsen.",
+          "difficulty": "BEGINNER"
+        }
+      ],
+      "xpPerCorrect": 5,
+      "completionBonus": 20,
+      "sources": [
+        {
+          "title": "Zahlen und Größen – Grundlagen und Übungen",
+          "institution": "Serlo",
+          "url": "https://de.serlo.org/mathe/1385/zahlen-und-groessen",
+          "chapter": "Prozentrechnung"
+        }
+      ]
+    },
+    {
+      "id": "arithmetic_powers_roots",
+      "worldId": "math",
+      "moduleId": "arithmetic",
+      "title": "Potenzen und Wurzeln",
+      "subtitle": "Wiederholte Multiplikation und Umkehrung",
+      "symbol": "aⁿ",
+      "difficulty": "BEGINNER",
+      "estimatedMinutes": 10,
+      "order": 4,
+      "learningObjectives": [
+        {
+          "id": "arithmetic_powers_roots_objective_1",
+          "text": "Potenzen als wiederholte Multiplikation deuten."
+        },
+        {
+          "id": "arithmetic_powers_roots_objective_2",
+          "text": "Null- und negative Exponenten sicher verwenden."
+        },
+        {
+          "id": "arithmetic_powers_roots_objective_3",
+          "text": "Quadratwurzeln als nichtnegative Hauptwurzeln bestimmen."
+        }
+      ],
+      "introduction": "Potenzen fassen gleiche Faktoren zusammen. Wurzeln fragen umgekehrt, welche Zahl potenziert wurde.",
+      "sections": [
+        {
+          "type": "DEFINITION",
+          "heading": "Potenzen",
+          "content": "Für eine natürliche Zahl n ist aⁿ das Produkt aus n Faktoren a. Für a≠0 gilt a⁰=1 und a⁻ⁿ=1/aⁿ."
+        },
+        {
+          "type": "FORMULA",
+          "heading": "Rechenregeln",
+          "content": "aᵐ·aⁿ=aᵐ⁺ⁿ; aᵐ/aⁿ=aᵐ⁻ⁿ (a≠0); (aᵐ)ⁿ=aᵐⁿ. Bei geradem n ist √(a²)=|a|, nicht allgemein a."
+        },
+        {
+          "type": "EXAMPLE",
+          "heading": "Beispiel",
+          "content": "2³·2²=2⁵=32. Außerdem ist 2⁻³=1/2³=1/8 und √49=7, weil die Quadratwurzel als nichtnegative Lösung definiert ist."
+        },
+        {
+          "type": "WARNING",
+          "heading": "Definitionsbereich beachten",
+          "content": "Im Bereich der reellen Zahlen ist √x nur für x≥0 definiert. Bei geraden Wurzeln bezeichnet √x die nichtnegative Hauptwurzel."
+        }
+      ],
+      "summary": [
+        "Gleiche Basen werden beim Multiplizieren addiert potenziert.",
+        "Ein negativer Exponent bedeutet den Kehrwert.",
+        "Die reelle Quadratwurzel ist nichtnegativ."
+      ],
+      "questions": [
+        {
+          "id": "arithmetic_powers_roots_q1",
+          "prompt": "Wie lässt sich 2³·2² vereinfachen?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "2⁵=32",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "2⁶=64",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "4⁵=1024",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "2¹=2",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Bei gleicher Basis werden die Exponenten addiert: 3+2=5.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "arithmetic_powers_roots_q2",
+          "prompt": "Welchen Wert hat 3⁰?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "1",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "0",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "3",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "−1",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Für jede von null verschiedene Basis gilt a⁰=1.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "arithmetic_powers_roots_q3",
+          "prompt": "Was ist 2⁻³?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "1/8",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "−8",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "−1/8",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "8",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Der negative Exponent bildet den Kehrwert: 2⁻³=1/2³=1/8.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "arithmetic_powers_roots_q4",
+          "prompt": "Was ist die reelle Hauptwurzel √49?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "7",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "−7",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "±7",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "24",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "√49 ist per Definition die nichtnegative Zahl, deren Quadrat 49 ist.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "arithmetic_powers_roots_q5",
+          "prompt": "Für welche reellen x gilt √(x²)=x?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "Für x≥0",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "Für alle reellen x",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "Nur für x=0",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Für x≤0",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Allgemein gilt √(x²)=|x|; dieser Betrag ist genau dann x, wenn x≥0.",
+          "difficulty": "INTERMEDIATE"
+        }
+      ],
+      "xpPerCorrect": 5,
+      "completionBonus": 20,
+      "sources": [
+        {
+          "title": "College Algebra 2e",
+          "institution": "OpenStax",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/index",
+          "chapter": "Exponents and Radicals"
+        }
+      ]
+    }
+  ]
+}

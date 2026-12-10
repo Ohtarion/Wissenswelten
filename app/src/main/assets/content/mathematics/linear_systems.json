@@ -1,0 +1,1229 @@
+{
+  "schemaVersion": 1,
+  "id": "linear_systems",
+  "worldId": "math",
+  "title": "Determinanten, Rang und Gleichungssysteme",
+  "description": "Flächenfaktoren, Bildräume, Kerne und Lösbarkeit",
+  "order": 11,
+  "difficulty": "ADVANCED",
+  "lessons": [
+    {
+      "id": "determinants_linear_systems",
+      "worldId": "math",
+      "moduleId": "linear_systems",
+      "title": "Die Determinante",
+      "subtitle": "Flächenskalierung, Orientierung und Kollaps",
+      "symbol": "det(A)",
+      "difficulty": "INTERMEDIATE",
+      "estimatedMinutes": 13,
+      "order": 1,
+      "learningObjectives": [
+        {
+          "id": "determinants_linear_systems_objective_1",
+          "text": "Die Determinante einer 2×2-Matrix berechnen."
+        },
+        {
+          "id": "determinants_linear_systems_objective_2",
+          "text": "Betrag und Vorzeichen geometrisch deuten."
+        },
+        {
+          "id": "determinants_linear_systems_objective_3",
+          "text": "Dimensionsverlust und Invertierbarkeit verbinden."
+        }
+      ],
+      "introduction": "Die Determinante fasst zusammen, wie eine quadratische lineare Abbildung Flächen oder Volumina verändert. Ihr Betrag misst den Skalierungsfaktor; ihr Vorzeichen zeigt, ob die Orientierung umgekehrt wurde.",
+      "sections": [
+        {
+          "type": "CONCEPT",
+          "heading": "Einheitsquadrat wird Parallelogramm",
+          "content": "Die Bilder von e₁ und e₂ spannen nach der Transformation ein Parallelogramm auf. Seine Fläche ist um den Faktor |det(A)| gegenüber der ursprünglichen Einheitsfläche verändert."
+        },
+        {
+          "type": "FORMULA",
+          "heading": "2×2-Determinante",
+          "content": "Für A=[[a,b],[c,d]] gilt det(A)=ad−bc. Die Reihenfolge ist wichtig: Der Wert ist orientiert und kann positiv, negativ oder null sein."
+        },
+        {
+          "type": "EXAMPLE",
+          "heading": "Fläche und Vorzeichen",
+          "content": "Für A=[[2,1],[1,1]] ist det(A)=2·1−1·1=1. Die Fläche bleibt gleich und die Orientierung erhalten. Bei diag(−1,1) ist det=−1: gleiche Fläche, aber Spiegelung."
+        },
+        {
+          "type": "EXPLANATION",
+          "heading": "Wenn die Determinante null ist",
+          "content": "Sind die Spalten kollinear, kollabiert das Parallelogramm zu einer Strecke oder einem Punkt. Mindestens eine unabhängige Richtung geht verloren; die Abbildung besitzt keine inverse quadratische Matrix."
+        },
+        {
+          "type": "APPLICATION",
+          "heading": "Gleichungssysteme",
+          "content": "Ist det(A)≠0, bilden die Spalten eine Basis der Zielebene und Ax=b besitzt für jedes b genau eine Lösung. Bei det(A)=0 kann es abhängig von b keine oder unendlich viele Lösungen geben."
+        }
+      ],
+      "summary": [
+        "|det(A)| ist der Flächenfaktor in 2D.",
+        "Das Vorzeichen zeigt die Orientierung.",
+        "det(A)=0 kennzeichnet Dimensionsverlust und Nichtinvertierbarkeit."
+      ],
+      "questions": [
+        {
+          "id": "determinants_linear_systems_q1",
+          "prompt": "Wie groß ist det([[2,1],[3,4]])?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "5",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "11",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "−5",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "8",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "det(A)=2·4−1·3=8−3=5.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "determinants_linear_systems_q2",
+          "prompt": "Was bedeutet det(A)≠0 für eine quadratische Matrix A?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "A ist invertierbar.",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "Alle Einträge von A sind null.",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "A hat keine Spalten.",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Jedes Ax=b ist unlösbar.",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Eine nicht verschwindende Determinante ist äquivalent zur Invertierbarkeit.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "determinants_linear_systems_q3",
+          "prompt": "Welchen Flächenfaktor erzeugt eine 2×2-Abbildung mit det(A)=−3?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "3",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "−3 als negative Fläche",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "1/3",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "0",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Der Flächenfaktor ist der Betrag der Determinante; das Minus beschreibt eine Orientierungsumkehr.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "determinants_linear_systems_q4",
+          "prompt": "Was kann bei det(A)=0 für Ax=b auftreten?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "Keine oder unendlich viele Lösungen.",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "Für jedes b genau eine Lösung.",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "Immer genau zwei Lösungen.",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Nur die triviale Lösung, unabhängig von b.",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Eine singuläre Matrix ist nicht invertierbar; die Konsistenz des Systems hängt von b ab.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "determinants_linear_systems_q5",
+          "prompt": "Wie lautet die Determinante von [[1,2],[2,4]]?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "0",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "8",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "−4",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "4",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "1·4−2·2=0; die zweite Zeile ist ein Vielfaches der ersten.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "determinants_linear_systems_new_q1",
+          "prompt": "Was ist det([[2,1],[1,1]])?",
+          "answers": [
+            {
+              "id": "determinants_linear_systems_new_q1_a1",
+              "text": "1",
+              "isCorrect": true
+            },
+            {
+              "id": "determinants_linear_systems_new_q1_a2",
+              "text": "3",
+              "isCorrect": false
+            },
+            {
+              "id": "determinants_linear_systems_new_q1_a3",
+              "text": "−1",
+              "isCorrect": false
+            },
+            {
+              "id": "determinants_linear_systems_new_q1_a4",
+              "text": "2",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "2·1−1·1=1.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "determinants_linear_systems_new_q2",
+          "prompt": "Welche Fläche entsteht aus dem Einheitsquadrat bei det(A)=−4?",
+          "answers": [
+            {
+              "id": "determinants_linear_systems_new_q2_a1",
+              "text": "Fläche 4 mit umgekehrter Orientierung",
+              "isCorrect": true
+            },
+            {
+              "id": "determinants_linear_systems_new_q2_a2",
+              "text": "Fläche −4",
+              "isCorrect": false
+            },
+            {
+              "id": "determinants_linear_systems_new_q2_a3",
+              "text": "Fläche 0",
+              "isCorrect": false
+            },
+            {
+              "id": "determinants_linear_systems_new_q2_a4",
+              "text": "Fläche 1 mit gleicher Orientierung",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Der Betrag gibt die Fläche, das Minus die Orientierungsumkehr.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "determinants_linear_systems_new_q3",
+          "prompt": "Warum ist eine Matrix mit proportionalen Spalten singulär?",
+          "answers": [
+            {
+              "id": "determinants_linear_systems_new_q3_a1",
+              "text": "Die Spalten spannen keine Fläche auf; die Determinante ist null",
+              "isCorrect": true
+            },
+            {
+              "id": "determinants_linear_systems_new_q3_a2",
+              "text": "Sie hat zu viele Zeilen",
+              "isCorrect": false
+            },
+            {
+              "id": "determinants_linear_systems_new_q3_a3",
+              "text": "Ihre Spur ist null",
+              "isCorrect": false
+            },
+            {
+              "id": "determinants_linear_systems_new_q3_a4",
+              "text": "Alle Einträge müssen dann null sein",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Proportionale Spalten sind abhängig und kollabieren die Ebene auf eine Linie.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "determinants_linear_systems_new_q4",
+          "prompt": "Was kann man bei det(A)=0 über Ax=b sagen?",
+          "answers": [
+            {
+              "id": "determinants_linear_systems_new_q4_a1",
+              "text": "Je nach b keine oder unendlich viele Lösungen",
+              "isCorrect": true
+            },
+            {
+              "id": "determinants_linear_systems_new_q4_a2",
+              "text": "Für jedes b genau eine Lösung",
+              "isCorrect": false
+            },
+            {
+              "id": "determinants_linear_systems_new_q4_a3",
+              "text": "Immer genau zwei Lösungen",
+              "isCorrect": false
+            },
+            {
+              "id": "determinants_linear_systems_new_q4_a4",
+              "text": "Es ist stets unlösbar",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Ein singuläres A kann Ziele außerhalb des Bildraums haben und bei lösbaren Fällen einen nichttrivialen Kern.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "determinants_linear_systems_new_q5",
+          "prompt": "Welche Formel berechnet det([[a,b],[c,d]])?",
+          "answers": [
+            {
+              "id": "determinants_linear_systems_new_q5_a1",
+              "text": "ad−bc",
+              "isCorrect": true
+            },
+            {
+              "id": "determinants_linear_systems_new_q5_a2",
+              "text": "ab−cd",
+              "isCorrect": false
+            },
+            {
+              "id": "determinants_linear_systems_new_q5_a3",
+              "text": "ac−bd",
+              "isCorrect": false
+            },
+            {
+              "id": "determinants_linear_systems_new_q5_a4",
+              "text": "a+b+c+d",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Die orientierte Fläche folgt aus dem Kreuzprodukt der Diagonalprodukte.",
+          "difficulty": "INTERMEDIATE"
+        }
+      ],
+      "xpPerCorrect": 5,
+      "completionBonus": 20,
+      "sources": [
+        {
+          "title": "18.06SC Linear Algebra",
+          "institution": "MIT OpenCourseWare",
+          "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/",
+          "chapter": "Determinants"
+        },
+        {
+          "title": "Essence of Linear Algebra",
+          "institution": "3Blue1Brown · Grant Sanderson",
+          "url": "https://www.3blue1brown.com/topics/linear-algebra",
+          "chapter": "Kapitel 6: The determinant"
+        }
+      ],
+      "prerequisites": [
+        "matrices_intro"
+      ],
+      "visualization": "DETERMINANT",
+      "prerequisiteReason": "Die Matrixspalten als Bildrichtungen zu verstehen, macht ihren Flächenfaktor geometrisch sichtbar."
+    },
+    {
+      "id": "inverse_matrices",
+      "worldId": "math",
+      "moduleId": "linear_systems",
+      "title": "Inverse Matrizen",
+      "subtitle": "Eine Transformation rückgängig machen",
+      "symbol": "A⁻¹A=I",
+      "difficulty": "INTERMEDIATE",
+      "estimatedMinutes": 12,
+      "order": 2,
+      "learningObjectives": [
+        {
+          "id": "inverse_matrices_objective_1",
+          "text": "Eine inverse Abbildung als Rückweg interpretieren."
+        },
+        {
+          "id": "inverse_matrices_objective_2",
+          "text": "Invertierbarkeit mit einer von null verschiedenen Determinante verbinden."
+        },
+        {
+          "id": "inverse_matrices_objective_3",
+          "text": "Erkennen, warum Dimensionsverlust nicht rückgängig zu machen ist."
+        }
+      ],
+      "introduction": "Eine inverse Matrix beantwortet die Frage: Welcher Eingabevektor führte zu diesem Ergebnis? Eine Rückrechnung ist eindeutig möglich, wenn die ursprüngliche Abbildung keine verschiedenen Richtungen zusammenfallen lässt.",
+      "sections": [
+        {
+          "type": "CONCEPT",
+          "heading": "Rückwärts durch die Abbildung",
+          "content": "A bildet v auf Av ab. Eine inverse Matrix A⁻¹ macht diesen Schritt rückgängig: A⁻¹(Av)=v und AA⁻¹=I. Die Einheitsmatrix I lässt jeden Vektor unverändert."
+        },
+        {
+          "type": "DEFINITION",
+          "heading": "Wann ist die Umkehrung eindeutig?",
+          "content": "Eine quadratische lineare Abbildung ist invertierbar, wenn jeder Zielvektor genau ein Urbild hat. Geometrisch muss sie alle Dimensionen erhalten. Haben zwei verschiedene Eingaben dasselbe Bild, kann die Ausgabe allein nicht verraten, welche Eingabe gemeint war."
+        },
+        {
+          "type": "FORMULA",
+          "heading": "Determinantenkriterium",
+          "content": "Für eine quadratische Matrix gilt: det(A)≠0 genau dann, wenn A invertierbar ist. Die Determinante null bedeutet Flächen- oder Volumenkollaps; dadurch ist die Abbildung nicht umkehrbar."
+        },
+        {
+          "type": "EXAMPLE",
+          "heading": "Eine inverse 2×2-Matrix prüfen",
+          "content": "Für A=[[2,1],[1,1]] ist A⁻¹=[[1,−1],[−1,2]]. Das Produkt AA⁻¹=[[1,0],[0,1]]=I. Damit kann man etwa Ax=b durch x=A⁻¹b lösen."
+        },
+        {
+          "type": "WARNING",
+          "heading": "Nichtquadratische Abbildungen",
+          "content": "Für nichtquadratische Matrizen passt meist keine zweiseitige inverse Matrix gleicher Art. Es kann trotzdem eine einseitige Inverse oder eine Lösung bestimmter Gleichungen geben; das muss separat untersucht werden."
+        }
+      ],
+      "summary": [
+        "Die inverse Matrix macht eine Abbildung rückgängig.",
+        "Für quadratische Matrizen sind det(A)≠0 und Invertierbarkeit gleichbedeutend.",
+        "Bei Dimensionsverlust gehen Informationen verloren."
+      ],
+      "questions": [
+        {
+          "id": "inverse_matrices_q1",
+          "prompt": "Was bedeutet A⁻¹A=I geometrisch?",
+          "answers": [
+            {
+              "id": "inverse_matrices_q1_a1",
+              "text": "Erst A, dann A⁻¹ ergibt den ursprünglichen Vektor",
+              "isCorrect": true
+            },
+            {
+              "id": "inverse_matrices_q1_a2",
+              "text": "A macht jeden Vektor zu null",
+              "isCorrect": false
+            },
+            {
+              "id": "inverse_matrices_q1_a3",
+              "text": "A⁻¹ ist eine zweite Kopie von A",
+              "isCorrect": false
+            },
+            {
+              "id": "inverse_matrices_q1_a4",
+              "text": "Die Fläche wird verdoppelt",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Die Identitätsabbildung lässt jeden Vektor unverändert.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "inverse_matrices_q2",
+          "prompt": "Was folgt für eine quadratische Matrix mit det(A)=0?",
+          "answers": [
+            {
+              "id": "inverse_matrices_q2_a1",
+              "text": "Sie ist nicht invertierbar",
+              "isCorrect": true
+            },
+            {
+              "id": "inverse_matrices_q2_a2",
+              "text": "Sie ist eine Drehung",
+              "isCorrect": false
+            },
+            {
+              "id": "inverse_matrices_q2_a3",
+              "text": "Sie besitzt immer eine eindeutige Lösung für jedes b",
+              "isCorrect": false
+            },
+            {
+              "id": "inverse_matrices_q2_a4",
+              "text": "Sie hat ausschließlich positive Einträge",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Null-Determinante bedeutet Dimensionsverlust und daher keine eindeutige Umkehrung.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "inverse_matrices_q3",
+          "prompt": "Welche Matrix ist die Inverse von [[2,1],[1,1]]?",
+          "answers": [
+            {
+              "id": "inverse_matrices_q3_a1",
+              "text": "[[1,−1],[−1,2]]",
+              "isCorrect": true
+            },
+            {
+              "id": "inverse_matrices_q3_a2",
+              "text": "[[1,1],[1,2]]",
+              "isCorrect": false
+            },
+            {
+              "id": "inverse_matrices_q3_a3",
+              "text": "[[2,−1],[−1,1]]",
+              "isCorrect": false
+            },
+            {
+              "id": "inverse_matrices_q3_a4",
+              "text": "[[0,1],[1,0]]",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Multiplikation ergibt [[1,0],[0,1]].",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "inverse_matrices_q4",
+          "prompt": "Warum kann man eine zusammengefallene Richtung nicht eindeutig rekonstruieren?",
+          "answers": [
+            {
+              "id": "inverse_matrices_q4_a1",
+              "text": "Mehrere Eingaben können dasselbe Bild haben",
+              "isCorrect": true
+            },
+            {
+              "id": "inverse_matrices_q4_a2",
+              "text": "Die Ausgabe ist immer zu groß",
+              "isCorrect": false
+            },
+            {
+              "id": "inverse_matrices_q4_a3",
+              "text": "Determinanten haben keine Vorzeichen",
+              "isCorrect": false
+            },
+            {
+              "id": "inverse_matrices_q4_a4",
+              "text": "Die Matrix besitzt zu viele Spalten",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Bei einer nicht injektiven Abbildung ist die Information über die ursprüngliche Eingabe verloren.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "inverse_matrices_q5",
+          "prompt": "Wann darf x=A⁻¹b zur Lösung von Ax=b verwendet werden?",
+          "answers": [
+            {
+              "id": "inverse_matrices_q5_a1",
+              "text": "Wenn A quadratisch und invertierbar ist",
+              "isCorrect": true
+            },
+            {
+              "id": "inverse_matrices_q5_a2",
+              "text": "Für jede beliebige Matrix",
+              "isCorrect": false
+            },
+            {
+              "id": "inverse_matrices_q5_a3",
+              "text": "Nur wenn b der Nullvektor ist",
+              "isCorrect": false
+            },
+            {
+              "id": "inverse_matrices_q5_a4",
+              "text": "Nur wenn det(A)=0",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Die inverse Matrix muss existieren.",
+          "difficulty": "INTERMEDIATE"
+        }
+      ],
+      "xpPerCorrect": 5,
+      "completionBonus": 20,
+      "sources": [
+        {
+          "title": "Essence of Linear Algebra",
+          "institution": "3Blue1Brown · Grant Sanderson",
+          "url": "https://www.3blue1brown.com/topics/linear-algebra",
+          "chapter": "Kapitel 7: Inverse matrices, column space, and null space"
+        }
+      ],
+      "prerequisites": [
+        "determinants_linear_systems"
+      ],
+      "prerequisiteReason": "Die Determinante zeigt, ob die Abbildung Fläche kollabiert und ein eindeutiger Rückweg möglich ist."
+    },
+    {
+      "id": "column_space_kernel",
+      "worldId": "math",
+      "moduleId": "linear_systems",
+      "title": "Spaltenraum, Kern und Rang",
+      "subtitle": "Erreichbare Ausgaben und unsichtbare Eingaben",
+      "symbol": "Bild(A), Kern(A)",
+      "difficulty": "INTERMEDIATE",
+      "estimatedMinutes": 14,
+      "order": 3,
+      "learningObjectives": [
+        {
+          "id": "column_space_kernel_objective_1",
+          "text": "Spaltenraum und Kern einer Matrix unterscheiden."
+        },
+        {
+          "id": "column_space_kernel_objective_2",
+          "text": "Den Rang als Dimension des Bildraums deuten."
+        },
+        {
+          "id": "column_space_kernel_objective_3",
+          "text": "Lösbarkeit und Mehrdeutigkeit von Ax=b einordnen."
+        }
+      ],
+      "introduction": "Bei Ax=b stellen sich zwei verschiedene Fragen: Kann A das Ziel b überhaupt erreichen, und welche Eingaben liefern das Nullergebnis? Spaltenraum und Kern beantworten diese Fragen aus der Geometrie der Abbildung.",
+      "sections": [
+        {
+          "type": "DEFINITION",
+          "heading": "Spaltenraum (column space)",
+          "content": "Der Spaltenraum Col(A) ist der Spann aller Spalten von A. Jede Ausgabe Ax ist eine Linearkombination der Matrixspalten. Deshalb ist Ax=b genau dann lösbar, wenn b im Spaltenraum liegt."
+        },
+        {
+          "type": "DEFINITION",
+          "heading": "Kern oder Nullraum (kernel / null space)",
+          "content": "Der Kern Null(A) enthält alle x mit Ax=0. Er besteht aus Eingaben, die durch A vollständig ausgelöscht werden. Ist x₀ eine Lösung von Ax=b, dann sind alle Lösungen x₀+z mit z im Kern ebenfalls Lösungen."
+        },
+        {
+          "type": "CONCEPT",
+          "heading": "Rang als Zahl erreichbarer Richtungen",
+          "content": "Der Rang ist die Dimension des Spaltenraums. Er zählt unabhängige Ausgaberichtungen. Für eine lineare Abbildung ℝⁿ→ℝᵐ gilt Rang(A)+dim(Kern(A))=n: Eingabedimensionen werden entweder sichtbar oder im Kern verloren."
+        },
+        {
+          "type": "EXAMPLE",
+          "heading": "Eine Matrix mit Rang eins",
+          "content": "Für A=[[1,2],[2,4]] sind die Spalten Vielfache voneinander. Der Spaltenraum ist die Gerade span((1,2)); der Kern ist die Gerade span((−2,1)), denn A(−2,1)=(0,0). Der Rang ist 1."
+        },
+        {
+          "type": "APPLICATION",
+          "heading": "Ein oder viele Lösungen",
+          "content": "Liegt b außerhalb des Spaltenraums, gibt es keine Lösung. Liegt b darin und der Kern enthält nur den Nullvektor, ist die Lösung eindeutig. Ein nichttrivialer Kern erzeugt bei jeder lösbaren Gleichung unendlich viele Lösungen."
+        }
+      ],
+      "summary": [
+        "Der Spaltenraum enthält alle erreichbaren Ausgaben.",
+        "Der Kern enthält alle Eingaben, die auf null abgebildet werden.",
+        "Rang plus Kerndimension entspricht der Eingabedimension."
+      ],
+      "questions": [
+        {
+          "id": "column_space_kernel_q1",
+          "prompt": "Wann ist Ax=b lösbar?",
+          "answers": [
+            {
+              "id": "column_space_kernel_q1_a1",
+              "text": "Wenn b im Spaltenraum von A liegt",
+              "isCorrect": true
+            },
+            {
+              "id": "column_space_kernel_q1_a2",
+              "text": "Wenn b im Kern von A liegt",
+              "isCorrect": false
+            },
+            {
+              "id": "column_space_kernel_q1_a3",
+              "text": "Nur wenn A quadratisch ist",
+              "isCorrect": false
+            },
+            {
+              "id": "column_space_kernel_q1_a4",
+              "text": "Nur wenn det(A)=1",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Ax bildet Linearkombinationen der Spalten; genau diese bilden den Spaltenraum.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "column_space_kernel_q2",
+          "prompt": "Was enthält der Kern von A?",
+          "answers": [
+            {
+              "id": "column_space_kernel_q2_a1",
+              "text": "Alle x mit Ax=0",
+              "isCorrect": true
+            },
+            {
+              "id": "column_space_kernel_q2_a2",
+              "text": "Alle b, die erreichbar sind",
+              "isCorrect": false
+            },
+            {
+              "id": "column_space_kernel_q2_a3",
+              "text": "Alle Spalten von A",
+              "isCorrect": false
+            },
+            {
+              "id": "column_space_kernel_q2_a4",
+              "text": "Nur die Basisvektoren",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Kern und Nullraum bezeichnen dieselbe Menge.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "column_space_kernel_q3",
+          "prompt": "Für A=[[1,2],[2,4]]: Welcher Vektor liegt im Kern?",
+          "answers": [
+            {
+              "id": "column_space_kernel_q3_a1",
+              "text": "(−2,1)",
+              "isCorrect": true
+            },
+            {
+              "id": "column_space_kernel_q3_a2",
+              "text": "(1,1)",
+              "isCorrect": false
+            },
+            {
+              "id": "column_space_kernel_q3_a3",
+              "text": "(2,1)",
+              "isCorrect": false
+            },
+            {
+              "id": "column_space_kernel_q3_a4",
+              "text": "(0,1)",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "A(−2,1)=((-2)+2,−4+4)=(0,0).",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "column_space_kernel_q4",
+          "prompt": "Was sagt Rang(A)=1 über die Ausgaben aus?",
+          "answers": [
+            {
+              "id": "column_space_kernel_q4_a1",
+              "text": "Der Spaltenraum ist eindimensional",
+              "isCorrect": true
+            },
+            {
+              "id": "column_space_kernel_q4_a2",
+              "text": "Jeder Zielvektor ist erreichbar",
+              "isCorrect": false
+            },
+            {
+              "id": "column_space_kernel_q4_a3",
+              "text": "Der Kern ist zwingend nur {0}",
+              "isCorrect": false
+            },
+            {
+              "id": "column_space_kernel_q4_a4",
+              "text": "A ist zwingend invertierbar",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Der Rang ist die Dimension des Spaltenraums.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "column_space_kernel_q5",
+          "prompt": "Wenn x₀ eine Lösung ist und z im Kern liegt, was gilt für x₀+z?",
+          "answers": [
+            {
+              "id": "column_space_kernel_q5_a1",
+              "text": "A(x₀+z)=b bleibt eine Lösung",
+              "isCorrect": true
+            },
+            {
+              "id": "column_space_kernel_q5_a2",
+              "text": "Es ist stets keine Lösung",
+              "isCorrect": false
+            },
+            {
+              "id": "column_space_kernel_q5_a3",
+              "text": "Es ist nur dann Lösung, wenn z=x₀",
+              "isCorrect": false
+            },
+            {
+              "id": "column_space_kernel_q5_a4",
+              "text": "Die Ausgabe verdoppelt sich",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "A(x₀+z)=Ax₀+Az=b+0=b.",
+          "difficulty": "INTERMEDIATE"
+        }
+      ],
+      "xpPerCorrect": 5,
+      "completionBonus": 20,
+      "sources": [
+        {
+          "title": "Essence of Linear Algebra",
+          "institution": "3Blue1Brown · Grant Sanderson",
+          "url": "https://www.3blue1brown.com/topics/linear-algebra",
+          "chapter": "Kapitel 7: Inverse matrices, column space, and null space"
+        }
+      ],
+      "prerequisites": [
+        "inverse_matrices"
+      ],
+      "prerequisiteReason": "Invertierbarkeit klärt eindeutige Rückwege; Rang und Kern beschreiben auch nichtinvertierbare Fälle."
+    },
+    {
+      "id": "nonsquare_matrices",
+      "worldId": "math",
+      "moduleId": "linear_systems",
+      "title": "Nichtquadratische Matrizen",
+      "subtitle": "Abbildungen zwischen Räumen verschiedener Dimension",
+      "symbol": "A:ℝⁿ→ℝᵐ",
+      "difficulty": "INTERMEDIATE",
+      "estimatedMinutes": 12,
+      "order": 4,
+      "learningObjectives": [
+        {
+          "id": "nonsquare_matrices_objective_1",
+          "text": "Zeilen und Spalten als Ziel- und Eingabedimension lesen."
+        },
+        {
+          "id": "nonsquare_matrices_objective_2",
+          "text": "Rechteckige Matrizen als Transformationen deuten."
+        },
+        {
+          "id": "nonsquare_matrices_objective_3",
+          "text": "Rang, Kern und Bild bei Dimensionswechseln einordnen."
+        }
+      ],
+      "introduction": "Eine Matrix muss nicht quadratisch sein. Ihre Spaltenzahl legt fest, wie viele Eingabekoordinaten es gibt; ihre Zeilenzahl, wie viele Ausgabekoordinaten entstehen. So werden Transformationen zwischen verschieden großen Räumen möglich.",
+      "sections": [
+        {
+          "type": "DEFINITION",
+          "heading": "Die Matrixgröße verrät die Richtung",
+          "content": "Eine m×n-Matrix multipliziert einen Vektor aus ℝⁿ und liefert einen Vektor in ℝᵐ. Spalten codieren Eingabebasisrichtungen; Zeilen liefern die Ausgabekomponenten. Die Abbildung hat also die Form A:ℝⁿ→ℝᵐ."
+        },
+        {
+          "type": "EXAMPLE",
+          "heading": "Eine Ebene eingebettet in den Raum",
+          "content": "A=[[1,0],[0,1],[1,1]] bildet (s,t) auf (s,t,s+t) ab. Die Ausgaben liegen in ℝ³, erfüllen aber z=x+y; das Bild ist eine Ebene im Raum. Die Matrix ist 3×2 und hat Rang 2."
+        },
+        {
+          "type": "EXAMPLE",
+          "heading": "Vom Raum auf eine Ebene",
+          "content": "B=[[1,0,1],[0,1,1]] bildet ℝ³ auf ℝ² ab. Für x=(a,b,c) ist Bx=(a+c,b+c). Der Vektor (−1,−1,1) liegt im Kern: Er verändert die Eingabe, ohne die Ausgabe zu verändern."
+        },
+        {
+          "type": "CONCEPT",
+          "heading": "Dimension begrenzt den Rang",
+          "content": "Der Rang kann nie größer als die kleinere Zahl aus m und n sein. Bei n>m muss es einen nichttrivialen Kern geben; bei m>n können nicht alle Zielrichtungen erreichbar sein. Rechteckige Matrizen machen diese Unterschiede sichtbar."
+        },
+        {
+          "type": "APPLICATION",
+          "heading": "Daten und Messungen",
+          "content": "In Messsystemen werden mehrere unbekannte Größen auf eine kleinere Zahl von Messwerten abgebildet. In Grafik kann eine 2D-Fläche in 3D eingebettet werden. Der Rang beschreibt, wie viele unabhängige Informationen die Abbildung tatsächlich transportiert."
+        }
+      ],
+      "summary": [
+        "m×n bildet ℝⁿ nach ℝᵐ ab.",
+        "Nichtquadratische Matrizen können Ebenen einbetten oder Dimensionen reduzieren.",
+        "Rang und Kern erklären, welche Information erreichbar oder verloren ist."
+      ],
+      "questions": [
+        {
+          "id": "nonsquare_matrices_q1",
+          "prompt": "Wohin bildet eine 3×2-Matrix einen Vektor?",
+          "answers": [
+            {
+              "id": "nonsquare_matrices_q1_a1",
+              "text": "Von ℝ² nach ℝ³",
+              "isCorrect": true
+            },
+            {
+              "id": "nonsquare_matrices_q1_a2",
+              "text": "Von ℝ³ nach ℝ²",
+              "isCorrect": false
+            },
+            {
+              "id": "nonsquare_matrices_q1_a3",
+              "text": "Von ℝ² nach ℝ²",
+              "isCorrect": false
+            },
+            {
+              "id": "nonsquare_matrices_q1_a4",
+              "text": "Von ℝ³ nach ℝ³",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Zwei Spalten bedeuten zwei Eingabekoordinaten, drei Zeilen drei Ausgabekoordinaten.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "nonsquare_matrices_q2",
+          "prompt": "Welche Bedingung erfüllen alle Ausgaben von (s,t)↦(s,t,s+t)?",
+          "answers": [
+            {
+              "id": "nonsquare_matrices_q2_a1",
+              "text": "z=x+y",
+              "isCorrect": true
+            },
+            {
+              "id": "nonsquare_matrices_q2_a2",
+              "text": "x=y=z",
+              "isCorrect": false
+            },
+            {
+              "id": "nonsquare_matrices_q2_a3",
+              "text": "x+y+z=0",
+              "isCorrect": false
+            },
+            {
+              "id": "nonsquare_matrices_q2_a4",
+              "text": "z=0",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Die dritte Komponente ist die Summe der ersten beiden.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "nonsquare_matrices_q3",
+          "prompt": "Was sagt Rang(A)≤min(m,n)?",
+          "answers": [
+            {
+              "id": "nonsquare_matrices_q3_a1",
+              "text": "Die Bilddimension kann keine Eingabe- oder Zieldimension überschreiten",
+              "isCorrect": true
+            },
+            {
+              "id": "nonsquare_matrices_q3_a2",
+              "text": "Der Rang ist immer m+n",
+              "isCorrect": false
+            },
+            {
+              "id": "nonsquare_matrices_q3_a3",
+              "text": "Nichtquadratische Matrizen haben Rang null",
+              "isCorrect": false
+            },
+            {
+              "id": "nonsquare_matrices_q3_a4",
+              "text": "Der Rang zählt die Einträge",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Die Zahl unabhängiger Spalten und Zeilen ist auf beide Dimensionen beschränkt.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "nonsquare_matrices_q4",
+          "prompt": "Warum hat jede Abbildung ℝ³→ℝ² einen nichttrivialen Kern?",
+          "answers": [
+            {
+              "id": "nonsquare_matrices_q4_a1",
+              "text": "Drei Eingabedimensionen müssen auf höchstens zwei unabhängige Ausgaberichtungen abgebildet werden",
+              "isCorrect": true
+            },
+            {
+              "id": "nonsquare_matrices_q4_a2",
+              "text": "Weil ℝ² keine Vektoren enthält",
+              "isCorrect": false
+            },
+            {
+              "id": "nonsquare_matrices_q4_a3",
+              "text": "Weil jede Matrix drei Nullzeilen hat",
+              "isCorrect": false
+            },
+            {
+              "id": "nonsquare_matrices_q4_a4",
+              "text": "Weil der Rang stets null ist",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Nach Rang-Nullität bleibt mindestens eine Kerndimension.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "nonsquare_matrices_q5",
+          "prompt": "Welche Matrixgröße passt zu T:ℝ⁴→ℝ²?",
+          "answers": [
+            {
+              "id": "nonsquare_matrices_q5_a1",
+              "text": "2×4",
+              "isCorrect": true
+            },
+            {
+              "id": "nonsquare_matrices_q5_a2",
+              "text": "4×2",
+              "isCorrect": false
+            },
+            {
+              "id": "nonsquare_matrices_q5_a3",
+              "text": "2×2",
+              "isCorrect": false
+            },
+            {
+              "id": "nonsquare_matrices_q5_a4",
+              "text": "4×4",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Vier Eingabekoordinaten entsprechen vier Spalten, zwei Ausgabekoordinaten zwei Zeilen.",
+          "difficulty": "INTERMEDIATE"
+        }
+      ],
+      "xpPerCorrect": 5,
+      "completionBonus": 20,
+      "sources": [
+        {
+          "title": "Essence of Linear Algebra",
+          "institution": "3Blue1Brown · Grant Sanderson",
+          "url": "https://www.3blue1brown.com/topics/linear-algebra",
+          "chapter": "Kapitel 8: Nonsquare matrices as transformations between dimensions"
+        }
+      ],
+      "prerequisites": [
+        "column_space_kernel"
+      ],
+      "prerequisiteReason": "Bild und Kern beschreiben, welche Ziele erreichbar sind und welche Eingabedimensionen verloren gehen."
+    },
+    {
+      "id": "cramers_rule",
+      "worldId": "math",
+      "moduleId": "linear_systems",
+      "title": "Cramersche Regel geometrisch",
+      "subtitle": "Determinanten als Koordinatenquotienten",
+      "symbol": "xᵢ=det(Aᵢ)/det(A)",
+      "difficulty": "INTERMEDIATE",
+      "estimatedMinutes": 14,
+      "order": 5,
+      "learningObjectives": [
+        {
+          "id": "cramers_rule_objective_1",
+          "text": "Ein lineares Gleichungssystem als Spaltenkombination schreiben."
+        },
+        {
+          "id": "cramers_rule_objective_2",
+          "text": "Die Cramersche Regel für ein 2×2-System anwenden."
+        },
+        {
+          "id": "cramers_rule_objective_3",
+          "text": "Ihre theoretische Bedeutung von numerischer Effizienz unterscheiden."
+        }
+      ],
+      "introduction": "Ein lineares Gleichungssystem Ax=b fragt, mit welchen Koeffizienten die Spalten von A kombiniert werden müssen, um b zu erhalten. Determinanten können diese Koeffizienten als Flächenverhältnisse ausdrücken.",
+      "sections": [
+        {
+          "type": "CONCEPT",
+          "heading": "Zielvektor aus Spalten bauen",
+          "content": "Für Ax=b sind die Unbekannten x₁,x₂,… genau die Skalare vor den Spalten von A. Im zweidimensionalen Fall legen zwei Spalten ein Parallelogramm fest; der Zielvektor bestimmt darin seine Koordinaten."
+        },
+        {
+          "type": "FORMULA",
+          "heading": "Cramersche Regel",
+          "content": "Ist A quadratisch und det(A)≠0, erhält man xᵢ=det(Aᵢ)/det(A). Aᵢ entsteht, indem die i-te Spalte von A durch b ersetzt wird. Der Quotient vergleicht die orientierte Ziel-Fläche mit der ursprünglichen Flächenskala."
+        },
+        {
+          "type": "EXAMPLE",
+          "heading": "Zwei Unbekannte aus Flächenquotienten",
+          "content": "Löse 2x+y=5 und x+y=3. det(A)=det([[2,1],[1,1]])=1. Für x ist det([[5,1],[3,1]])=2, für y ist det([[2,5],[1,3]])=1. Somit x=2 und y=1."
+        },
+        {
+          "type": "WARNING",
+          "heading": "Nur bei eindeutiger Lösung",
+          "content": "Bei det(A)=0 ist die Regel nicht anwendbar, weil der Nenner null wäre und die Spalten keine eindeutige Basis bilden. Das System kann dann unlösbar oder mehrdeutig sein."
+        },
+        {
+          "type": "APPLICATION",
+          "heading": "Theorie statt Tempo",
+          "content": "Für große numerische Systeme sind Gauß-Elimination und geeignete Faktorisierungen üblicherweise effizienter und stabiler. Die Cramersche Regel ist hier wertvoll, weil sie die Verbindung zwischen Determinanten und Lösungen sichtbar macht."
+        }
+      ],
+      "summary": [
+        "Cramersche Regel drückt Lösungskomponenten als Determinantenquotienten aus.",
+        "Sie setzt eine quadratische Matrix mit det(A)≠0 voraus.",
+        "Ihr konzeptioneller Wert ist größer als ihre praktische Recheneffizienz bei großen Systemen."
+      ],
+      "questions": [
+        {
+          "id": "cramers_rule_q1",
+          "prompt": "Welche Bedingung braucht die Cramersche Regel?",
+          "answers": [
+            {
+              "id": "cramers_rule_q1_a1",
+              "text": "A ist quadratisch und det(A)≠0",
+              "isCorrect": true
+            },
+            {
+              "id": "cramers_rule_q1_a2",
+              "text": "A muss rechteckig sein",
+              "isCorrect": false
+            },
+            {
+              "id": "cramers_rule_q1_a3",
+              "text": "b muss der Nullvektor sein",
+              "isCorrect": false
+            },
+            {
+              "id": "cramers_rule_q1_a4",
+              "text": "Alle Einträge von A müssen positiv sein",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Nur dann existiert der gemeinsame Nenner und die Lösung ist eindeutig.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "cramers_rule_q2",
+          "prompt": "Was wird in Aᵢ ersetzt?",
+          "answers": [
+            {
+              "id": "cramers_rule_q2_a1",
+              "text": "Die i-te Spalte von A durch den Zielvektor b",
+              "isCorrect": true
+            },
+            {
+              "id": "cramers_rule_q2_a2",
+              "text": "Die i-te Zeile durch null",
+              "isCorrect": false
+            },
+            {
+              "id": "cramers_rule_q2_a3",
+              "text": "Die gesamte Matrix durch A⁻¹",
+              "isCorrect": false
+            },
+            {
+              "id": "cramers_rule_q2_a4",
+              "text": "Der Nenner durch eine Zeile von b",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "So misst die neue Determinante den Anteil der i-ten Richtung am Ziel.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "cramers_rule_q3",
+          "prompt": "Für 2x+y=5 und x+y=3: Welche Lösung ergibt sich?",
+          "answers": [
+            {
+              "id": "cramers_rule_q3_a1",
+              "text": "x=2, y=1",
+              "isCorrect": true
+            },
+            {
+              "id": "cramers_rule_q3_a2",
+              "text": "x=1, y=2",
+              "isCorrect": false
+            },
+            {
+              "id": "cramers_rule_q3_a3",
+              "text": "x=3, y=2",
+              "isCorrect": false
+            },
+            {
+              "id": "cramers_rule_q3_a4",
+              "text": "x=2, y=3",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Die zweite Gleichung liefert y=3−x; eingesetzt folgt x=2, y=1.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "cramers_rule_q4",
+          "prompt": "Was bedeutet der Determinantenquotient geometrisch?",
+          "answers": [
+            {
+              "id": "cramers_rule_q4_a1",
+              "text": "Ein Verhältnis orientierter Flächen beziehungsweise Volumina",
+              "isCorrect": true
+            },
+            {
+              "id": "cramers_rule_q4_a2",
+              "text": "Ein Winkel in Grad",
+              "isCorrect": false
+            },
+            {
+              "id": "cramers_rule_q4_a3",
+              "text": "Die Summe der Spaltenlängen",
+              "isCorrect": false
+            },
+            {
+              "id": "cramers_rule_q4_a4",
+              "text": "Die Anzahl der Lösungen",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Der Quotient vergleicht die durch b ersetzte Spalte mit der ursprünglichen Gesamtfläche.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "cramers_rule_q5",
+          "prompt": "Warum ist die Cramersche Regel selten die schnellste Methode für große Systeme?",
+          "answers": [
+            {
+              "id": "cramers_rule_q5_a1",
+              "text": "Sie erfordert viele Determinantenberechnungen",
+              "isCorrect": true
+            },
+            {
+              "id": "cramers_rule_q5_a2",
+              "text": "Sie funktioniert nur mit Brüchen",
+              "isCorrect": false
+            },
+            {
+              "id": "cramers_rule_q5_a3",
+              "text": "Sie kann nur 2×2-Matrizen behandeln",
+              "isCorrect": false
+            },
+            {
+              "id": "cramers_rule_q5_a4",
+              "text": "Sie verändert die Dimension",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Gauß-Elimination und Faktorisierungen skalieren für numerische Aufgaben meist besser.",
+          "difficulty": "INTERMEDIATE"
+        }
+      ],
+      "xpPerCorrect": 5,
+      "completionBonus": 20,
+      "sources": [
+        {
+          "title": "Essence of Linear Algebra",
+          "institution": "3Blue1Brown · Grant Sanderson",
+          "url": "https://www.3blue1brown.com/topics/linear-algebra",
+          "chapter": "Kapitel 12: Cramer's rule explained geometrically"
+        }
+      ],
+      "prerequisites": [
+        "determinants_linear_systems",
+        "column_space_kernel"
+      ],
+      "prerequisiteReason": "Die Determinante und die Lösbarkeit von Ax=b sind die Grundlage der Flächenquotienten."
+    }
+  ]
+}

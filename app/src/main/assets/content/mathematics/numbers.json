@@ -1,0 +1,1206 @@
+{
+  "schemaVersion": 1,
+  "id": "numbers",
+  "worldId": "math",
+  "title": "Zahlen und Zahlensysteme",
+  "description": "Zahlenmengen, Zahlengerade und komplexe Zahlen",
+  "order": 1,
+  "difficulty": "BEGINNER",
+  "lessons": [
+    {
+      "id": "math_n",
+      "worldId": "math",
+      "moduleId": "numbers",
+      "title": "Natürliche Zahlen",
+      "subtitle": "Zählen, ordnen und strukturieren",
+      "symbol": "ℕ",
+      "difficulty": "BEGINNER",
+      "estimatedMinutes": 8,
+      "order": 1,
+      "learningObjectives": [
+        {
+          "id": "math_n_objective_1",
+          "text": "Natürliche Zahlen als Zählzahlen erkennen."
+        },
+        {
+          "id": "math_n_objective_2",
+          "text": "Nachfolger und Vorgänger beschreiben."
+        },
+        {
+          "id": "math_n_objective_3",
+          "text": "Die Konvention zum Einschluss der Null unterscheiden."
+        }
+      ],
+      "introduction": "Mit natürlichen Zahlen zählen wir Dinge und ordnen Reihenfolgen. Sie bilden den Einstieg in das Rechnen.",
+      "sections": [
+        {
+          "type": "CONCEPT",
+          "heading": "Zählen und Ordnen",
+          "content": "Die natürlichen Zahlen 1, 2, 3, … entstehen beim Zählen. Sie werden mit ℕ bezeichnet."
+        },
+        {
+          "type": "DEFINITION",
+          "heading": "Zwei gebräuchliche Konventionen",
+          "content": "Manche Bücher definieren ℕ={1,2,…}, andere ℕ₀={0,1,2,…}. Deshalb muss eine Aufgabe ihre Konvention nennen."
+        },
+        {
+          "type": "EXAMPLE",
+          "heading": "Vorgänger und Nachfolger",
+          "content": "Auf 17 folgt 18; der Vorgänger ist 16."
+        }
+      ],
+      "summary": [
+        "Natürliche Zahlen entstehen beim Zählen.",
+        "Ob 0 dazugehört, hängt von der Definition ab."
+      ],
+      "questions": [
+        {
+          "id": "math_n_q1",
+          "prompt": "Welche Zahl ist unter beiden üblichen Konventionen für ℕ sicher natürlich?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "8",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "0",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "−3",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "2/5",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "8 gehört sowohl zu {1,2,…} als auch zu {0,1,2,…}.",
+          "difficulty": "BEGINNER"
+        },
+        {
+          "id": "math_n_q2",
+          "prompt": "Eine Kiste ist leer. Welche Zahl beschreibt ihre Anzahl an Gegenständen?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "0",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "−1",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "1/2",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Die Anzahl ist nicht darstellbar",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Eine leere Menge enthält null Gegenstände.",
+          "difficulty": "BEGINNER"
+        },
+        {
+          "id": "math_n_q3",
+          "prompt": "Was ist der Nachfolger von 49?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "50",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "48",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "49,1",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "−50",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Der Nachfolger entsteht durch Addition von 1: 49+1=50.",
+          "difficulty": "BEGINNER"
+        },
+        {
+          "id": "math_n_q4",
+          "prompt": "Welche Aussage über ℕ ist korrekt?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "Ob 0 dazugehört, hängt von der Definition ab.",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "0 gehört in jeder Definition zu ℕ.",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "Negative Zahlen gehören zu ℕ.",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Jeder Bruch ist natürlich.",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Beide Konventionen sind verbreitet; ℕ₀ bezeichnet häufig die Menge mit Null.",
+          "difficulty": "BEGINNER"
+        },
+        {
+          "id": "math_n_q5",
+          "prompt": "Welche Angabe ist sinnvoll eine natürliche Anzahl?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "12 Äpfel",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "−4 °C",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "1,7 Meter",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "3/4 Liter",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Eine Stückzahl ist eine abzählbare Anzahl.",
+          "difficulty": "BEGINNER"
+        }
+      ],
+      "xpPerCorrect": 5,
+      "completionBonus": 20,
+      "sources": [
+        {
+          "title": "Zahlen und Größen – Grundlagen und Übungen",
+          "institution": "Serlo",
+          "url": "https://de.serlo.org/mathe/1385/zahlen-und-groessen",
+          "chapter": "Natürliche Zahlen"
+        }
+      ]
+    },
+    {
+      "id": "math_z",
+      "worldId": "math",
+      "moduleId": "numbers",
+      "title": "Ganze Zahlen",
+      "subtitle": "Negative Zahlen und Zahlengerade",
+      "symbol": "ℤ",
+      "difficulty": "BEGINNER",
+      "estimatedMinutes": 8,
+      "order": 2,
+      "learningObjectives": [
+        {
+          "id": "math_z_objective_1",
+          "text": "Ganze Zahlen auf dem Zahlenstrahl einordnen."
+        },
+        {
+          "id": "math_z_objective_2",
+          "text": "Gegenzahlen und Betrag unterscheiden."
+        },
+        {
+          "id": "math_z_objective_3",
+          "text": "Mit Vorzeichen sicher rechnen."
+        }
+      ],
+      "introduction": "Ganze Zahlen erweitern das Zählen um Null und negative Werte. Damit lassen sich Schulden, Temperaturen unter null und Richtungen beschreiben.",
+      "sections": [
+        {
+          "type": "CONCEPT",
+          "heading": "Zahlen mit Vorzeichen",
+          "content": "ℤ={…,−3,−2,−1,0,1,2,3,…}. Auf dem Zahlenstrahl liegen kleinere Zahlen weiter links."
+        },
+        {
+          "type": "DEFINITION",
+          "heading": "Betrag",
+          "content": "Der Betrag |a| ist der Abstand von a zur Null und nie negativ. |−7|=7."
+        },
+        {
+          "type": "EXAMPLE",
+          "heading": "Temperaturänderung",
+          "content": "Von −2 °C fünf Grad wärmer: −2+5=3 °C."
+        }
+      ],
+      "summary": [
+        "Negative ganze Zahlen stehen links von 0.",
+        "Der Betrag misst Abstand, nicht Richtung."
+      ],
+      "questions": [
+        {
+          "id": "math_z_q1",
+          "prompt": "Welche Zahl ist ganz, aber nicht natürlich?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "−7",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "2/3",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "√2",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "4,5",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "−7 ist eine negative ganze Zahl.",
+          "difficulty": "BEGINNER"
+        },
+        {
+          "id": "math_z_q2",
+          "prompt": "Welchen Wert hat |−12|?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "12",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "−12",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "0",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "−1/12",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Der Betrag ist der Abstand zur Null.",
+          "difficulty": "BEGINNER"
+        },
+        {
+          "id": "math_z_q3",
+          "prompt": "Berechne −4+9.",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "5",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "−13",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "−5",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "13",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Von −4 neun Schritte nach rechts führen zu 5.",
+          "difficulty": "BEGINNER"
+        },
+        {
+          "id": "math_z_q4",
+          "prompt": "Welche Zahl liegt am weitesten links?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "−8",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "−3",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "0",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "2",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Je negativer die Zahl, desto weiter links liegt sie.",
+          "difficulty": "BEGINNER"
+        },
+        {
+          "id": "math_z_q5",
+          "prompt": "Was ist −6+6?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "0",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "12",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "−12",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "1",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Gegenzahlen heben sich auf.",
+          "difficulty": "BEGINNER"
+        }
+      ],
+      "xpPerCorrect": 5,
+      "completionBonus": 20,
+      "sources": [
+        {
+          "title": "Zahlen und Größen – Grundlagen und Übungen",
+          "institution": "Serlo",
+          "url": "https://de.serlo.org/mathe/1385/zahlen-und-groessen",
+          "chapter": "Ganze Zahlen"
+        }
+      ]
+    },
+    {
+      "id": "math_q",
+      "worldId": "math",
+      "moduleId": "numbers",
+      "title": "Rationale Zahlen",
+      "subtitle": "Brüche und Dezimaldarstellungen",
+      "symbol": "ℚ",
+      "difficulty": "BEGINNER",
+      "estimatedMinutes": 8,
+      "order": 3,
+      "learningObjectives": [
+        {
+          "id": "math_q_objective_1",
+          "text": "Rationale Zahlen als Quotienten ganzer Zahlen erkennen."
+        },
+        {
+          "id": "math_q_objective_2",
+          "text": "Endliche und periodische Dezimalzahlen einordnen."
+        },
+        {
+          "id": "math_q_objective_3",
+          "text": "Brüche auf dem Zahlenstrahl interpretieren."
+        }
+      ],
+      "introduction": "Rationale Zahlen beschreiben Verhältnisse, Anteile und Quotienten.",
+      "sections": [
+        {
+          "type": "DEFINITION",
+          "heading": "Bruchdarstellung",
+          "content": "Eine Zahl ist rational, wenn sie als a/b mit a,b∈ℤ und b≠0 geschrieben werden kann."
+        },
+        {
+          "type": "CONCEPT",
+          "heading": "Dezimaldarstellungen",
+          "content": "Rationale Zahlen besitzen eine endliche oder schließlich periodische Dezimaldarstellung."
+        },
+        {
+          "type": "EXAMPLE",
+          "heading": "Anteil als Bruch",
+          "content": "0,75=75/100=3/4. Kürzen verändert den Wert nicht."
+        }
+      ],
+      "summary": [
+        "ℚ enthält Brüche mit ganzzahligem Zähler und Nenner ungleich null.",
+        "Endliche und periodische Dezimalzahlen sind rational."
+      ],
+      "questions": [
+        {
+          "id": "math_q_q1",
+          "prompt": "Welche Zahl ist rational?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "3/5",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "π",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "√2",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "0,1010010001…",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "3/5 ist ein Quotient ganzer Zahlen.",
+          "difficulty": "BEGINNER"
+        },
+        {
+          "id": "math_q_q2",
+          "prompt": "Welche Bruchdarstellung entspricht 0,75?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "3/4",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "7/5",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "75/10",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "4/3",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "0,75=75/100=3/4.",
+          "difficulty": "BEGINNER"
+        },
+        {
+          "id": "math_q_q3",
+          "prompt": "Warum ist 2/0 keine rationale Zahl?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "Division durch null ist nicht definiert.",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "2 ist keine ganze Zahl.",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "Ein Nenner darf nicht gerade sein.",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Brüche müssen kleiner als 1 sein.",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Der Nenner muss ungleich null sein.",
+          "difficulty": "BEGINNER"
+        },
+        {
+          "id": "math_q_q4",
+          "prompt": "Welche Dezimalzahl ist rational?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "0,272727…",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "π",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "√3",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "0,101001000100001…",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Die periodische Zahl entspricht 27/99=3/11.",
+          "difficulty": "BEGINNER"
+        },
+        {
+          "id": "math_q_q5",
+          "prompt": "Welcher Bruch ist vollständig gekürzt und gleich 18/24?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "3/4",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "2/3",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "4/3",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "6/8",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Durch den größten gemeinsamen Teiler 6 erhält man 3/4.",
+          "difficulty": "BEGINNER"
+        }
+      ],
+      "xpPerCorrect": 5,
+      "completionBonus": 20,
+      "sources": [
+        {
+          "title": "Zahlen und Größen – Grundlagen und Übungen",
+          "institution": "Serlo",
+          "url": "https://de.serlo.org/mathe/1385/zahlen-und-groessen",
+          "chapter": "Rationale Zahlen"
+        }
+      ]
+    },
+    {
+      "id": "math_r",
+      "worldId": "math",
+      "moduleId": "numbers",
+      "title": "Irrationale und reelle Zahlen",
+      "subtitle": "Zahlengerade, Wurzeln und π",
+      "symbol": "ℝ",
+      "difficulty": "BEGINNER",
+      "estimatedMinutes": 8,
+      "order": 4,
+      "learningObjectives": [
+        {
+          "id": "math_r_objective_1",
+          "text": "Rationale und irrationale Zahlen unterscheiden."
+        },
+        {
+          "id": "math_r_objective_2",
+          "text": "Reelle Zahlen als Zahlengerade verstehen."
+        }
+      ],
+      "introduction": "Auf der Zahlengeraden liegen auch Zahlen wie √2, deren Dezimaldarstellung unendlich und nicht periodisch ist.",
+      "sections": [
+        {
+          "type": "DEFINITION",
+          "heading": "Reelle Zahlen",
+          "content": "ℝ besteht aus rationalen und irrationalen Zahlen."
+        },
+        {
+          "type": "CONCEPT",
+          "heading": "Irrationale Zahlen",
+          "content": "Eine irrationale Zahl lässt sich nicht als Quotient ganzer Zahlen schreiben."
+        },
+        {
+          "type": "EXAMPLE",
+          "heading": "Einheitsquadrat",
+          "content": "Die Diagonale hat Länge √2≈1,4142 und liegt zwischen 1 und 2."
+        }
+      ],
+      "summary": [
+        "ℝ enthält rationale und irrationale Zahlen."
+      ],
+      "questions": [
+        {
+          "id": "math_r_q1",
+          "prompt": "Welche Menge enthält rationale und irrationale Zahlen?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "ℝ",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "ℕ",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "ℤ",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "ℚ",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Reelle Zahlen umfassen rationale und irrationale Zahlen.",
+          "difficulty": "BEGINNER"
+        },
+        {
+          "id": "math_r_q2",
+          "prompt": "Zwischen welchen ganzen Zahlen liegt √10?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "3 und 4",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "2 und 3",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "4 und 5",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "−4 und −3",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "3²=9<10<16=4².",
+          "difficulty": "BEGINNER"
+        },
+        {
+          "id": "math_r_q3",
+          "prompt": "Was kennzeichnet eine irrationale Dezimalentwicklung?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "Unendlich und nicht periodisch",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "Endlich",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "Ab einer Stelle periodisch",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Ohne Ort auf der Zahlengeraden",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Eine irrationale Zahl hat eine unendliche, nichtperiodische Dezimalentwicklung.",
+          "difficulty": "BEGINNER"
+        },
+        {
+          "id": "math_r_q4",
+          "prompt": "Welche Zahl ist irrational?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "√2",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "0,125",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "−7",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "22/7",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "√2 ist irrational; die übrigen Werte sind Brüche ganzer Zahlen.",
+          "difficulty": "BEGINNER"
+        },
+        {
+          "id": "math_r_q5",
+          "prompt": "Was ist |−√5|?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "√5",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "−√5",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "5",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "−5",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Betrag misst positiven Abstand zur Null.",
+          "difficulty": "BEGINNER"
+        }
+      ],
+      "xpPerCorrect": 5,
+      "completionBonus": 20,
+      "sources": [
+        {
+          "title": "Zahlen und Größen",
+          "institution": "Serlo",
+          "url": "https://de.serlo.org/mathe/1385/zahlen-und-groessen",
+          "chapter": "Irrationale Zahlen"
+        }
+      ]
+    },
+    {
+      "id": "math_c",
+      "worldId": "math",
+      "moduleId": "numbers",
+      "title": "Komplexe Zahlen",
+      "subtitle": "Realteil, Imaginärteil und Einheit i",
+      "symbol": "ℂ",
+      "difficulty": "INTERMEDIATE",
+      "estimatedMinutes": 9,
+      "order": 5,
+      "learningObjectives": [
+        {
+          "id": "math_c_objective_1",
+          "text": "i²=−1 verwenden."
+        },
+        {
+          "id": "math_c_objective_2",
+          "text": "Real- und Imaginärteil ablesen."
+        },
+        {
+          "id": "math_c_objective_3",
+          "text": "Komplexe Zahlen addieren und multiplizieren."
+        }
+      ],
+      "introduction": "Komplexe Zahlen erweitern die reellen Zahlen, sodass Gleichungen wie x²+1=0 Lösungen besitzen.",
+      "sections": [
+        {
+          "type": "DEFINITION",
+          "heading": "Imaginäre Einheit",
+          "content": "i ist durch i²=−1 definiert. Eine komplexe Zahl ist z=a+bi mit a,b reell."
+        },
+        {
+          "type": "CONCEPT",
+          "heading": "Real- und Imaginärteil",
+          "content": "Für z=a+bi gilt Re(z)=a und Im(z)=b."
+        },
+        {
+          "type": "FORMULA",
+          "heading": "Rechnen",
+          "content": "(a+bi)+(c+di)=(a+c)+(b+d)i. Beim Multiplizieren ersetzt man i² durch −1."
+        },
+        {
+          "type": "EXAMPLE",
+          "heading": "Quadrat von 1+i",
+          "content": "(1+i)²=1+2i+i²=2i."
+        }
+      ],
+      "summary": [
+        "ℂ enthält Zahlen a+bi.",
+        "Es gilt i²=−1."
+      ],
+      "questions": [
+        {
+          "id": "math_c_q1",
+          "prompt": "Wie ist i² definiert?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "−1",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "0",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "1",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "i",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Die imaginäre Einheit erfüllt i²=−1.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "math_c_q2",
+          "prompt": "Was ist Re(3−2i)?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "3",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "−2",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "2",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "3−2i",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Der Realteil ist der reelle Summand.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "math_c_q3",
+          "prompt": "Was ist Im(3−2i)?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "−2",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "3",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "2i",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "3−2i",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Der Imaginärteil ist der Koeffizient von i.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "math_c_q4",
+          "prompt": "Berechne (2+i)+(1−3i).",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "3−2i",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "3+4i",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "1−2i",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "2−3i",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Realteile und i-Koeffizienten werden getrennt addiert.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "math_c_q5",
+          "prompt": "Welchen Wert hat (1+i)²?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "2i",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "2",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "1+i",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "−2i",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "1+2i+i²=2i.",
+          "difficulty": "INTERMEDIATE"
+        }
+      ],
+      "xpPerCorrect": 5,
+      "completionBonus": 20,
+      "sources": [
+        {
+          "title": "Precalculus 2e",
+          "institution": "OpenStax",
+          "url": "https://openstax.org/books/precalculus-2e/pages/index",
+          "chapter": "Komplexe Zahlen"
+        }
+      ]
+    },
+    {
+      "id": "math_sets",
+      "worldId": "math",
+      "moduleId": "numbers",
+      "title": "Zahlenmengen und ihre Beziehungen",
+      "subtitle": "Teilmengen und mengentheoretische Schreibweise",
+      "symbol": "⊆",
+      "difficulty": "INTERMEDIATE",
+      "estimatedMinutes": 9,
+      "order": 6,
+      "learningObjectives": [
+        {
+          "id": "math_sets_objective_1",
+          "text": "Die Inklusion wichtiger Zahlenmengen angeben."
+        },
+        {
+          "id": "math_sets_objective_2",
+          "text": "Element- und Teilmengenzeichen unterscheiden."
+        }
+      ],
+      "introduction": "Zahlenmengen strukturieren, welche Eigenschaften Zahlen besitzen.",
+      "sections": [
+        {
+          "type": "CONCEPT",
+          "heading": "Verschachtelte Mengen",
+          "content": "Üblicherweise gilt ℕ⊂ℤ⊂ℚ⊂ℝ⊂ℂ."
+        },
+        {
+          "type": "DEFINITION",
+          "heading": "Element oder Teilmenge",
+          "content": "x∈A bedeutet Element; A⊆B bedeutet, jedes Element aus A liegt in B."
+        },
+        {
+          "type": "EXAMPLE",
+          "heading": "Klassifizieren",
+          "content": "−4 ist ganz und rational, denn −4=−4/1."
+        },
+        {
+          "type": "WARNING",
+          "heading": "Konvention beachten",
+          "content": "Wenn ℕ die Null ausschließt, dann gilt ℕ₀⊂ℤ."
+        }
+      ],
+      "summary": [
+        "∈ verknüpft Element und Menge; ⊆ vergleicht Mengen.",
+        "ℕ⊂ℤ⊂ℚ⊂ℝ⊂ℂ."
+      ],
+      "questions": [
+        {
+          "id": "math_sets_q1",
+          "prompt": "Welche Inklusionskette ist korrekt?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "ℕ⊂ℤ⊂ℚ⊂ℝ",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "ℝ⊂ℚ⊂ℤ",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "ℤ⊂ℕ",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "ℂ⊂ℝ",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Jede natürliche Zahl ist ganz, rational und reell.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "math_sets_q2",
+          "prompt": "Was bedeutet −4∈ℤ?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "−4 ist Element der ganzen Zahlen.",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "{−4} ist Teilmenge von −4.",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "−4 ist keine ganze Zahl.",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "ℤ ist Element von −4.",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "∈ bedeutet, dass links ein Element der rechts genannten Menge liegt.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "math_sets_q3",
+          "prompt": "Warum ist −4 rational?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "Weil −4=−4/1 gilt.",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "Jede negative Zahl ist irrational.",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "−4 liegt in ℕ.",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "−4 ist kein Zahlenwert.",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Jede ganze Zahl kann als Quotient n/1 geschrieben werden.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "math_sets_q4",
+          "prompt": "Welche Zahl liegt in ℚ, aber nicht in ℤ?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "1/2",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "−3",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "7",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "0",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "1/2 ist rational, aber kein ganzzahliger Wert.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "math_sets_q5",
+          "prompt": "Was folgt aus ℚ⊂ℝ?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "Jede rationale Zahl ist reell.",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "Jede reelle Zahl ist rational.",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "ℚ und ℝ sind disjunkt.",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Keine rationale Zahl ist reell.",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Jedes Element von ℚ liegt damit auch in ℝ.",
+          "difficulty": "INTERMEDIATE"
+        }
+      ],
+      "xpPerCorrect": 5,
+      "completionBonus": 20,
+      "sources": [
+        {
+          "title": "Precalculus 2e",
+          "institution": "OpenStax",
+          "url": "https://openstax.org/books/precalculus-2e/pages/index",
+          "chapter": "Zahlenmengen"
+        }
+      ]
+    }
+  ]
+}

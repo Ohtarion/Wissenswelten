@@ -1,0 +1,831 @@
+{
+  "schemaVersion": 1,
+  "id": "analysis",
+  "worldId": "math",
+  "title": "Grundlagen der Analysis",
+  "description": "Grenzwerte, Änderungsraten und Integrale",
+  "order": 8,
+  "difficulty": "ADVANCED",
+  "lessons": [
+    {
+      "id": "limits_intro",
+      "worldId": "math",
+      "moduleId": "analysis",
+      "title": "Folgen und Grenzwerte",
+      "subtitle": "Annäherung statt Einsetzen",
+      "symbol": "lim",
+      "difficulty": "ADVANCED",
+      "estimatedMinutes": 12,
+      "order": 1,
+      "learningObjectives": [
+        {
+          "id": "limits_intro_objective_1",
+          "text": "Grenzwert als Annäherung verstehen."
+        },
+        {
+          "id": "limits_intro_objective_2",
+          "text": "Einfache Grenzwerte durch Umformen bestimmen."
+        },
+        {
+          "id": "limits_intro_objective_3",
+          "text": "Grenzwert und Funktionswert unterscheiden."
+        }
+      ],
+      "introduction": "Ein Grenzwert beschreibt, welchem Wert Funktionswerte nahekommen, wenn sich die Eingabe einem bestimmten Wert nähert.",
+      "sections": [
+        {
+          "type": "CONCEPT",
+          "heading": "Annäherung",
+          "content": "limₓ→a f(x)=L bedeutet, dass f(x) beliebig nahe an L liegt, wenn x hinreichend nahe, aber nicht notwendigerweise gleich a gewählt wird."
+        },
+        {
+          "type": "EXAMPLE",
+          "heading": "Kürzen im Grenzwert",
+          "content": "Für x≠2 gilt (x²−4)/(x−2)=x+2. Daher nähert sich der Ausdruck für x→2 dem Wert 4, obwohl der ursprüngliche Quotient bei x=2 nicht definiert ist."
+        },
+        {
+          "type": "DEFINITION",
+          "heading": "Stetigkeit",
+          "content": "Eine Funktion ist bei a stetig, wenn sie dort definiert ist und Grenzwert sowie Funktionswert übereinstimmen."
+        },
+        {
+          "type": "WARNING",
+          "heading": "Grenzwert existiert nicht immer",
+          "content": "Unterschiedliche Annäherung von links und rechts kann zu verschiedenen Werten führen."
+        }
+      ],
+      "summary": [
+        "Ein Grenzwert beschreibt Verhalten nahe einer Stelle.",
+        "Umformen kann eine hebbare Lücke sichtbar machen.",
+        "Stetigkeit verbindet Grenzwert mit Funktionswert."
+      ],
+      "questions": [
+        {
+          "id": "limits_q1",
+          "prompt": "Berechne limₓ→2 (x²−4)/(x−2).",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "4",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "0",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "2",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Nicht definiert, also kein Grenzwert",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Für x≠2 kürzt sich der Ausdruck zu x+2; dessen Grenzwert ist 4.",
+          "difficulty": "ADVANCED"
+        },
+        {
+          "id": "limits_q2",
+          "prompt": "Was bedeutet limₓ→a f(x)=L?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "f(x) nähert sich L, wenn x sich a nähert.",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "f(a) muss immer gleich L sein.",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "x wird gleich L gesetzt.",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Die Funktion ist überall konstant.",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Die Aussage betrifft das Verhalten nahe a, nicht zwingend den Funktionswert bei a.",
+          "difficulty": "ADVANCED"
+        },
+        {
+          "id": "limits_q3",
+          "prompt": "Wann ist f bei a stetig?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "f(a) ist definiert und limₓ→a f(x)=f(a).",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "Der Grenzwert muss null sein.",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "f(a) ist nicht definiert.",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Links- und Rechtsgrenzwert sind verschieden.",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Stetigkeit erfordert Definition an der Stelle und Gleichheit von Grenzwert und Funktionswert.",
+          "difficulty": "ADVANCED"
+        },
+        {
+          "id": "limits_q4",
+          "prompt": "Welcher Grenzwert gilt für x→0 von sin(x)/x, wenn x im Bogenmaß gemessen wird?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "1",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "0",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "−1",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Er existiert nicht",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Der grundlegende trigonometrische Grenzwert beträgt im Bogenmaß 1.",
+          "difficulty": "ADVANCED"
+        },
+        {
+          "id": "limits_q5",
+          "prompt": "Was kann auf einen nicht existierenden zweiseitigen Grenzwert hinweisen?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "Links- und Rechtsgrenzwert sind verschieden.",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "f(a) ist positiv.",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "Die Funktion enthält ein x.",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Der Grenzwert ist ganzzahlig.",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Ein zweiseitiger Grenzwert kann nur existieren, wenn beide einseitigen Grenzwerte übereinstimmen.",
+          "difficulty": "ADVANCED"
+        }
+      ],
+      "xpPerCorrect": 5,
+      "completionBonus": 20,
+      "sources": [
+        {
+          "title": "Calculus Volume 1",
+          "institution": "OpenStax",
+          "url": "https://openstax.org/books/calculus-volume-1/pages/index",
+          "chapter": "Grenzwerte"
+        }
+      ]
+    },
+    {
+      "id": "derivatives_intro",
+      "worldId": "math",
+      "moduleId": "analysis",
+      "title": "Ableitung und Änderungsrate",
+      "subtitle": "Tangentensteigung lokal bestimmen",
+      "symbol": "f′(x)",
+      "difficulty": "ADVANCED",
+      "estimatedMinutes": 12,
+      "order": 2,
+      "learningObjectives": [
+        {
+          "id": "derivatives_intro_objective_1",
+          "text": "Ableitung als lokale Änderungsrate deuten."
+        },
+        {
+          "id": "derivatives_intro_objective_2",
+          "text": "Einfache Potenzfunktionen ableiten."
+        },
+        {
+          "id": "derivatives_intro_objective_3",
+          "text": "Tangentensteigung an einem Punkt berechnen."
+        }
+      ],
+      "introduction": "Die Ableitung misst, wie schnell sich ein Funktionswert an einer bestimmten Stelle ändert. Geometrisch ist sie die Steigung der Tangente.",
+      "sections": [
+        {
+          "type": "DEFINITION",
+          "heading": "Differenzenquotient",
+          "content": "Die Ableitung f′(a) ist der Grenzwert von (f(a+h)−f(a))/h für h→0, sofern dieser Grenzwert existiert."
+        },
+        {
+          "type": "CONCEPT",
+          "heading": "Sekante zur Tangente",
+          "content": "Der Quotient beschreibt zunächst die mittlere Änderung zwischen zwei Punkten. Im Grenzübergang wird daraus die lokale Änderungsrate."
+        },
+        {
+          "type": "FORMULA",
+          "heading": "Potenzregel",
+          "content": "Für f(x)=xⁿ gilt f′(x)=n·xⁿ⁻¹."
+        },
+        {
+          "type": "EXAMPLE",
+          "heading": "Quadratische Funktion",
+          "content": "f(x)=x² hat f′(x)=2x. Bei x=3 beträgt die Tangentensteigung 6."
+        }
+      ],
+      "summary": [
+        "Ableitung ist lokale Änderungsrate und Tangentensteigung.",
+        "Der Differenzenquotient wird im Grenzwert zur Ableitung.",
+        "Potenzregel: Exponent nach vorn, dann um eins verringern."
+      ],
+      "questions": [
+        {
+          "id": "derivatives_q1",
+          "prompt": "Was ist die Ableitung von f(x)=x²?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "2x",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "x",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "x²/2",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "2",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Nach der Potenzregel ist (x²)′=2x.",
+          "difficulty": "ADVANCED"
+        },
+        {
+          "id": "derivatives_q2",
+          "prompt": "Welche Tangentensteigung hat f(x)=x² bei x=3?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "6",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "9",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "3",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "2",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "f′(x)=2x; daher f′(3)=6.",
+          "difficulty": "ADVANCED"
+        },
+        {
+          "id": "derivatives_q3",
+          "prompt": "Was beschreibt der Differenzenquotient geometrisch?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "Die Steigung einer Sekante zwischen zwei Punkten.",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "Die Fläche unter dem Graphen.",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "Den y-Achsenabschnitt.",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Immer die lokale Steigung an nur einem Punkt.",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Vor dem Grenzübergang verbindet er zwei Funktionspunkte durch eine Sekante.",
+          "difficulty": "ADVANCED"
+        },
+        {
+          "id": "derivatives_q4",
+          "prompt": "Was ist die Ableitung einer konstanten Funktion f(x)=7?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "0",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "7",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "x",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "1",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Eine konstante Funktion ändert sich nicht; ihre Änderungsrate ist null.",
+          "difficulty": "ADVANCED"
+        },
+        {
+          "id": "derivatives_q5",
+          "prompt": "Ein Weg s(t) wird in Metern und Zeit t in Sekunden gemessen. Welche Einheit hat s′(t)?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "m/s",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "m·s",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "s/m",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "m/s²",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Die Ableitung von Strecke nach Zeit ist Geschwindigkeit und hat die Einheit Meter pro Sekunde.",
+          "difficulty": "ADVANCED"
+        }
+      ],
+      "xpPerCorrect": 5,
+      "completionBonus": 20,
+      "sources": [
+        {
+          "title": "Calculus Volume 1",
+          "institution": "OpenStax",
+          "url": "https://openstax.org/books/calculus-volume-1/pages/index",
+          "chapter": "Ableitungen"
+        }
+      ]
+    },
+    {
+      "id": "integrals_intro",
+      "worldId": "math",
+      "moduleId": "analysis",
+      "title": "Integrale und Akkumulation",
+      "subtitle": "Flächen und aufsummierte Änderung",
+      "symbol": "∫",
+      "difficulty": "ADVANCED",
+      "estimatedMinutes": 12,
+      "order": 3,
+      "learningObjectives": [
+        {
+          "id": "integrals_intro_objective_1",
+          "text": "Bestimmte und unbestimmte Integrale unterscheiden."
+        },
+        {
+          "id": "integrals_intro_objective_2",
+          "text": "Einfache Stammfunktionen bestimmen."
+        },
+        {
+          "id": "integrals_intro_objective_3",
+          "text": "Den Hauptsatz mit Flächen und Änderungsraten verbinden."
+        }
+      ],
+      "introduction": "Ein Integral summiert viele kleine Beiträge. Es kann eine orientierte Fläche beschreiben oder aus einer Änderungsrate die Gesamtänderung gewinnen.",
+      "sections": [
+        {
+          "type": "CONCEPT",
+          "heading": "Bestimmtes Integral",
+          "content": "∫ₐᵇ f(x)dx ist eine orientierte Akkumulation zwischen a und b. Bereiche unterhalb der x-Achse zählen negativ."
+        },
+        {
+          "type": "DEFINITION",
+          "heading": "Stammfunktion",
+          "content": "F ist eine Stammfunktion von f, wenn F′=f. Unbestimmte Integrale geben eine Familie von Stammfunktionen an."
+        },
+        {
+          "type": "FORMULA",
+          "heading": "Hauptsatz",
+          "content": "Wenn F′=f, gilt ∫ₐᵇ f(x)dx=F(b)−F(a)."
+        },
+        {
+          "type": "EXAMPLE",
+          "heading": "Fläche unter y=x",
+          "content": "∫₀² x dx=[x²/2]₀²=2. Da x≥0 auf dem Intervall, entspricht das hier auch der geometrischen Fläche."
+        }
+      ],
+      "summary": [
+        "Das bestimmte Integral ist orientierte Akkumulation.",
+        "Stammfunktionen kehren Ableiten um, bis auf eine Konstante.",
+        "Der Hauptsatz berechnet Integrale über F(b)−F(a)."
+      ],
+      "questions": [
+        {
+          "id": "integrals_q1",
+          "prompt": "Berechne ∫₀² x dx.",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "2",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "4",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "1",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "0",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Eine Stammfunktion ist x²/2; eingesetzt ergibt 2²/2−0=2.",
+          "difficulty": "ADVANCED"
+        },
+        {
+          "id": "integrals_q2",
+          "prompt": "Welche Funktion ist eine Stammfunktion von 2x?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "x²",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "2",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "x",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "x²+1 nur",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Die Ableitung von x² ist 2x; außerdem sind x²+C Stammfunktionen.",
+          "difficulty": "ADVANCED"
+        },
+        {
+          "id": "integrals_q3",
+          "prompt": "Was bedeutet ein negativer bestimmter Integralwert?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "Die orientierte Akkumulation liegt netto unter der x-Achse.",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "Es gibt keine Fläche.",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "Die Funktion ist überall positiv.",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Das Integral ist nicht definiert.",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Beiträge unterhalb der x-Achse werden beim bestimmten Integral negativ gezählt.",
+          "difficulty": "ADVANCED"
+        },
+        {
+          "id": "integrals_q4",
+          "prompt": "Wie berechnet man mit einer Stammfunktion F das Integral ∫ₐᵇ f(x)dx?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "F(b)−F(a)",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "F(a)+F(b)",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "f(b)−f(a)",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "F′(b)",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Der Hauptsatz der Differential- und Integralrechnung liefert F(b)−F(a).",
+          "difficulty": "ADVANCED"
+        },
+        {
+          "id": "integrals_q5",
+          "prompt": "Welche Stammfunktion gehört zu f(x)=3?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "3x+C",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "3+C",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "x³+C",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "0",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Die Ableitung von 3x+C ist 3.",
+          "difficulty": "ADVANCED"
+        }
+      ],
+      "xpPerCorrect": 5,
+      "completionBonus": 20,
+      "sources": [
+        {
+          "title": "Calculus Volume 1",
+          "institution": "OpenStax",
+          "url": "https://openstax.org/books/calculus-volume-1/pages/index",
+          "chapter": "Integralrechnung"
+        }
+      ]
+    },
+    {
+      "id": "derivative_rules_curve_features",
+      "worldId": "math",
+      "moduleId": "analysis",
+      "title": "Ableitungsregeln und Kurvenverhalten",
+      "subtitle": "Produkte, Verkettungen und Extremstellen",
+      "symbol": "f′(x)",
+      "difficulty": "ADVANCED",
+      "estimatedMinutes": 10,
+      "order": 4,
+      "learningObjectives": [
+        {
+          "id": "derivative_rules_curve_features_objective_1",
+          "text": "Potenz-, Summen- und Faktorregel anwenden."
+        },
+        {
+          "id": "derivative_rules_curve_features_objective_2",
+          "text": "Produkt- und Kettenregel unterscheiden."
+        },
+        {
+          "id": "derivative_rules_curve_features_objective_3",
+          "text": "Kritische Stellen und Wendepunkte rechnerisch untersuchen."
+        }
+      ],
+      "introduction": "Die Ableitung misst die lokale Änderung. Ableitungsregeln erlauben, zusammengesetzte Ausdrücke zu differenzieren, ohne den Grenzwert jedes Mal neu auszurechnen.",
+      "sections": [
+        {
+          "type": "FORMULA",
+          "heading": "Grundregeln",
+          "content": "(xⁿ)′=n·xⁿ⁻¹; (c·f)′=c·f′; (f+g)′=f′+g′. Produkt: (fg)′=f′g+fg′. Quotient (g≠0): (f/g)′=(f′g−fg′)/g²."
+        },
+        {
+          "type": "FORMULA",
+          "heading": "Kettenregel",
+          "content": "Für f(g(x)) gilt (f∘g)′(x)=f′(g(x))·g′(x): äußere Ableitung bilden und mit der inneren Ableitung multiplizieren."
+        },
+        {
+          "type": "EXAMPLE",
+          "heading": "Verkettete Potenz",
+          "content": "Für h(x)=(3x+1)² ist h′(x)=2(3x+1)·3=6(3x+1). Die innere Funktion 3x+1 liefert den zusätzlichen Faktor 3."
+        },
+        {
+          "type": "CONCEPT",
+          "heading": "Kurvenmerkmale",
+          "content": "Ein inneres Extremum einer differenzierbaren Funktion liegt an einer Stelle mit f′(x)=0; das ist eine notwendige, keine hinreichende Bedingung. Ein Wendepunkt verlangt einen Krümmungswechsel, oft erkennbar an einem Vorzeichenwechsel von f′′."
+        }
+      ],
+      "summary": [
+        "Die Produktregel gilt für ein Produkt, die Kettenregel für eine Verkettung.",
+        "f′(x)=0 markiert mögliche Extremstellen.",
+        "Ein Wendepunkt wird durch einen Krümmungswechsel und nicht allein durch f′′=0 definiert."
+      ],
+      "questions": [
+        {
+          "id": "derivative_rules_curve_features_q1",
+          "prompt": "Welche Ableitung hat x⁵?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "5x⁴",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "x⁴",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "5x⁶",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "x⁵/5",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Die Potenzregel multipliziert mit dem Exponenten und reduziert ihn um eins.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "derivative_rules_curve_features_q2",
+          "prompt": "Welche Ableitung hat (3x+1)²?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "6(3x+1)",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "2(3x+1)",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "6x+1",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "3(3x+1)²",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Die äußere Ableitung ist 2(3x+1), die innere Ableitung 3; ihr Produkt ergibt 6(3x+1).",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "derivative_rules_curve_features_q3",
+          "prompt": "Welche Regel braucht man für f(x)=x²·sin(x)?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "Produktregel",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "Nur Potenzregel",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "Kettenregel allein",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Quotientenregel",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "f ist ein Produkt zweier Funktionen; daher gilt f′=2x·sin(x)+x²·cos(x).",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "derivative_rules_curve_features_q4",
+          "prompt": "Was lässt sich aus f′(a)=0 sicher schließen?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "a ist eine kritische Stelle und kommt als Extremstelle infrage.",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "Bei a liegt immer ein Hochpunkt.",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "f(a)=0.",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Die Funktion ist überall konstant.",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Die Ableitung null ist eine Kandidatenbedingung, aber etwa bei x³ an x=0 liegt kein Extremum.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "derivative_rules_curve_features_q5",
+          "prompt": "Welches Merkmal kennzeichnet einen Wendepunkt?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "Die Krümmung wechselt in der Umgebung.",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "Der Funktionswert muss null sein.",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "Die erste Ableitung ist überall null.",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Der Graph muss die y-Achse schneiden.",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Ein Wendepunkt liegt dort, wo die Krümmungsrichtung wechselt; f′′=0 allein genügt nicht.",
+          "difficulty": "INTERMEDIATE"
+        }
+      ],
+      "xpPerCorrect": 5,
+      "completionBonus": 20,
+      "sources": [
+        {
+          "title": "Calculus Volume 1",
+          "institution": "OpenStax",
+          "url": "https://openstax.org/books/calculus-volume-1/pages/index",
+          "chapter": "Derivatives"
+        }
+      ]
+    }
+  ]
+}

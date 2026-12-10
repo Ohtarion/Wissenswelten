@@ -1,0 +1,831 @@
+{
+  "schemaVersion": 1,
+  "id": "geometry",
+  "worldId": "math",
+  "title": "Geometrie und Trigonometrie",
+  "description": "Formen, Maße und Winkelbeziehungen",
+  "order": 6,
+  "difficulty": "INTERMEDIATE",
+  "lessons": [
+    {
+      "id": "geometry_pythagoras",
+      "worldId": "math",
+      "moduleId": "geometry",
+      "title": "Satz des Pythagoras",
+      "subtitle": "Rechtwinklige Dreiecke berechnen",
+      "symbol": "a²+b²=c²",
+      "difficulty": "INTERMEDIATE",
+      "estimatedMinutes": 10,
+      "order": 1,
+      "learningObjectives": [
+        {
+          "id": "geometry_pythagoras_objective_1",
+          "text": "Katheten und Hypotenuse identifizieren."
+        },
+        {
+          "id": "geometry_pythagoras_objective_2",
+          "text": "Fehlende Seitenlängen berechnen."
+        },
+        {
+          "id": "geometry_pythagoras_objective_3",
+          "text": "Den Satz nur bei rechtwinkligen Dreiecken anwenden."
+        }
+      ],
+      "introduction": "Der Satz des Pythagoras verknüpft die Seiten eines rechtwinkligen Dreiecks und verbindet Geometrie mit algebraischen Gleichungen.",
+      "sections": [
+        {
+          "type": "DEFINITION",
+          "heading": "Katheten und Hypotenuse",
+          "content": "Die Hypotenuse liegt dem rechten Winkel gegenüber. Die beiden anderen Seiten heißen Katheten."
+        },
+        {
+          "type": "FORMULA",
+          "heading": "Pythagoras",
+          "content": "Für Katheten a,b und Hypotenuse c gilt a²+b²=c²."
+        },
+        {
+          "type": "EXAMPLE",
+          "heading": "3-4-5-Dreieck",
+          "content": "Bei a=3 und b=4 gilt c=√(9+16)=5."
+        },
+        {
+          "type": "WARNING",
+          "heading": "Voraussetzung prüfen",
+          "content": "Die Formel gilt nur in rechtwinkligen Dreiecken."
+        }
+      ],
+      "summary": [
+        "a²+b²=c² gilt bei rechtem Winkel.",
+        "Die Hypotenuse ist die längste Seite.",
+        "Zum Finden einer Kathete nach c²−a² umstellen."
+      ],
+      "questions": [
+        {
+          "id": "pythagoras_q1",
+          "prompt": "Ein rechtwinkliges Dreieck hat Katheten 3 und 4. Wie lang ist die Hypotenuse?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "5",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "7",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "√7",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "25",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "c=√(3²+4²)=√25=5.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "pythagoras_q2",
+          "prompt": "Die Hypotenuse ist 13, eine Kathete 5. Wie lang ist die andere?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "12",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "8",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "18",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "√194",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "a=√(13²−5²)=√144=12.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "pythagoras_q3",
+          "prompt": "Welche Seite liegt dem rechten Winkel gegenüber?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "Hypotenuse",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "Kathete",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "Median",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Winkelhalbierende",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Die Hypotenuse liegt dem rechten Winkel gegenüber und ist die längste Seite.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "pythagoras_q4",
+          "prompt": "Ein Rechteck ist 3 cm breit und 4 cm lang. Wie lang ist seine Diagonale?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "5 cm",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "7 cm",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "12 cm",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "√7 cm",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Die Diagonale ist Hypotenuse: √(3²+4²)=5 cm.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "pythagoras_q5",
+          "prompt": "Für welches Dreieck gilt der Satz des Pythagoras direkt?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "Ein rechtwinkliges Dreieck",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "Jedes gleichschenklige Dreieck",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "Jedes Dreieck mit einer Seite 1",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Ein stumpfwinkliges Dreieck",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Die Voraussetzung ist ein rechter Winkel.",
+          "difficulty": "INTERMEDIATE"
+        }
+      ],
+      "xpPerCorrect": 5,
+      "completionBonus": 20,
+      "sources": [
+        {
+          "title": "Precalculus 2e",
+          "institution": "OpenStax",
+          "url": "https://openstax.org/books/precalculus-2e/pages/index",
+          "chapter": "Pythagoras"
+        }
+      ]
+    },
+    {
+      "id": "trig_triangle",
+      "worldId": "math",
+      "moduleId": "geometry",
+      "title": "Sinus, Kosinus und Tangens",
+      "subtitle": "Seitenverhältnisse im rechtwinkligen Dreieck",
+      "symbol": "sin cos tan",
+      "difficulty": "INTERMEDIATE",
+      "estimatedMinutes": 10,
+      "order": 2,
+      "learningObjectives": [
+        {
+          "id": "trig_triangle_objective_1",
+          "text": "Sinus, Kosinus und Tangens aus Seitenverhältnissen bilden."
+        },
+        {
+          "id": "trig_triangle_objective_2",
+          "text": "Eine fehlende Seite mit einem Winkel berechnen."
+        },
+        {
+          "id": "trig_triangle_objective_3",
+          "text": "Den Bezug zum betrachteten Winkel beachten."
+        }
+      ],
+      "introduction": "Trigonometrische Verhältnisse beschreiben Winkel über Seitenlängen. Sie erlauben Berechnungen, wenn nicht alle Seiten direkt messbar sind.",
+      "sections": [
+        {
+          "type": "DEFINITION",
+          "heading": "Bezogen auf einen Winkel",
+          "content": "sin(α)=Gegenkathete/Hypotenuse, cos(α)=Ankathete/Hypotenuse und tan(α)=Gegenkathete/Ankathete."
+        },
+        {
+          "type": "CONCEPT",
+          "heading": "Gegen- und Ankathete",
+          "content": "Diese Bezeichnungen hängen davon ab, welcher spitze Winkel betrachtet wird. Die Hypotenuse bleibt gegenüber dem rechten Winkel."
+        },
+        {
+          "type": "EXAMPLE",
+          "heading": "30-60-90-Dreieck",
+          "content": "Bei Hypotenuse 10 und α=30° ist die Gegenkathete 10·sin(30°)=5."
+        },
+        {
+          "type": "APPLICATION",
+          "heading": "Höhenmessung",
+          "content": "Aus einer bekannten horizontalen Entfernung und einem Höhenwinkel kann mit dem Tangens eine Höhe geschätzt werden."
+        }
+      ],
+      "summary": [
+        "sin = Gegenkathete/Hypotenuse.",
+        "cos = Ankathete/Hypotenuse.",
+        "tan = Gegenkathete/Ankathete."
+      ],
+      "questions": [
+        {
+          "id": "trig_triangle_q1",
+          "prompt": "Wie ist sin(α) im rechtwinkligen Dreieck definiert?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "Gegenkathete/Hypotenuse",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "Ankathete/Hypotenuse",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "Gegenkathete/Ankathete",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Hypotenuse/Gegenkathete",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Sinus ist das Verhältnis der Gegenkathete zur Hypotenuse.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "trig_triangle_q2",
+          "prompt": "Eine Hypotenuse ist 10 und α=30°. Wie lang ist die Gegenkathete?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "5",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "5√3",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "10√3",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "20",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "sin30°=1/2; damit Gegenkathete=10·1/2=5.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "trig_triangle_q3",
+          "prompt": "Welche Seiten bilden tan(α)?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "Gegenkathete/Ankathete",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "Gegenkathete/Hypotenuse",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "Ankathete/Hypotenuse",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Hypotenuse/Ankathete",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Der Tangens ist Gegenkathete geteilt durch Ankathete.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "trig_triangle_q4",
+          "prompt": "Was ist cos(60°)?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "1/2",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "√3/2",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "1",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "0",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Im 30°-60°-90°-Dreieck ist cos60°=Ankathete/Hypotenuse=1/2.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "trig_triangle_q5",
+          "prompt": "Welche Seitenbezeichnung hängt vom gewählten spitzen Winkel ab?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "Gegenkathete und Ankathete",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "Hypotenuse",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "Rechter Winkel",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Alle Seitenlängen",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Gegen- und Ankathete werden relativ zum betrachteten Winkel benannt.",
+          "difficulty": "INTERMEDIATE"
+        }
+      ],
+      "xpPerCorrect": 5,
+      "completionBonus": 20,
+      "sources": [
+        {
+          "title": "Precalculus 2e",
+          "institution": "OpenStax",
+          "url": "https://openstax.org/books/precalculus-2e/pages/index",
+          "chapter": "Trigonometrie im Dreieck"
+        }
+      ]
+    },
+    {
+      "id": "unit_circle",
+      "worldId": "math",
+      "moduleId": "geometry",
+      "title": "Einheitskreis und Winkelmaß",
+      "subtitle": "Trigonometrie über das Dreieck hinaus",
+      "symbol": "x²+y²=1",
+      "difficulty": "INTERMEDIATE",
+      "estimatedMinutes": 10,
+      "order": 3,
+      "learningObjectives": [
+        {
+          "id": "unit_circle_objective_1",
+          "text": "Sinus und Kosinus als Koordinaten am Einheitskreis deuten."
+        },
+        {
+          "id": "unit_circle_objective_2",
+          "text": "Grad und Bogenmaß umrechnen."
+        },
+        {
+          "id": "unit_circle_objective_3",
+          "text": "Vorzeichen in verschiedenen Quadranten bestimmen."
+        }
+      ],
+      "introduction": "Der Einheitskreis erweitert Sinus und Kosinus auf alle Winkel. Ein Winkel misst die Drehung vom positiven x-Ast aus.",
+      "sections": [
+        {
+          "type": "DEFINITION",
+          "heading": "Einheitskreis",
+          "content": "Der Kreis mit Radius 1 um den Ursprung hat Gleichung x²+y²=1. Zum Winkel t gehört der Punkt (cos t, sin t)."
+        },
+        {
+          "type": "FORMULA",
+          "heading": "Bogenmaß",
+          "content": "180°=π Radiant. Daher entsprechen 90° dem Winkel π/2."
+        },
+        {
+          "type": "CONCEPT",
+          "heading": "Vorzeichen und Periodizität",
+          "content": "Die Koordinaten ändern ihr Vorzeichen je nach Quadrant; nach einer vollen Drehung von 2π wiederholen sie sich."
+        },
+        {
+          "type": "EXAMPLE",
+          "heading": "Winkel π",
+          "content": "Der Winkel π führt zum Punkt (−1,0), also cosπ=−1 und sinπ=0."
+        }
+      ],
+      "summary": [
+        "cos t ist die x-Koordinate, sin t die y-Koordinate.",
+        "Eine volle Umdrehung entspricht 2π Radiant.",
+        "cos²t+sin²t=1."
+      ],
+      "questions": [
+        {
+          "id": "unit_circle_q1",
+          "prompt": "Welcher Punkt gehört zum Winkel 0 auf dem Einheitskreis?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "(1,0)",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "(0,1)",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "(−1,0)",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "(0,−1)",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Bei Winkel 0 liegt der Punkt auf dem positiven x-Ast.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "unit_circle_q2",
+          "prompt": "Wie viele Radiant sind 90°?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "π/2",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "π",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "2π",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "π/4",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "90° ist die Hälfte von 180°=π.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "unit_circle_q3",
+          "prompt": "Was ist cos(π)?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "−1",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "0",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "1",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "π",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Bei π liegt der Einheitskreispunkt bei (−1,0).",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "unit_circle_q4",
+          "prompt": "Welche Identität gilt für jeden reellen Winkel t?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "sin²t+cos²t=1",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "sin t+cos t=1",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "tan t=sin t·cos t",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "sin²t−cos²t=1",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Sie folgt aus x²+y²=1 mit x=cos t und y=sin t.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "unit_circle_q5",
+          "prompt": "Welche Periode haben Sinus und Kosinus?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "2π",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "π/2",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "π",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "4π",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Nach einer vollständigen Umdrehung sind die Einheitskreiskoordinaten wieder gleich.",
+          "difficulty": "INTERMEDIATE"
+        }
+      ],
+      "xpPerCorrect": 5,
+      "completionBonus": 20,
+      "sources": [
+        {
+          "title": "Precalculus 2e",
+          "institution": "OpenStax",
+          "url": "https://openstax.org/books/precalculus-2e/pages/index",
+          "chapter": "Einheitskreis"
+        }
+      ]
+    },
+    {
+      "id": "geometry_measure_similarity",
+      "worldId": "math",
+      "moduleId": "geometry",
+      "title": "Flächen, Körper und Ähnlichkeit",
+      "subtitle": "Längen, Flächen und Volumen verknüpfen",
+      "symbol": "A · V",
+      "difficulty": "INTERMEDIATE",
+      "estimatedMinutes": 10,
+      "order": 4,
+      "learningObjectives": [
+        {
+          "id": "geometry_measure_similarity_objective_1",
+          "text": "Flächeninhalte und Volumina einfacher Formen berechnen."
+        },
+        {
+          "id": "geometry_measure_similarity_objective_2",
+          "text": "Ähnliche Figuren über Maßstabsfaktoren vergleichen."
+        },
+        {
+          "id": "geometry_measure_similarity_objective_3",
+          "text": "Kongruenz und Ähnlichkeit unterscheiden."
+        }
+      ],
+      "introduction": "Geometrische Maße hängen unterschiedlich von der Größe ab: Längen wachsen linear, Flächen quadratisch und Volumina kubisch mit einem Maßstab.",
+      "sections": [
+        {
+          "type": "FORMULA",
+          "heading": "Flächen und Volumen",
+          "content": "Rechteck: A=a·b; Dreieck: A=g·h/2; Kreis: A=πr². Quader: V=a·b·c. Einheiten werden mitquadriert oder mitkubiert."
+        },
+        {
+          "type": "DEFINITION",
+          "heading": "Ähnlichkeit und Kongruenz",
+          "content": "Ähnliche Figuren haben gleiche Winkel und proportionale Seiten, aber dürfen verschieden groß sein. Kongruente Figuren stimmen zusätzlich in ihrer Größe überein."
+        },
+        {
+          "type": "CONCEPT",
+          "heading": "Maßstab",
+          "content": "Bei einem Längenfaktor k ändern sich Flächen um k² und Volumina um k³. Eine Vergrößerung aller Kanten um den Faktor 2 vervierfacht die Fläche und verachtfacht das Volumen."
+        },
+        {
+          "type": "EXAMPLE",
+          "heading": "Dreiecksfläche",
+          "content": "Ein Dreieck mit Grundseite 8 cm und zugehöriger Höhe 5 cm hat A=8·5/2=20 cm². Die Höhe muss senkrecht auf der Grundseite stehen."
+        }
+      ],
+      "summary": [
+        "Flächen werden in Quadrateinheiten, Volumina in Kubikeinheiten angegeben.",
+        "Ähnliche Figuren haben dieselbe Form, kongruente zusätzlich dieselbe Größe.",
+        "Ein Längenfaktor k wirkt auf Flächen mit k² und auf Volumen mit k³."
+      ],
+      "questions": [
+        {
+          "id": "geometry_measure_similarity_q1",
+          "prompt": "Welche Fläche hat ein Dreieck mit Grundseite 8 cm und Höhe 5 cm?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "20 cm²",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "40 cm²",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "13 cm²",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "20 cm",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "A=g·h/2=8·5/2=20 cm².",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "geometry_measure_similarity_q2",
+          "prompt": "Alle Seiten eines Würfels werden verdoppelt. Wie ändert sich sein Volumen?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "Es wird achtmal so groß.",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "Es wird doppelt so groß.",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "Es wird viermal so groß.",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Es bleibt gleich.",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Das Volumen skaliert mit k³; bei k=2 ist der Faktor 8.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "geometry_measure_similarity_q3",
+          "prompt": "Welche Aussage beschreibt ähnliche Dreiecke?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "Entsprechende Winkel sind gleich und Seitenverhältnisse stimmen überein.",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "Alle entsprechenden Seiten müssen gleich lang sein.",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "Sie müssen verschieden viele Winkel haben.",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "Ihre Flächen müssen gleich groß sein.",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Ähnlichkeit erhält die Form; entsprechende Seiten sind proportional.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "geometry_measure_similarity_q4",
+          "prompt": "Welche Einheit passt zum Volumen eines Quaders?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "cm³",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "cm²",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "cm",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "cm⁻¹",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Drei Längen werden multipliziert, deshalb entsteht eine Kubikeinheit.",
+          "difficulty": "INTERMEDIATE"
+        },
+        {
+          "id": "geometry_measure_similarity_q5",
+          "prompt": "Wie groß ist die Fläche eines Kreises mit Radius 3?",
+          "answers": [
+            {
+              "id": "a1",
+              "text": "9π",
+              "isCorrect": true
+            },
+            {
+              "id": "a2",
+              "text": "6π",
+              "isCorrect": false
+            },
+            {
+              "id": "a3",
+              "text": "3π",
+              "isCorrect": false
+            },
+            {
+              "id": "a4",
+              "text": "12π",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "A=πr²=π·3²=9π Flächeneinheiten.",
+          "difficulty": "INTERMEDIATE"
+        }
+      ],
+      "xpPerCorrect": 5,
+      "completionBonus": 20,
+      "sources": [
+        {
+          "title": "Precalculus 2e",
+          "institution": "OpenStax",
+          "url": "https://openstax.org/books/precalculus-2e/pages/index",
+          "chapter": "Geometry and Measurement"
+        }
+      ]
+    }
+  ]
+}
