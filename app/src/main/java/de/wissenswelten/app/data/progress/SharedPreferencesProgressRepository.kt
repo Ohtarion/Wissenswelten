@@ -1,44 +1,51 @@
 package de.wissenswelten.app.data.progress
 
 import android.content.Context
-import org.json.JSONObject
+import android.content.SharedPreferences
 import de.wissenswelten.app.domain.content.LearningProgress
 import de.wissenswelten.app.domain.content.Lesson
+import de.wissenswelten.app.domain.progress.ProgressRepository
+import de.wissenswelten.app.domain.progress.QuizAnswerSelection
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import org.json.JSONObject
 
-class SharedPreferencesProgressRepository(context: Context) {
-    private val preferences = context.getSharedPreferences("learning", Context.MODE_PRIVATE)
+class SharedPreferencesProgressRepository(
+    private val preferences: SharedPreferences
+) : ProgressRepository {
 
-    fun load(): LearningProgress {
-        val completed = preferences.getStringSet("completed", emptySet()).orEmpty()
-            .map(::canonicalLessonId)
-            .toSet()
-        val scores = runCatching {
-            val json = JSONObject(preferences.getString("best_scores", "{}") ?: "{}")
-            buildMap {
-                json.keys().forEach { oldId ->
-                    val id = canonicalLessonId(oldId)
-                    put(id, maxOf(get(id) ?: 0, json.optInt(oldId, 0)))
-                }
-            }
-        }.getOrDefault(emptyMap())
-        val storedBonuses = preferences.getStringSet("bonus_awarded", null)
-        val bonusIds = storedBonuses?.map(::canonicalLessonId)?.toSet() ?: completed
-        return LearningProgress(
-            xp = preferences.getInt("xp", 0),
-            completedLessonIds = completed,
-            bestQuizScores = scores,
-            bonusAwardedLessonIds = bonusIds
-        )
+    constructor(context: Context) : this(
+        context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+    )
+
+    private val _progress = MutableStateFlow(readFromPreferences())
+    override val progress: StateFlow<LearningProgress> = _progress.asStateFlow()
+
+    override fun load(): LearningProgress {
+        val loaded = readFromPreferences()
+        _progress.value = loaded
+        return loaded
     }
 
-    fun addAnswerXp(amount: Int, update: (LearningProgress) -> Unit) {
-        val next = load().let { it.copy(xp = it.xp + amount) }
-        preferences.edit().putInt("xp", next.xp).apply()
+    override fun recordAnswer(selection: QuizAnswerSelection, xpPerCorrect: Int): LearningProgress {
+        if (!selection.isCorrect) {
+            return load()
+        }
+        var updated = load()
+        addAnswerXp(xpPerCorrect) { updated = it }
+        return updated
+    }
+
+    override fun addAnswerXp(amount: Int, update: (LearningProgress) -> Unit) {
+        val next = readFromPreferences().let { it.copy(xp = it.xp + amount) }
+        preferences.edit().putInt(KEY_XP, next.xp).apply()
+        _progress.value = next
         update(next)
     }
 
-    fun finishLesson(lesson: Lesson, correctAnswers: Int, update: (LearningProgress) -> Unit) {
-        val current = load()
+    override fun finishLesson(lesson: Lesson, correctAnswers: Int, update: (LearningProgress) -> Unit) {
+        val current = readFromPreferences()
         val alreadyAwarded = lesson.id in current.bonusAwardedLessonIds
         val completed = current.completedLessonIds + lesson.id
         val bonuses = current.bonusAwardedLessonIds + lesson.id
@@ -53,17 +60,49 @@ class SharedPreferencesProgressRepository(context: Context) {
         )
         val scoreJson = JSONObject().apply { next.bestQuizScores.forEach { (id, value) -> put(id, value) } }
         preferences.edit()
-            .putInt("xp", next.xp)
-            .putStringSet("completed", next.completedLessonIds)
-            .putStringSet("bonus_awarded", next.bonusAwardedLessonIds)
-            .putString("best_scores", scoreJson.toString())
+            .putInt(KEY_XP, next.xp)
+            .putStringSet(KEY_COMPLETED, next.completedLessonIds)
+            .putStringSet(KEY_BONUS_AWARDED, next.bonusAwardedLessonIds)
+            .putString(KEY_BEST_SCORES, scoreJson.toString())
             .apply()
+        _progress.value = next
         update(next)
+    }
+
+    private fun readFromPreferences(): LearningProgress {
+        val completed = preferences.getStringSet(KEY_COMPLETED, emptySet()).orEmpty()
+            .map(::canonicalLessonId)
+            .toSet()
+        val scores = runCatching {
+            val json = JSONObject(preferences.getString(KEY_BEST_SCORES, "{}") ?: "{}")
+            buildMap {
+                json.keys().forEach { oldId ->
+                    val id = canonicalLessonId(oldId)
+                    put(id, maxOf(get(id) ?: 0, json.optInt(oldId, 0)))
+                }
+            }
+        }.getOrDefault(emptyMap())
+        val storedBonuses = preferences.getStringSet(KEY_BONUS_AWARDED, null)
+        val bonusIds = storedBonuses?.map(::canonicalLessonId)?.toSet() ?: completed
+        return LearningProgress(
+            xp = preferences.getInt(KEY_XP, 0),
+            completedLessonIds = completed,
+            bestQuizScores = scores,
+            bonusAwardedLessonIds = bonusIds
+        )
     }
 
     private fun canonicalLessonId(id: String): String = when (id) {
         // phys_v was used by an earlier release for the same speed lesson.
         "phys_v" -> "phys_motion"
         else -> id
+    }
+
+    companion object {
+        const val PREFS_NAME = "learning"
+        const val KEY_XP = "xp"
+        const val KEY_COMPLETED = "completed"
+        const val KEY_BEST_SCORES = "best_scores"
+        const val KEY_BONUS_AWARDED = "bonus_awarded"
     }
 }
