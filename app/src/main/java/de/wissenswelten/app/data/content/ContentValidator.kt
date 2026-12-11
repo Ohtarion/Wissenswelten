@@ -14,10 +14,24 @@ object ContentValidator {
         if (catalog.schemaVersion != 1) issue("manifest.json", "Nicht unterstützte Schema-Version ${catalog.schemaVersion}.")
         if (catalog.worlds.isEmpty()) issue("manifest.json", "Es ist keine gültige Lernwelt verfügbar.")
         duplicate(catalog.worlds.map { it.id }, "manifest.json", "Lernwelt-ID", ::issue)
+        duplicate(
+            catalog.worlds.flatMap { world -> world.modules.map { it.id } },
+            "catalog",
+            "Modul-ID",
+            ::issue
+        )
 
         val allLessons = catalog.worlds.flatMap(LearningWorld::lessons)
         val lessonsById = allLessons.associateBy(Lesson::id)
         val lessonIds = allLessons.map(Lesson::id).toSet()
+        duplicate(
+            allLessons.flatMap { lesson ->
+                lesson.questions.map { question -> "${lesson.id}:${question.id}" }
+            },
+            "catalog",
+            "Lektions-/Fragen-Schlüssel",
+            ::issue
+        )
 
         catalog.worlds.forEach { world ->
             val worldSource = "world:${world.id}"

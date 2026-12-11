@@ -24,11 +24,26 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import de.wissenswelten.app.domain.content.LearningProgress
 import de.wissenswelten.app.domain.content.LearningWorld
+import de.wissenswelten.app.domain.progress.DailyGoalProgress
+import de.wissenswelten.app.domain.progress.LevelProgress
+import de.wissenswelten.app.domain.progress.XpEvent
+import de.wissenswelten.app.domain.progress.XpEventKind
+import de.wissenswelten.app.ui.components.DailyGoalCard
 import de.wissenswelten.app.ui.components.SectionTitle
 import de.wissenswelten.app.ui.theme.WissensweltenColors
+import java.time.Instant
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.util.Locale
 
 @Composable
-fun ProgressScreen(progress: LearningProgress, worlds: List<LearningWorld>) {
+fun ProgressScreen(
+    progress: LearningProgress,
+    worlds: List<LearningWorld>,
+    levelProgress: LevelProgress,
+    dailyGoalProgress: DailyGoalProgress,
+    xpHistory: List<XpEvent>
+) {
     val total = worlds.sumOf { it.lessons.size }
     val done = worlds.sumOf { world -> world.lessons.count { it.id in progress.completedLessonIds } }
     LazyColumn(
@@ -36,6 +51,37 @@ fun ProgressScreen(progress: LearningProgress, worlds: List<LearningWorld>) {
         contentPadding = PaddingValues(18.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
+        item {
+            Surface(shape = RoundedCornerShape(24.dp), color = WissensweltenColors.Purple) {
+                Column(Modifier.fillMaxWidth().padding(20.dp)) {
+                    Text(
+                        "${progress.xp} XP",
+                        color = Color.White,
+                        fontSize = 22.sp,
+                        fontWeight = FontWeight.ExtraBold
+                    )
+                    Text(
+                        "Level ${levelProgress.level}",
+                        color = WissensweltenColors.Gold,
+                        fontSize = 18.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                    LinearProgressIndicator(
+                        progress = { levelProgress.progressFraction },
+                        modifier = Modifier.fillMaxWidth().padding(top = 12.dp).height(8.dp),
+                        color = WissensweltenColors.Gold,
+                        trackColor = Color.White.copy(alpha = .25f)
+                    )
+                    Text(
+                        "${levelProgress.xpRemaining} XP bis Level ${levelProgress.level + 1}",
+                        color = Color.White.copy(alpha = .9f),
+                        modifier = Modifier.padding(top = 8.dp),
+                        fontSize = 12.sp
+                    )
+                }
+            }
+        }
+        item { DailyGoalCard(dailyGoalProgress) }
         item {
             Surface(shape = RoundedCornerShape(24.dp), color = WissensweltenColors.Purple) {
                 Column(Modifier.fillMaxWidth().padding(20.dp)) {
@@ -56,6 +102,50 @@ fun ProgressScreen(progress: LearningProgress, worlds: List<LearningWorld>) {
                         color = WissensweltenColors.Gold,
                         trackColor = Color.White.copy(alpha = .25f)
                     )
+                }
+            }
+        }
+        item { SectionTitle("DEINE XP-BELOHNUNGEN") }
+        if (xpHistory.isEmpty()) {
+            item {
+                Surface(shape = RoundedCornerShape(17.dp), color = Color.White) {
+                    Text(
+                        "Deine verdienten XP erscheinen hier.",
+                        modifier = Modifier.fillMaxWidth().padding(16.dp),
+                        color = Color.Gray
+                    )
+                }
+            }
+        } else {
+            items(xpHistory, key = { it.eventId }) { event ->
+                val relatedName = event.relatedContentName(worlds)
+                Surface(shape = RoundedCornerShape(17.dp), color = Color.White) {
+                    Row(
+                        Modifier.fillMaxWidth().padding(14.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(
+                            Modifier.weight(1f),
+                            verticalArrangement = Arrangement.spacedBy(3.dp)
+                        ) {
+                            Text(
+                                event.kind.displayTitle(),
+                                color = WissensweltenColors.Ink,
+                                fontWeight = FontWeight.Bold
+                            )
+                            if (relatedName != null) {
+                                Text(relatedName, color = Color.Gray, fontSize = 12.sp)
+                            }
+                            event.displayTimestamp()?.let { timestamp ->
+                                Text(timestamp, color = Color.Gray, fontSize = 11.sp)
+                            }
+                        }
+                        Text(
+                            "+${event.amount} XP",
+                            color = WissensweltenColors.Purple,
+                            fontWeight = FontWeight.ExtraBold
+                        )
+                    }
                 }
             }
         }
@@ -85,5 +175,33 @@ fun ProgressScreen(progress: LearningProgress, worlds: List<LearningWorld>) {
                 }
             }
         }
+    }
+}
+
+private val xpHistoryDateFormat = DateTimeFormatter.ofPattern("dd.MM.yyyy · HH:mm", Locale.GERMAN)
+
+internal fun XpEventKind.displayTitle(): String = when (this) {
+    XpEventKind.CORRECT_ANSWER -> "Richtige Antwort"
+    XpEventKind.REPEAT_CORRECT_ANSWER -> "Richtige Antwort (Wiederholung)"
+    XpEventKind.LESSON_COMPLETION -> "Lektion abgeschlossen"
+    XpEventKind.PERFECT_LESSON -> "Perfekte Lektion"
+    XpEventKind.DAILY_GOAL -> "Tagesziel erreicht"
+    XpEventKind.MODULE_COMPLETION -> "Modul abgeschlossen"
+    XpEventKind.LEGACY_MIGRATION -> "XP-Stand aus Version 1.2 übernommen"
+}
+
+private fun XpEvent.relatedContentName(worlds: List<LearningWorld>): String? {
+    val moduleName = moduleId?.let { id ->
+        worlds.asSequence().flatMap { it.modules.asSequence() }.firstOrNull { it.id == id }?.title
+    }
+    return moduleName ?: lessonId?.let { id ->
+        worlds.asSequence().flatMap { it.lessons.asSequence() }.firstOrNull { it.id == id }?.title
+    }
+}
+
+internal fun XpEvent.displayTimestamp(): String? {
+    if (kind == XpEventKind.LEGACY_MIGRATION) return null
+    return occurredAtEpochMillis?.let { timestamp ->
+        xpHistoryDateFormat.format(Instant.ofEpochMilli(timestamp).atZone(ZoneId.systemDefault()))
     }
 }

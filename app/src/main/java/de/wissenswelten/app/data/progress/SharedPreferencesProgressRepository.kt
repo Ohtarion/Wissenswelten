@@ -28,6 +28,8 @@ class SharedPreferencesProgressRepository(
         return loaded
     }
 
+    fun loadLearningData(): LearningProgress = readFromPreferences(includeLegacyXp = false)
+
     override fun recordAnswer(selection: QuizAnswerSelection, xpPerCorrect: Int): LearningProgress {
         if (!selection.isCorrect) {
             return load()
@@ -38,8 +40,8 @@ class SharedPreferencesProgressRepository(
     }
 
     override fun addAnswerXp(amount: Int, update: (LearningProgress) -> Unit) {
-        val next = readFromPreferences().let { it.copy(xp = it.xp + amount) }
-        preferences.edit().putInt(KEY_XP, next.xp).apply()
+        val next = readFromPreferences().let { it.copy(xp = Math.addExact(it.xp, amount.toLong())) }
+        preferences.edit().putInt(KEY_XP, Math.toIntExact(next.xp)).apply()
         _progress.value = next
         update(next)
     }
@@ -53,14 +55,14 @@ class SharedPreferencesProgressRepository(
             lesson.id to maxOf(current.bestQuizScores[lesson.id] ?: 0, correctAnswers)
         )
         val next = current.copy(
-            xp = current.xp + if (alreadyAwarded) 0 else lesson.completionBonus,
+            xp = Math.addExact(current.xp, if (alreadyAwarded) 0L else lesson.completionBonus.toLong()),
             completedLessonIds = completed,
             bestQuizScores = scores,
             bonusAwardedLessonIds = bonuses
         )
         val scoreJson = JSONObject().apply { next.bestQuizScores.forEach { (id, value) -> put(id, value) } }
         preferences.edit()
-            .putInt(KEY_XP, next.xp)
+            .putInt(KEY_XP, Math.toIntExact(next.xp))
             .putStringSet(KEY_COMPLETED, next.completedLessonIds)
             .putStringSet(KEY_BONUS_AWARDED, next.bonusAwardedLessonIds)
             .putString(KEY_BEST_SCORES, scoreJson.toString())
@@ -69,7 +71,31 @@ class SharedPreferencesProgressRepository(
         update(next)
     }
 
-    private fun readFromPreferences(): LearningProgress {
+    fun saveLessonProgress(lesson: Lesson, correctAnswers: Int): LearningProgress {
+        return saveLessonProgress(lesson.id, correctAnswers)
+    }
+
+    fun saveLessonProgress(lessonId: String, correctAnswers: Int): LearningProgress {
+        val current = readFromPreferences(includeLegacyXp = false)
+        val next = current.copy(
+            completedLessonIds = current.completedLessonIds + lessonId,
+            bestQuizScores = current.bestQuizScores + (
+                lessonId to maxOf(current.bestQuizScores[lessonId] ?: 0, correctAnswers)
+            ),
+            bonusAwardedLessonIds = current.bonusAwardedLessonIds + lessonId
+        )
+        val scoreJson = JSONObject().apply { next.bestQuizScores.forEach { (id, value) -> put(id, value) } }
+        val saved = preferences.edit()
+            .putStringSet(KEY_COMPLETED, next.completedLessonIds)
+            .putStringSet(KEY_BONUS_AWARDED, next.bonusAwardedLessonIds)
+            .putString(KEY_BEST_SCORES, scoreJson.toString())
+            .commit()
+        check(saved) { "Lernfortschritt konnte nicht dauerhaft gespeichert werden." }
+        _progress.value = next
+        return next
+    }
+
+    private fun readFromPreferences(includeLegacyXp: Boolean = true): LearningProgress {
         val completed = preferences.getStringSet(KEY_COMPLETED, emptySet()).orEmpty()
             .map(::canonicalLessonId)
             .toSet()
@@ -85,7 +111,7 @@ class SharedPreferencesProgressRepository(
         val storedBonuses = preferences.getStringSet(KEY_BONUS_AWARDED, null)
         val bonusIds = storedBonuses?.map(::canonicalLessonId)?.toSet() ?: completed
         return LearningProgress(
-            xp = preferences.getInt(KEY_XP, 0),
+            xp = if (includeLegacyXp) preferences.getInt(KEY_XP, 0).toLong() else 0L,
             completedLessonIds = completed,
             bestQuizScores = scores,
             bonusAwardedLessonIds = bonusIds

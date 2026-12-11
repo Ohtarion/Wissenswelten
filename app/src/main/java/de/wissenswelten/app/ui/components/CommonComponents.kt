@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ChevronRight
@@ -25,16 +26,18 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import de.wissenswelten.app.domain.content.ContentIssue
 import de.wissenswelten.app.domain.content.LearningProgress
 import de.wissenswelten.app.domain.content.LearningWorld
+import de.wissenswelten.app.domain.progress.DailyGoalProgress
 import de.wissenswelten.app.ui.theme.WissensweltenColors
 import de.wissenswelten.app.ui.theme.composeColor
 
 @Composable
-fun TopHeader(xp: Int, title: String) {
+fun TopHeader(xp: Long, level: Int, title: String) {
     Row(
         Modifier
             .fillMaxWidth()
@@ -57,13 +60,30 @@ fun TopHeader(xp: Int, title: String) {
                 fontWeight = FontWeight.ExtraBold
             )
         }
-        Surface(color = WissensweltenColors.XpBadgeSurface, shape = RoundedCornerShape(18.dp)) {
-            Text(
-                "★ $xp XP",
-                Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
-                color = WissensweltenColors.Gold,
-                fontWeight = FontWeight.Bold
-            )
+        Surface(
+            modifier = Modifier.widthIn(min = 104.dp, max = 156.dp),
+            color = WissensweltenColors.XpBadgeSurface,
+            shape = RoundedCornerShape(18.dp)
+        ) {
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 10.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                Text(
+                    "Level $level",
+                    color = WissensweltenColors.Gold,
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Bold,
+                    textAlign = TextAlign.Center
+                )
+                Text(
+                    "★ $xp XP",
+                    color = WissensweltenColors.Gold,
+                    fontWeight = FontWeight.Bold,
+                    textAlign = TextAlign.Center
+                )
+            }
         }
     }
 }
@@ -118,6 +138,47 @@ fun StatCard(emoji: String, value: String, label: String, modifier: Modifier = M
             Text(emoji, color = WissensweltenColors.Purple, fontSize = 20.sp, fontWeight = FontWeight.Bold)
             Text(value, color = WissensweltenColors.Ink, fontSize = 18.sp, fontWeight = FontWeight.ExtraBold)
             Text(label, color = Color.Gray, fontSize = 10.sp)
+        }
+    }
+}
+
+@Composable
+fun DailyGoalCard(progress: DailyGoalProgress, modifier: Modifier = Modifier) {
+    Surface(modifier, shape = RoundedCornerShape(18.dp), color = Color.White) {
+        Column(
+            Modifier.fillMaxWidth().padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    "Dein Tagesziel",
+                    modifier = Modifier.weight(1f),
+                    color = WissensweltenColors.Ink,
+                    fontSize = 17.sp,
+                    fontWeight = FontWeight.ExtraBold
+                )
+                Text(
+                    "${progress.displayedXp} / ${progress.targetXp} XP",
+                    color = WissensweltenColors.Purple,
+                    fontWeight = FontWeight.Bold
+                )
+            }
+            LinearProgressIndicator(
+                progress = { progress.progressFraction },
+                modifier = Modifier.fillMaxWidth().height(8.dp),
+                color = WissensweltenColors.Mint,
+                trackColor = Color(0xFFE9E3EF)
+            )
+            Text(
+                when {
+                    progress.isComplete && progress.bonusAwarded -> "Tagesziel erreicht! +25 Bonus-XP"
+                    progress.isComplete -> "Tagesziel erreicht!"
+                    else -> "Noch ${progress.remainingXp} XP bis zu deinem Tagesziel!"
+                },
+                color = if (progress.isComplete) WissensweltenColors.ElementsAccent else Color.Gray,
+                fontSize = 12.sp,
+                fontWeight = if (progress.isComplete) FontWeight.Bold else FontWeight.Normal
+            )
         }
     }
 }

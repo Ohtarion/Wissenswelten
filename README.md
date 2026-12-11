@@ -8,8 +8,8 @@ Wissenswelten ist eine offline nutzbare Android-Lernapp für Mathematik, Chemie 
 - 57 Mathematiklektionen in 15 Modulen mit insgesamt 305 Quizfragen
 - Lineare Algebra als Lernpfad mit sechs aufeinander aufbauenden Modulen, 20 Lektionen und 120 Fragen
 - Chemie- und Physiklektionen sowie das interaktive Periodensystem mit 118 Elementen
-- Sofortiges Quizfeedback, zufällige Reihenfolge der Antwortoptionen, XP und einmalige Abschlussboni
-- Lokal gespeicherte XP, Abschlüsse und beste Quizresultate
+- Sofortiges Quizfeedback und lokale Gamification mit XP, Levels, Tagesziel, Level-up-Erlebnis, XP-Verlauf sowie einmaligen Lektion- und Modulboni
+- Lokal gespeicherte Gamification-Events und Claims in Room; Lernfortschritt und Quiz-Bestresultate bleiben in SharedPreferences
 - Voraussetzungssperren mit Begründung; abgeschlossene Lektionen bleiben stets wiederholbar
 - Vektoraddition, editierbare 2D-Matrizen, Transformationen, Determinantenflächen und Eigenrichtungen als Compose-Visualisierungen
 - Offlinebetrieb ohne Konto und ohne Netzwerkberechtigung
@@ -24,7 +24,7 @@ Der gesamte Katalog umfasst 69 Lektionen und 325 Quizfragen; davon entfallen 57 
 - Java/Kotlin Bytecode-Ziel 17
 - `compileSdk` und `targetSdk`: 35; `minSdk`: 26
 - Compose BOM 2024.12.01, Material 3
-- App-Version: 1.2 (versionCode 3)
+- App-Version: 1.3.1 (versionCode 5)
 
 Für lokale Builds werden Android SDK Platform 35 und ein JDK mit Java-17-Kompatibilität benötigt. `local.properties` bleibt lokal und ist von Git ausgeschlossen.
 
@@ -44,7 +44,7 @@ app/src/main/assets/content/
   physics/                      # Physik-Module und Lektionen
 app/src/main/java/de/wissenswelten/app/
   data/content/                 # AssetContentRepository und ContentValidator
-  data/progress/                # Fortschrittsspeicherung mit kompatiblen Preferences
+  data/progress/                # SharedPreferences-Lernfortschritt und Room-XP-Journal
   domain/content/               # Inhaltstypen, Lernpfad und Fortschritt
   ui/math/                      # Wiederverwendbare Compose-Visualisierungen
   MainActivity.kt               # Compose-Navigation und Lektionen
@@ -63,7 +63,7 @@ Eine Lektion kann Voraussetzungen über stabile Lektions-IDs angeben. Der Valida
 
 Die Visualisierungen werden über das optionale JSON-Feld `visualization` gewählt. Unterstützt werden `VECTOR_ADDITION`, `LINEAR_TRANSFORMATION`, `DETERMINANT` und `EIGENVECTOR`. Matrixwerte und Flächen werden aus denselben Zahlen berechnet, die in der Darstellung angezeigt werden.
 
-Der Lernfortschritt ist vom Content getrennt. Bestehende Preferences-Namen (`learning`, `xp`, `completed`, `best_scores`) und die vorhandenen Lektions-IDs bleiben erhalten; bereits abgeschlossene Lektionen bekommen keinen doppelten Abschlussbonus. Die frühere Physik-ID `phys_v` wird beim Lesen auf `phys_motion` abgebildet.
+Der Lernfortschritt ist vom Content getrennt. Bestehende Preferences-Namen (`learning`, `xp`, `completed`, `best_scores`) und die vorhandenen Lektions-IDs bleiben erhalten. Beim ersten Start von Version 1.3 wird der bisherige XP-Bestand einmalig in Room übernommen; danach ist Room die Quelle der Lifetime-XP. Vorherige Abschlüsse werden als historische Claims übernommen und nicht erneut vergütet. Neue XP-Regeln liegen zentral in `XpRewardPolicy`; ältere JSON-Felder wie `xpPerCorrect` und `completionBonus` steuern keine XP. Die frühere Physik-ID `phys_v` wird beim Lesen auf `phys_motion` abgebildet.
 
 ## Inhalte ergänzen und prüfen
 

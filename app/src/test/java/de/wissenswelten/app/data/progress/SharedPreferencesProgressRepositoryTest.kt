@@ -23,7 +23,7 @@ class SharedPreferencesProgressRepositoryTest {
 
         val progress = repository.load()
 
-        assertEquals(0, progress.xp)
+        assertEquals(0L, progress.xp)
         assertTrue(progress.completedLessonIds.isEmpty())
         assertTrue(progress.bestQuizScores.isEmpty())
         assertTrue(progress.bonusAwardedLessonIds.isEmpty())
@@ -39,9 +39,22 @@ class SharedPreferencesProgressRepositoryTest {
         repository.addAnswerXp(5)
 
         val loaded = repository.load()
-        assertEquals(10, loaded.xp)
+        assertEquals(10L, loaded.xp)
         assertEquals(10, prefs.getInt(SharedPreferencesProgressRepository.KEY_XP, -1))
-        assertEquals(10, repository.progress.value.xp)
+        assertEquals(10L, repository.progress.value.xp)
+    }
+
+    @Test
+    fun learningProgressUpdatesDoNotReadOrChangeLegacyXp() {
+        val prefs = InMemorySharedPreferences().apply {
+            edit().putInt(SharedPreferencesProgressRepository.KEY_XP, 123).apply()
+        }
+        val repository = SharedPreferencesProgressRepository(prefs)
+
+        assertEquals(0L, repository.loadLearningData().xp)
+        repository.saveLessonProgress("vectors_intro", correctAnswers = 2)
+
+        assertEquals(123, prefs.getInt(SharedPreferencesProgressRepository.KEY_XP, -1))
     }
 
     @Test
@@ -50,14 +63,14 @@ class SharedPreferencesProgressRepositoryTest {
         val repository = SharedPreferencesProgressRepository(prefs)
         val lesson = testLesson(id = "vectors_intro", completionBonus = 20)
 
-        var callbackXp = -1
+        var callbackXp = -1L
         repository.finishLesson(lesson, correctAnswers = 4) { updated ->
             callbackXp = updated.xp
         }
 
         val loaded = repository.load()
-        assertEquals(20, callbackXp)
-        assertEquals(20, loaded.xp)
+        assertEquals(20L, callbackXp)
+        assertEquals(20L, loaded.xp)
         assertEquals(setOf("vectors_intro"), loaded.completedLessonIds)
         assertEquals(setOf("vectors_intro"), loaded.bonusAwardedLessonIds)
         assertEquals(mapOf("vectors_intro" to 4), loaded.bestQuizScores)
@@ -78,7 +91,7 @@ class SharedPreferencesProgressRepositoryTest {
         repository.finishLesson(lesson, correctAnswers = 5)
 
         val loaded = repository.load()
-        assertEquals(35, loaded.xp) // 15 answer XP + single 20 completion bonus
+        assertEquals(35L, loaded.xp) // 15 answer XP + single 20 completion bonus
         assertEquals(mapOf("fractions" to 5), loaded.bestQuizScores)
         assertEquals(setOf("fractions"), loaded.completedLessonIds)
         assertEquals(setOf("fractions"), loaded.bonusAwardedLessonIds)
@@ -101,7 +114,7 @@ class SharedPreferencesProgressRepositoryTest {
 
         repository.finishLesson(lesson, correctAnswers = 5)
 
-        assertEquals(45, repository.load().xp)
+        assertEquals(45L, repository.load().xp)
     }
 
     @Test
@@ -127,7 +140,7 @@ class SharedPreferencesProgressRepositoryTest {
         repository.finishLesson(testLesson(id = "phys_motion", completionBonus = 20), correctAnswers = 5)
 
         val afterReplay = repository.load()
-        assertEquals(40, afterReplay.xp)
+        assertEquals(40L, afterReplay.xp)
         assertEquals(mapOf("phys_motion" to 5), afterReplay.bestQuizScores)
     }
 
@@ -146,7 +159,7 @@ class SharedPreferencesProgressRepositoryTest {
             ),
             xpPerCorrect = 5
         )
-        assertEquals(0, repository.load().xp)
+        assertEquals(0L, repository.load().xp)
 
         repository.recordAnswer(
             QuizAnswerSelection(
@@ -158,7 +171,7 @@ class SharedPreferencesProgressRepositoryTest {
             ),
             xpPerCorrect = 5
         )
-        assertEquals(5, repository.load().xp)
+        assertEquals(5L, repository.load().xp)
     }
 
     private fun testLesson(id: String, completionBonus: Int = 20): Lesson = Lesson(

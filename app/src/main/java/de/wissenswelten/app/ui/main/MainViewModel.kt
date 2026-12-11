@@ -10,6 +10,12 @@ import de.wissenswelten.app.domain.content.LearningProgress
 import de.wissenswelten.app.domain.content.LearningWorld
 import de.wissenswelten.app.domain.content.Lesson
 import de.wissenswelten.app.domain.progress.ProgressRepository
+import de.wissenswelten.app.domain.progress.DailyGoalProgress
+import de.wissenswelten.app.domain.progress.LevelCalculator
+import de.wissenswelten.app.domain.progress.LevelProgress
+import de.wissenswelten.app.domain.progress.LevelUpEvent
+import de.wissenswelten.app.domain.progress.XpEvent
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -31,13 +37,27 @@ data class MainUiState(
     val contentVersion: String = "",
     val worlds: List<LearningWorld> = emptyList(),
     val issues: List<ContentIssue> = emptyList(),
+    val initializationError: String? = null,
     val progress: LearningProgress = LearningProgress(),
     val selectedTab: AppTab = AppTab.HOME,
     val selectedWorldId: String? = null,
     val selectedLessonId: String? = null,
     val lessonSessionId: Long = 0L,
-    val showElements: Boolean = false
+    val showElements: Boolean = false,
+    val dailyGoalProgress: DailyGoalProgress = DailyGoalProgress(),
+    val xpHistory: List<XpEvent> = emptyList(),
+    val pendingLevelUps: List<LevelUpEvent> = emptyList(),
+    val acknowledgingLevelUpId: String? = null,
+    val levelUpError: String? = null
 ) {
+    val levelProgress: LevelProgress
+        get() = LevelCalculator.progressForLifetimeXp(progress.xp)
+
+    val moduleLessonIds: Map<String, Set<String>>
+        get() = worlds.flatMap { it.modules }.associate { module ->
+            module.id to module.lessons.mapTo(linkedSetOf()) { it.id }
+        }
+
     val selectedWorld: LearningWorld?
         get() = selectedWorldId?.let { id -> worlds.firstOrNull { it.id == id } }
 
@@ -48,6 +68,9 @@ data class MainUiState(
 
     val hasBackTarget: Boolean
         get() = selectedLesson != null || showElements || selectedWorld != null
+
+    val activeLevelUp: LevelUpEvent?
+        get() = pendingLevelUps.firstOrNull()
 }
 
 class MainViewModel(
@@ -67,22 +90,92 @@ class MainViewModel(
                 _uiState.update { it.copy(progress = progress) }
             }
         }
+        viewModelScope.launch {
+            progressRepository.observeDailyGoalProgress().collect { dailyGoal ->
+                _uiState.update { it.copy(dailyGoalProgress = dailyGoal) }
+            }
+        }
+        viewModelScope.launch {
+            progressRepository.observeXpHistory().collect { history ->
+                _uiState.update { it.copy(xpHistory = history) }
+            }
+        }
+        viewModelScope.launch {
+            progressRepository.observePendingLevelUps().collect { levelUps ->
+                _uiState.update { it.copy(pendingLevelUps = levelUps) }
+            }
+        }
         loadCatalog()
     }
 
     private fun loadCatalog() {
         viewModelScope.launch {
-            val catalog: ContentCatalog = withContext(ioDispatcher) {
-                contentRepository.loadCatalog()
+            try {
+                val catalog: ContentCatalog = withContext(ioDispatcher) {
+                    contentRepository.loadCatalog()
+                }
+                withContext(ioDispatcher) {
+                    progressRepository.initialize(catalog)
+                }
+                val availableWorlds = catalog.worlds.filter { it.lessons.isNotEmpty() }
+                _uiState.update { state ->
+                    state.copy(
+                        isLoading = false,
+                        contentVersion = catalog.contentVersion,
+                        worlds = availableWorlds,
+                        issues = catalog.issues,
+                        initializationError = null
+                    )
+                }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                _uiState.update { state ->
+                    state.copy(
+                        isLoading = false,
+                        initializationError = error.message ?: error.javaClass.simpleName,
+                        issues = state.issues + ContentIssue(
+                            source = "gamification",
+                            message = error.message ?: "Lokaler Lernfortschritt konnte nicht initialisiert werden."
+                        )
+                    )
+                }
             }
-            val availableWorlds = catalog.worlds.filter { it.lessons.isNotEmpty() }
-            _uiState.update { state ->
-                state.copy(
-                    isLoading = false,
-                    contentVersion = catalog.contentVersion,
-                    worlds = availableWorlds,
-                    issues = catalog.issues
-                )
+        }
+    }
+
+    fun refreshGamificationData() {
+        if (_uiState.value.isLoading) return
+        viewModelScope.launch {
+            try {
+                withContext(ioDispatcher) { progressRepository.refreshGamificationData() }
+                _uiState.update { it.copy(initializationError = null) }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                _uiState.update {
+                    it.copy(initializationError = error.message ?: "Gamification-Daten konnten nicht aktualisiert werden.")
+                }
+            }
+        }
+    }
+
+    fun acknowledgeLevelUp(eventId: String) {
+        if (_uiState.value.acknowledgingLevelUpId != null) return
+        _uiState.update { it.copy(acknowledgingLevelUpId = eventId, levelUpError = null) }
+        viewModelScope.launch {
+            try {
+                withContext(ioDispatcher) { progressRepository.acknowledgeLevelUp(eventId) }
+                _uiState.update { it.copy(acknowledgingLevelUpId = null, levelUpError = null) }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                _uiState.update {
+                    it.copy(
+                        acknowledgingLevelUpId = null,
+                        levelUpError = error.message ?: "Levelaufstieg konnte nicht bestätigt werden."
+                    )
+                }
             }
         }
     }

@@ -1,6 +1,7 @@
 package de.wissenswelten.app.ui.lesson
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -10,7 +11,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -25,6 +29,10 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -38,6 +46,7 @@ import de.wissenswelten.app.domain.content.SectionType
 import de.wissenswelten.app.ui.math.LinearAlgebraVisualization
 import de.wissenswelten.app.ui.theme.WissensweltenColors
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun LessonScreen(
     uiState: LessonUiState,
@@ -51,6 +60,28 @@ fun LessonScreen(
     val lesson = uiState.lesson
     val question = uiState.currentQuestion
     val isCorrect = uiState.isCurrentSelectionCorrect
+    val scrollState = rememberScrollState()
+    val feedbackRequester = remember { BringIntoViewRequester() }
+    val questionRequester = remember { BringIntoViewRequester() }
+    val lastQuestionIndex = remember { mutableIntStateOf(uiState.questionIndex) }
+    val hasLoadedAttempt = remember { mutableStateOf(false) }
+
+    LaunchedEffect(uiState.isLoadingAttempt, uiState.questionIndex) {
+        if (uiState.isLoadingAttempt) {
+            lastQuestionIndex.intValue = uiState.questionIndex
+        } else if (!hasLoadedAttempt.value) {
+            lastQuestionIndex.intValue = uiState.questionIndex
+            hasLoadedAttempt.value = true
+        } else if (lastQuestionIndex.intValue != uiState.questionIndex) {
+            questionRequester.bringIntoView()
+            lastQuestionIndex.intValue = uiState.questionIndex
+        }
+    }
+    LaunchedEffect(uiState.checked) {
+        if (uiState.checked && !uiState.finished) {
+            feedbackRequester.bringIntoView()
+        }
+    }
 
     Surface(Modifier.fillMaxSize(), color = WissensweltenColors.Cream) {
         Column(Modifier.fillMaxSize()) {
@@ -79,8 +110,9 @@ fun LessonScreen(
                 Column(
                     Modifier
                         .weight(1f)
-                        .verticalScroll(rememberScrollState())
+                        .verticalScroll(scrollState)
                         .padding(horizontal = 20.dp, vertical = 18.dp)
+                        .padding(bottom = 88.dp)
                 ) {
                     Text(
                         "DEIN LERNZIEL",
@@ -164,11 +196,20 @@ fun LessonScreen(
                     )
                     Text(
                         question.prompt,
+                        modifier = Modifier.bringIntoViewRequester(questionRequester),
                         color = WissensweltenColors.Ink,
                         fontWeight = FontWeight.Bold,
                         fontSize = 17.sp,
                         lineHeight = 23.sp
                     )
+                    uiState.errorMessage?.let { errorMessage ->
+                        Text(
+                            errorMessage,
+                            color = Color(0xFFB54735),
+                            fontSize = 12.sp,
+                            modifier = Modifier.padding(vertical = 6.dp)
+                        )
+                    }
                     Spacer(Modifier.height(8.dp))
                     question.answers.forEachIndexed { index, answer ->
                         val isSelected = uiState.selectedAnswerId == answer.id
@@ -199,20 +240,42 @@ fun LessonScreen(
                         }
                     }
                     if (uiState.checked) {
-                        Spacer(Modifier.height(8.dp))
-                        Text(
-                            if (isCorrect) "Richtig! +${lesson.xpPerCorrect} XP" else "Noch nicht ganz – schau dir die Lösung an.",
-                            color = if (isCorrect) Color(0xFF198754) else Color(0xFFB54735),
-                            fontWeight = FontWeight.Bold
-                        )
-                        Text(question.explanation, color = WissensweltenColors.Ink, fontSize = 13.sp, lineHeight = 19.sp)
+                        Column(
+                            modifier = Modifier.bringIntoViewRequester(feedbackRequester),
+                            verticalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            Text(
+                                if (isCorrect) {
+                                    if (uiState.lastAnswerXpAwarded > 0L) {
+                                        "Richtig! +${uiState.lastAnswerXpAwarded} XP"
+                                    } else {
+                                        "Richtig! Für diese Antwort gibt es keine weiteren XP."
+                                    }
+                                } else "Noch nicht ganz – schau dir die Lösung an.",
+                                color = if (isCorrect) Color(0xFF198754) else Color(0xFFB54735),
+                                fontWeight = FontWeight.Bold
+                            )
+                            Text(
+                                question.explanation,
+                                color = WissensweltenColors.Ink,
+                                fontSize = 13.sp,
+                                lineHeight = 19.sp
+                            )
+                        }
                     }
                 }
                 Surface(color = Color.White, shadowElevation = 8.dp) {
-                    Column(Modifier.fillMaxWidth().padding(14.dp)) {
+                    Column(
+                        Modifier
+                            .fillMaxWidth()
+                            .navigationBarsPadding()
+                            .padding(14.dp)
+                    ) {
                         Button(
                             onClick = onSubmitOrAdvance,
-                            enabled = uiState.checked || uiState.selectedAnswerId != null,
+                            enabled = !uiState.isProcessing && !uiState.isLoadingAttempt &&
+                                uiState.attemptId != null &&
+                                (uiState.checked || uiState.selectedAnswerId != null),
                             modifier = Modifier.fillMaxWidth().height(52.dp),
                             shape = RoundedCornerShape(15.dp),
                             colors = ButtonDefaults.buttonColors(containerColor = WissensweltenColors.Purple)
@@ -271,13 +334,17 @@ fun LessonScreen(
                     Surface(shape = RoundedCornerShape(18.dp), color = Color.White) {
                         Column(Modifier.padding(18.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                             Text(
-                                "+${uiState.correctCount * lesson.xpPerCorrect} XP",
+                                "+${uiState.xpAwardedThisAttempt} XP in diesem Versuch",
                                 color = WissensweltenColors.Purple,
                                 fontSize = 21.sp,
                                 fontWeight = FontWeight.ExtraBold
                             )
                             Text(
-                                if (!alreadyDone) "+${lesson.completionBonus} XP Abschlussbonus" else "Abschlussbonus bereits erhalten",
+                                if (uiState.hadIncorrectAnswer) {
+                                    "Lektion abgeschlossen – dieser Versuch war nicht perfekt."
+                                } else {
+                                    "Lektionsabschluss und berechtigte Boni sind berücksichtigt."
+                                },
                                 color = Color.Gray,
                                 fontSize = 12.sp
                             )

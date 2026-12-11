@@ -29,6 +29,8 @@ import androidx.compose.ui.unit.sp
 import de.wissenswelten.app.domain.content.LearningProgress
 import de.wissenswelten.app.domain.content.LearningWorld
 import de.wissenswelten.app.domain.content.Lesson
+import de.wissenswelten.app.domain.progress.DailyGoalProgress
+import de.wissenswelten.app.ui.components.DailyGoalCard
 import de.wissenswelten.app.ui.components.SectionTitle
 import de.wissenswelten.app.ui.components.StatCard
 import de.wissenswelten.app.ui.components.WorldCard
@@ -37,6 +39,7 @@ import de.wissenswelten.app.ui.theme.WissensweltenColors
 @Composable
 fun HomeScreen(
     progress: LearningProgress,
+    dailyGoalProgress: DailyGoalProgress,
     worlds: List<LearningWorld>,
     onContinue: (Lesson) -> Unit,
     onWorld: (LearningWorld) -> Unit,
@@ -83,6 +86,7 @@ fun HomeScreen(
                 }
             }
         }
+        item { DailyGoalCard(dailyGoalProgress) }
         item {
             Surface(
                 onClick = { onContinue(nextLesson) },

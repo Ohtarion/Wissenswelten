@@ -118,7 +118,7 @@ data class ContentCatalog(
 )
 
 data class LearningProgress(
-    val xp: Int = 0,
+    val xp: Long = 0L,
     val completedLessonIds: Set<String> = emptySet(),
     val bestQuizScores: Map<String, Int> = emptyMap(),
     val bonusAwardedLessonIds: Set<String> = emptySet()

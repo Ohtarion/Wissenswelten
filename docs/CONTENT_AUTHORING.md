@@ -12,7 +12,7 @@ Lerninhalte liegen unter `app/src/main/assets/content/`. Die App lädt sie über
 
 Für eine neue Lektion in einem Modul: Lektion in die Moduldatei einfügen, die ID in `lessonIds` ergänzen und eine eindeutige Reihenfolge vergeben. Für ein neues Modul: neue JSON-Datei anlegen und die Metadaten samt IDs in das Lernwelt-Manifest eintragen. Neue Lernwelten benötigen zusätzlich ein Root-Manifest-Element und ein Lernwelt-Manifest.
 
-## Lineare Algebra in Version 1.2
+## Lineare Algebra in Version 1.3
 
 Der Pfad verwendet sechs Module in dieser Reihenfolge:
 
@@ -33,7 +33,9 @@ Eine vollständige Lektion enthält:
 - `estimatedMinutes` und eine eindeutige `order`
 - `learningObjectives`, Einführung, strukturierte `sections` und Zusammenfassung
 - mindestens fünf Quizfragen mit vier Optionen, genau einer richtigen Antwort und Erklärung
-- `xpPerCorrect`, `completionBonus` und nachvollziehbare `sources`
+- nachvollziehbare `sources`
+
+Die Gamification-Vergütung ist zentral in `XpRewardPolicy` definiert. Ältere JSON-Felder wie `xpPerCorrect` und `completionBonus` können in bestehenden Inhalten verbleiben, steuern aber keine XP. Frage- und Lektions-IDs sind dauerhaft und müssen stabil bleiben.
 
 Abschnittstypen sind `CONCEPT`, `DEFINITION`, `FORMULA`, `EXAMPLE`, `EXPLANATION`, `KEY_POINT`, `WARNING` und `APPLICATION`. Schreibe Formeln als umbrechbaren Text mit Zeichen wie `x²`, `√x`, `∑`, `π` und `Δx`.
 
@@ -85,4 +87,4 @@ Der Content-Validator prüft Syntax, IDs, Referenzen, Reihenfolgen, Pflichtfelde
 
 ## Fortschritt und XP
 
-XP und nutzerspezifischer Fortschritt gehören ausschließlich in die lokale Progress-Speicherung, nie ins Content-JSON. Die App speichert Abschlüsse, beste Quizresultate und bereits vergebene Abschlussboni anhand der stabilen Lektions-ID. Ändere daher bei einer Textkorrektur oder Umbenennung nicht die ID einer veröffentlichten Lektion.
+XP und nutzerspezifischer Fortschritt gehören ausschließlich in die lokale Progress-Speicherung, nie ins Content-JSON. Room speichert das unveränderliche XP-Eventjournal und Reward-Claims; SharedPreferences bleiben für Abschlüsse und beste Quizresultate zuständig. Ändere daher bei einer Textkorrektur oder Umbenennung nicht die ID einer veröffentlichten Lektion.

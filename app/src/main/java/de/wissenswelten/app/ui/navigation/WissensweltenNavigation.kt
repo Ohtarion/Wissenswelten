@@ -16,16 +16,21 @@ import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import de.wissenswelten.app.PeriodicTableScreen
 import de.wissenswelten.app.domain.progress.ProgressRepository
 import de.wissenswelten.app.ui.components.ContentLoadingScreen
 import de.wissenswelten.app.ui.components.ContentUnavailableScreen
+import de.wissenswelten.app.ui.components.LevelUpExperienceDialog
 import de.wissenswelten.app.ui.components.TopHeader
 import de.wissenswelten.app.ui.home.HomeScreen
 import de.wissenswelten.app.ui.lesson.LessonScreen
@@ -42,13 +47,34 @@ fun WissensweltenNavigation(
     progressRepository: ProgressRepository
 ) {
     val state by mainViewModel.uiState.collectAsStateWithLifecycle()
+    val initializationError = state.initializationError
+    val lifecycleOwner = LocalLifecycleOwner.current
+
+    DisposableEffect(lifecycleOwner, mainViewModel) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) mainViewModel.refreshGamificationData()
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
 
     if (state.isLoading) {
         ContentLoadingScreen()
         return
     }
+    if (initializationError != null) {
+        ContentUnavailableScreen(
+            state.issues + de.wissenswelten.app.domain.content.ContentIssue(
+                source = "gamification",
+                message = initializationError
+            )
+        )
+        PendingLevelUpDialog(state, mainViewModel::acknowledgeLevelUp)
+        return
+    }
     if (state.worlds.isEmpty()) {
         ContentUnavailableScreen(state.issues)
+        PendingLevelUpDialog(state, mainViewModel::acknowledgeLevelUp)
         return
     }
 
@@ -63,7 +89,8 @@ fun WissensweltenNavigation(
             factory = LessonViewModel.Factory(
                 lesson = selectedLesson,
                 contentVersion = state.contentVersion,
-                progressRepository = progressRepository
+                progressRepository = progressRepository,
+                moduleLessonIds = state.moduleLessonIds
             )
         )
         val lessonState by lessonViewModel.uiState.collectAsStateWithLifecycle()
@@ -76,11 +103,13 @@ fun WissensweltenNavigation(
             onRestart = lessonViewModel::restartLesson,
             onBack = mainViewModel::closeLesson
         )
+        PendingLevelUpDialog(state, mainViewModel::acknowledgeLevelUp)
         return
     }
 
     if (state.showElements) {
         PeriodicTableScreen(onBack = mainViewModel::closeElements)
+        PendingLevelUpDialog(state, mainViewModel::acknowledgeLevelUp)
         return
     }
 
@@ -116,11 +145,13 @@ fun WissensweltenNavigation(
         Column(Modifier.fillMaxSize().padding(padding)) {
             TopHeader(
                 xp = state.progress.xp,
+                level = state.levelProgress.level,
                 title = state.selectedWorld?.name ?: "Wissenswelten"
             )
             when (state.selectedTab) {
                 AppTab.HOME -> HomeScreen(
                     progress = state.progress,
+                    dailyGoalProgress = state.dailyGoalProgress,
                     worlds = state.worlds,
                     onContinue = mainViewModel::openLesson,
                     onWorld = mainViewModel::openWorldFromHome,
@@ -136,6 +167,7 @@ fun WissensweltenNavigation(
                 )
                 AppTab.ELEMENTS -> HomeScreen(
                     progress = state.progress,
+                    dailyGoalProgress = state.dailyGoalProgress,
                     worlds = state.worlds,
                     onContinue = {},
                     onWorld = {},
@@ -143,9 +175,28 @@ fun WissensweltenNavigation(
                 )
                 AppTab.PROGRESS -> ProgressScreen(
                     progress = state.progress,
-                    worlds = state.worlds
+                    worlds = state.worlds,
+                    levelProgress = state.levelProgress,
+                    dailyGoalProgress = state.dailyGoalProgress,
+                    xpHistory = state.xpHistory
                 )
             }
         }
+    }
+    PendingLevelUpDialog(state, mainViewModel::acknowledgeLevelUp)
+}
+
+@Composable
+private fun PendingLevelUpDialog(
+    state: de.wissenswelten.app.ui.main.MainUiState,
+    onAcknowledge: (String) -> Unit
+) {
+    state.activeLevelUp?.let { event ->
+        LevelUpExperienceDialog(
+            event = event,
+            isAcknowledging = state.acknowledgingLevelUpId == event.eventId,
+            errorMessage = state.levelUpError,
+            onContinue = { onAcknowledge(event.eventId) }
+        )
     }
 }

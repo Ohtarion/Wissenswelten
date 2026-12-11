@@ -12,8 +12,12 @@ import de.wissenswelten.app.domain.content.LessonSection
 import de.wissenswelten.app.domain.content.QuizAnswer
 import de.wissenswelten.app.domain.content.QuizQuestion
 import de.wissenswelten.app.domain.content.SectionType
+import de.wissenswelten.app.domain.progress.DailyGoalProgress
+import de.wissenswelten.app.domain.progress.LevelUpEvent
 import de.wissenswelten.app.domain.progress.ProgressRepository
 import de.wissenswelten.app.domain.progress.QuizAnswerSelection
+import de.wissenswelten.app.domain.progress.XpEvent
+import de.wissenswelten.app.domain.progress.XpEventKind
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -100,7 +104,35 @@ class MainViewModelTest {
         }
         val progressRepo = object : ProgressRepository {
             private val state = MutableStateFlow(LearningProgress(xp = 15))
+            private val dailyGoal = MutableStateFlow(DailyGoalProgress("2026-12-11", 25L))
+            fun updateDailyGoal(progress: DailyGoalProgress) {
+                dailyGoal.value = progress
+            }
+            private val history = MutableStateFlow(
+                listOf(
+                    XpEvent(
+                        eventId = "answer-event",
+                        kind = XpEventKind.CORRECT_ANSWER,
+                        amount = 5L,
+                        occurredAtEpochMillis = 1L,
+                        localDate = "2026-12-11",
+                        timezoneId = "UTC"
+                    )
+                )
+            )
+            private val levelUps = MutableStateFlow(
+                listOf(
+                    LevelUpEvent("level-2", 1, 2, "xp-event-1", 100L, 1L),
+                    LevelUpEvent("level-3", 2, 3, "xp-event-2", 250L, 2L)
+                )
+            )
             override val progress: StateFlow<LearningProgress> = state.asStateFlow()
+            override fun observeDailyGoalProgress() = dailyGoal.asStateFlow()
+            override fun observeXpHistory() = history.asStateFlow()
+            override fun observePendingLevelUps() = levelUps.asStateFlow()
+            override suspend fun acknowledgeLevelUp(eventId: String) {
+                levelUps.value = levelUps.value.filterNot { it.eventId == eventId }
+            }
             override fun load(): LearningProgress = state.value
             override fun recordAnswer(selection: QuizAnswerSelection, xpPerCorrect: Int) = state.value
             override fun addAnswerXp(amount: Int, update: (LearningProgress) -> Unit) {}
@@ -112,7 +144,18 @@ class MainViewModelTest {
 
         assertFalse(viewModel.uiState.value.isLoading)
         assertEquals("1.2.0", viewModel.uiState.value.contentVersion)
-        assertEquals(15, viewModel.uiState.value.progress.xp)
+        assertEquals(15L, viewModel.uiState.value.progress.xp)
+        assertEquals(25L, viewModel.uiState.value.dailyGoalProgress.earnedXp)
+        progressRepo.updateDailyGoal(DailyGoalProgress("2026-12-11", 35L))
+        advanceUntilIdle()
+        assertEquals(35L, viewModel.uiState.value.dailyGoalProgress.earnedXp)
+        assertEquals(1, viewModel.uiState.value.xpHistory.size)
+        assertEquals("level-2", viewModel.uiState.value.activeLevelUp?.eventId)
+
+        viewModel.acknowledgeLevelUp("level-2")
+        advanceUntilIdle()
+        assertEquals(listOf("level-3"), viewModel.uiState.value.pendingLevelUps.map { it.eventId })
+        assertEquals("level-3", viewModel.uiState.value.activeLevelUp?.eventId)
 
         viewModel.openWorldFromHome(world)
         assertEquals(AppTab.WORLDS, viewModel.uiState.value.selectedTab)
